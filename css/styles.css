@@ -6854,7 +6854,19 @@ input,
   contain: layout style;
 }
 
+.daily-agenda-glass-card,
+.excel-nurse-glass-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 235px;
+}
+
 @media screen and (max-width: 1024px) {
+  .main-cal-day-cell,
+  .cal-shift-row,
+  .daily-shift-glass-row {
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  }
+
   /* 1. Eliminate software full-viewport background-attachment: fixed repaints on scroll */
   body {
     background-image: none !important;

@@ -10,5 +10,25 @@
     "api/index.js": {
       "includeFiles": "{index.html,css/**,js/**,public/**,src/**,auto_schedules.json}"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(assets|src/assets)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/js/exceljs.min.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, immutable"
+        }
+      ]
+    }
+  ]
 }

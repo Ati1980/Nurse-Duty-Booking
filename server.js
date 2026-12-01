@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -11,6 +12,48 @@ const BUNDLED_SCHEDULES_FILE = path.join(ROOT_DIR, 'auto_schedules.json');
 const SCHEDULES_FILE = IS_VERCEL ? path.join('/tmp', 'auto_schedules.json') : BUNDLED_SCHEDULES_FILE;
 
 let schedulesCache = null;
+const gzipCache = new Map();
+const GZIP_MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml'
+};
+
+function sendFastTextAsset(req, res, filePath, ext, cacheControl) {
+  try {
+    const stat = fs.statSync(filePath);
+    const etag = `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}"`;
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', cacheControl);
+    res.setHeader('Content-Type', GZIP_MIME_TYPES[ext]);
+    res.setHeader('Vary', 'Accept-Encoding');
+
+    if (req.headers['if-none-match'] === etag) {
+      return res.status(304).end();
+    }
+
+    const acceptsGzip = !IS_VERCEL && /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
+    let cached = gzipCache.get(filePath);
+    if (!cached || cached.mtimeMs !== stat.mtimeMs || cached.size !== stat.size) {
+      const raw = fs.readFileSync(filePath);
+      const gz = (!IS_VERCEL && raw.length >= 1024) ? zlib.gzipSync(raw, { level: 6 }) : null;
+      cached = { mtimeMs: stat.mtimeMs, size: stat.size, raw, gz };
+      gzipCache.set(filePath, cached);
+    }
+
+    if (acceptsGzip && cached.gz) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.setHeader('Content-Length', cached.gz.length);
+      return res.send(cached.gz);
+    }
+    res.setHeader('Content-Length', cached.raw.length);
+    return res.send(cached.raw);
+  } catch (err) {
+    return null;
+  }
+}
 
 function loadSchedules() {
   if (schedulesCache) return schedulesCache;
@@ -180,21 +223,54 @@ app.post('/api/auto-schedules/:year/:month/complete', (req, res) => {
   res.json({ status: 'success', schedule: item });
 });
 
-app.use(express.static(path.join(ROOT_DIR, 'public'), {
-  setHeaders: (res) => {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+// Fast compressed static serving with ETag + smart caching
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const relPath = req.path === '/' ? '/index.html' : req.path;
+  const ext = path.extname(relPath).toLowerCase();
+  if (!GZIP_MIME_TYPES[ext]) return next();
+
+  const normalized = path.posix.normalize(relPath).replace(/^(\.\.(\/|\\|$))+/, '');
+  const candidates = [
+    path.join(ROOT_DIR, 'public', normalized),
+    path.join(ROOT_DIR, normalized)
+  ];
+  for (const candidate of candidates) {
+    if (!candidate.startsWith(ROOT_DIR)) continue;
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      const cacheControl = normalized.endsWith('/exceljs.min.js')
+        ? 'public, max-age=604800, immutable'
+        : 'no-cache';
+      const sent = sendFastTextAsset(req, res, candidate, ext, cacheControl);
+      if (sent !== null) return sent;
+    }
   }
-}));
+  return next();
+});
+
+const staticAssetOptions = {
+  etag: true,
+  setHeaders: (res, filePath) => {
+    if (/\.(?:jpg|jpeg|png|webp|gif|ico|woff2?)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    } else {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+};
+
+app.use(express.static(path.join(ROOT_DIR, 'public'), staticAssetOptions));
 
 app.use(express.static(ROOT_DIR, {
   index: 'index.html',
-  setHeaders: (res) => {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  }
+  ...staticAssetOptions
 }));
 
 app.get('*', (req, res) => {
-  res.sendFile(path.join(ROOT_DIR, 'index.html'));
+  const indexPath = path.join(ROOT_DIR, 'index.html');
+  const sent = sendFastTextAsset(req, res, indexPath, '.html', 'no-cache');
+  if (sent !== null) return sent;
+  res.sendFile(indexPath);
 });
 
 if (require.main === module) {

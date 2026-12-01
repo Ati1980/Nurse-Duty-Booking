@@ -9,6 +9,10 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>ระบบตาราง Booking เวรพยาบาล</title>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -17,8 +21,6 @@
     };
   </script>
 
-  <!-- Chart.js for Admin Duty Statistics -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -50,7 +52,7 @@
             <div
               class="header-glass-logo w-14 h-14 sm:w-16 sm:h-16 md:w-[68px] md:h-[68px] p-1 rounded-2xl sm:rounded-3xl flex items-center justify-center shrink-0 overflow-hidden transition-all duration-300 hover:scale-105">
               <img src="/src/assets/images/nurse_emblem_modern_1795851876367.jpg" alt="โลโก้ระบบเวรพยาบาล"
-                referrerpolicy="no-referrer"
+                referrerpolicy="no-referrer" decoding="async" fetchpriority="high"
                 class="header-logo-modern-img w-full h-full object-contain mix-blend-multiply select-none" />
             </div>
             <div>
@@ -2118,12 +2120,9 @@
     </div>
   </div>
 
-  <!-- 1. โหลดไลบรารี Supabase SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- 2. โหลดไฟล์สคริปต์หลักเดิม -->
-  <script src="js/exceljs.min.js"></script>
-  <script src="js/app.js"></script>
+  <!-- 1. โหลดไลบรารี Supabase SDK และสคริปต์หลักแบบ defer เพื่อไม่บล็อกการแสดงผลหน้าแรก -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/app.js"></script>
 
   <!-- MODAL: กำหนดวันสลับ 2 เวร / 3 เวร (CUSTOM SHIFT) -->
   <div id="customShiftModal"

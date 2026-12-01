@@ -1660,9 +1660,64 @@ window.setDashboardFilter = function (filter) {
   renderPublicDashboard();
 };
 
+let dirtyPublicCalViews = { grid: true, daily: true };
+const _lazyScriptPromises = Object.create(null);
+
+function loadScriptOnce(src, isLoadedCheck) {
+  if (typeof isLoadedCheck === 'function' && isLoadedCheck()) {
+    return Promise.resolve();
+  }
+  if (_lazyScriptPromises[src]) return _lazyScriptPromises[src];
+  _lazyScriptPromises[src] = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = (err) => {
+      delete _lazyScriptPromises[src];
+      reject(err);
+    };
+    document.head.appendChild(script);
+  });
+  return _lazyScriptPromises[src];
+}
+
+function ensureChartJS() {
+  return loadScriptOnce('https://cdn.jsdelivr.net/npm/chart.js', () => typeof Chart !== 'undefined');
+}
+
+function ensureExcelJS() {
+  return loadScriptOnce('js/exceljs.min.js', () => typeof ExcelJS !== 'undefined');
+}
+
+function buildDayShiftIndex() {
+  const byDay = Object.create(null);
+  const roster = (monthState && monthState.roster) || {};
+  for (let i = 0; i < NURSES.length; i++) {
+    const n = NURSES[i];
+    const nDays = roster[n.id];
+    if (!nDays) continue;
+    const dayKeys = Object.keys(nDays);
+    for (let k = 0; k < dayKeys.length; k++) {
+      const d = dayKeys[k];
+      const shifts = nDays[d];
+      if (!Array.isArray(shifts) || shifts.length === 0) continue;
+      let bucket = byDay[d];
+      if (!bucket) bucket = byDay[d] = { M: [], A: [], N: [] };
+      for (let j = 0; j < shifts.length; j++) {
+        const s = shifts[j];
+        if (bucket[s]) bucket[s].push(n);
+      }
+    }
+  }
+  return byDay;
+}
+
 function renderPublicDashboard() {
   const daysCount = getDaysCount(currentYear, currentMonth);
   const firstDayIndex = getFirstDayIndex(currentYear, currentMonth);
+  const isGridMode = (calendarViewMode === 'grid');
+  const dayShiftIndex = buildDayShiftIndex();
 
   const subTitle = document.getElementById('dashCalendarSubtitle');
   if (subTitle) {
@@ -1682,7 +1737,7 @@ function renderPublicDashboard() {
   }
 
   const calHeader = document.getElementById('mainCalendarHeader');
-  if (calHeader) {
+  if (calHeader && !calHeader.dataset.initialized) {
     calHeader.innerHTML = CALENDAR_HEADERS.map(ch => `
       <div class="py-1.5 px-1 sm:py-2.5 sm:px-2 text-center rounded-xl sm:rounded-2xl border ${ch.headerClass} shadow-xs backdrop-blur-md flex flex-col items-center justify-center">
         <div class="text-xs sm:text-base font-black tracking-tight leading-tight">
@@ -1693,6 +1748,7 @@ function renderPublicDashboard() {
         </div>
       </div>
     `).join('');
+    calHeader.dataset.initialized = '1';
   }
 
   let totalShiftsCount = 0;
@@ -1701,37 +1757,43 @@ function renderPublicDashboard() {
   let totalBookingsCount = 0;
 
   const todayNow = new Date();
-  const calGrid = document.getElementById('mainCalendarGrid');
+  const calGrid = isGridMode ? document.getElementById('mainCalendarGrid') : null;
   let calHtml = '';
 
-  for (let pad = 0; pad < firstDayIndex; pad++) {
-    calHtml += `<div class="main-cal-empty-cell p-1 sm:p-2 flex items-start justify-end text-slate-400/60 select-none"><span class="opacity-35 font-mono text-[9px] sm:text-xs">•</span></div>`;
+  if (isGridMode) {
+    for (let pad = 0; pad < firstDayIndex; pad++) {
+      calHtml += `<div class="main-cal-empty-cell p-1 sm:p-2 flex items-start justify-end text-slate-400/60 select-none"><span class="opacity-35 font-mono text-[9px] sm:text-xs">•</span></div>`;
+    }
   }
 
   for (let d = 1; d <= daysCount; d++) {
+    const activeShiftsThisDay = (typeof getActiveShiftsForDay === 'function')
+      ? getActiveShiftsForDay(d)
+      : (shiftMode === 2 ? ['M', 'A'] : ['M', 'A', 'N']);
+    const dayBucket = dayShiftIndex[d];
+
+    totalShiftsCount += activeShiftsThisDay.length;
+
+    if (!isGridMode) {
+      for (let idx = 0; idx < activeShiftsThisDay.length; idx++) {
+        const s = activeShiftsThisDay[idx];
+        const count = dayBucket && dayBucket[s] ? dayBucket[s].length : 0;
+        totalBookingsCount += count;
+        if (count === 0) unassignedShiftsCount++;
+        else assignedShiftsCount++;
+      }
+      continue;
+    }
+
     const dt = new Date(currentYear, currentMonth, d);
     const dayOfWeek = dt.getDay();
     const holiday = getThaiHoliday(currentYear, currentMonth, d);
     const isToday = (d === todayNow.getDate() && currentMonth === todayNow.getMonth() && currentYear === todayNow.getFullYear());
     let shiftRowsHtml = '';
 
-    // =========================================================================
-    // 👉 ข้อ 2.4: ดึงรายการเวรตามวันที่ d (รองรับทั้งแบบ 2 เวร, 3 เวร และ Custom)
-    // =========================================================================
-    const activeShiftsThisDay = (typeof getActiveShiftsForDay === 'function')
-      ? getActiveShiftsForDay(d)
-      : (shiftMode === 2 ? ['M', 'A'] : ['M', 'A', 'N']);
-
-    totalShiftsCount += activeShiftsThisDay.length;
-
     activeShiftsThisDay.forEach(s => {
       const shiftObj = SHIFTS[s];
-      const assigned = [];
-      NURSES.forEach(n => {
-        const shifts = (monthState.roster[n.id] && monthState.roster[n.id][d]) || [];
-        if (shifts.includes(s)) assigned.push(n);
-      });
-
+      const assigned = (dayBucket && dayBucket[s]) ? dayBucket[s] : [];
       const count = assigned.length;
       totalBookingsCount += count;
       const isUnassigned = (count === 0);
@@ -1813,7 +1875,7 @@ function renderPublicDashboard() {
     `;
   }
 
-  if (calGrid) calGrid.innerHTML = calHtml;
+  if (isGridMode && calGrid) calGrid.innerHTML = calHtml;
 
   const statTotal = document.getElementById('dashStatTotal');
   if (statTotal) statTotal.innerText = `${totalShiftsCount} เวร`;
@@ -1850,8 +1912,13 @@ function renderPublicDashboard() {
     }
   }
 
-  if (typeof renderPublicDashboardDailyCards === 'function') {
-    renderPublicDashboardDailyCards();
+  if (!isGridMode && typeof renderPublicDashboardDailyCards === 'function') {
+    renderPublicDashboardDailyCards(dayShiftIndex);
+    dirtyPublicCalViews.daily = false;
+    dirtyPublicCalViews.grid = true;
+  } else {
+    dirtyPublicCalViews.grid = false;
+    dirtyPublicCalViews.daily = true;
   }
   updateCalendarViewDisplay();
 }
@@ -1859,6 +1926,10 @@ function renderPublicDashboard() {
 window.setCalendarViewMode = function (mode) {
   calendarViewMode = mode;
   try { localStorage.setItem('nurse_cal_view_mode', mode); } catch (e) { }
+  if (dirtyPublicCalViews[mode]) {
+    renderPublicDashboard();
+    return;
+  }
   updateCalendarViewDisplay();
 };
 
@@ -1884,7 +1955,7 @@ function updateCalendarViewDisplay() {
   }
 }
 
-function renderPublicDashboardDailyCards() {
+function renderPublicDashboardDailyCards(precomputedIndex) {
   const dailyContainer = document.getElementById('mainCalendarDailyContainer');
   if (!dailyContainer) return;
 
@@ -1892,6 +1963,7 @@ function renderPublicDashboardDailyCards() {
   const todayNow = new Date();
   const isConfirmed = Boolean(monthState && monthState.isConfirmed);
   const monthName = THAI_MONTHS[currentMonth] || '';
+  const dayShiftIndex = precomputedIndex || buildDayShiftIndex();
 
   const shiftSvgMap = {
     M: `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none">
@@ -1929,15 +2001,11 @@ function renderPublicDashboardDailyCards() {
     let totalDayShifts = activeShiftsThisDay.length;
     let coveredDayShifts = 0;
     let shiftRowsHtml = '';
+    const dayBucket = dayShiftIndex[d];
 
     activeShiftsThisDay.forEach(s => {
       const shiftObj = SHIFTS[s];
-      const assigned = [];
-      NURSES.forEach(n => {
-        const shifts = (monthState.roster[n.id] && monthState.roster[n.id][d]) || [];
-        if (shifts.includes(s)) assigned.push(n);
-      });
-
+      const assigned = (dayBucket && dayBucket[s]) ? dayBucket[s] : [];
       const count = assigned.length;
       const isUnassigned = (count === 0);
       if (!isUnassigned) coveredDayShifts++;
@@ -3304,7 +3372,17 @@ function renderDutyChart() {
   }
 
   const canvas = document.getElementById('dutyChartCanvas');
-  if (!canvas || typeof Chart === 'undefined') return;
+  if (!canvas) return;
+  if (typeof Chart === 'undefined') {
+    ensureChartJS()
+      .then(() => {
+        if (activeView === 'admin' && adminActiveSubView === 'chart') {
+          renderDutyChart();
+        }
+      })
+      .catch(err => console.warn('Chart.js lazy-load failed:', err));
+    return;
+  }
 
   if (dutyChartInstance) {
     dutyChartInstance.destroy();
@@ -4153,8 +4231,12 @@ window.submitNurseBookingToSheet = async function () {
   }
 };
 
+let isFetchingRoster = false;
+
 window.fetchRosterFromSheet = async function (showLoadingToast = false) {
   if (!supabase) return;
+  if (isFetchingRoster && !showLoadingToast) return;
+  isFetchingRoster = true;
   if (showLoadingToast) {
     window.showToast?.("🔄 กำลังโหลดข้อมูลล่าสุด...");
   }
@@ -4188,7 +4270,7 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
       fetchedRoster[row.nurse_id][row.day] = row.shifts || [];
     });
 
-    const currentRosterStr = JSON.stringify(fetchedRoster);
+    const currentRosterStr = `${isConfirmed ? 1 : 0}|${JSON.stringify(fetchedRoster)}`;
 
     if (currentUser && currentUser.role === 'admin' && typeof hasAdminUnsavedChanges !== 'undefined' && hasAdminUnsavedChanges) {
       return;
@@ -4199,7 +4281,7 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
 
       if (!monthState) monthState = {};
       monthState.isConfirmed = isConfirmed;
-      monthState.roster = JSON.parse(JSON.stringify(fetchedRoster));
+      monthState.roster = fetchedRoster;
 
       if (currentUser && currentUser.role === 'nurse') {
         const myShifts = fetchedRoster[currentUser.nurseId] || {};
@@ -4212,10 +4294,13 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
 
       localStorage.setItem(getStorageKey(), JSON.stringify(monthState));
 
-      renderPublicDashboard();
-      if (activeView === 'personal') renderNurseCalendar();
-      if (activeView === 'admin') renderAdminView();
-      if (activeView === 'excel') renderExcelView('userExcelViewContent');
+      dirtyPublicCalViews.grid = true;
+      dirtyPublicCalViews.daily = true;
+
+      if (activeView === 'dashboard') renderPublicDashboard();
+      else if (activeView === 'personal') renderNurseCalendar();
+      else if (activeView === 'admin') renderAdminView();
+      else if (activeView === 'excel') renderExcelView('userExcelViewContent');
 
       const fastClaimModal = document.getElementById('fastClaimModal');
       if (fastClaimModal && !fastClaimModal.classList.contains('hidden')) {
@@ -4232,6 +4317,8 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
     }
   } catch (e) {
     console.error("Fetch roster error from Supabase:", e);
+  } finally {
+    isFetchingRoster = false;
   }
 };
 
@@ -4733,6 +4820,15 @@ async function exportRoster() {
   const yearBE = currentYear + 543;
   const fileNameBase = `ตารางเวรพยาบาล_${monthName}_${yearBE}`;
 
+  if (typeof ExcelJS === 'undefined') {
+    window.showToast?.('⏳ กำลังโหลดเครื่องมือสร้างไฟล์ Excel...');
+    try {
+      await ensureExcelJS();
+    } catch (err) {
+      window.showToast?.('❌ โหลด Excel ไม่สำเร็จ กรุณาลองอีกครั้ง');
+      return;
+    }
+  }
   if (typeof ExcelJS === 'undefined') {
     window.showToast?.('❌ โหลด Excel ไม่สำเร็จ รีเฟรชอีกครั้ง');
     return;
@@ -5668,11 +5764,15 @@ document.addEventListener('DOMContentLoaded', () => {
     initShiftToggleListeners();
     switchView('dashboard');
 
-    setTimeout(() => {
-      if (typeof window.fetchRosterFromSheet === 'function') {
-        window.fetchRosterFromSheet();
+    if (typeof window.fetchRosterFromSheet === 'function') {
+      window.fetchRosterFromSheet();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && typeof window.fetchRosterFromSheet === 'function') {
+        window.fetchRosterFromSheet(false);
       }
-    }, 400);
+    });
 
   } catch (err) {
     console.error("Initialization Failed:", err);
@@ -6149,10 +6249,14 @@ function toLocalTimeInputValue(d) {
   return `${hh}:${mm}`;
 }
 
+let isFetchingAutoSchedules = false;
+
 window.loadAutoSchedules = async function (fromPoll = false) {
+  if (fromPoll && isFetchingAutoSchedules) return;
   if (!fromPoll && Object.keys(autoSchedulesMap).length === 0) {
     autoSchedulesMap = getAutoScheduleLocalMap();
   }
+  isFetchingAutoSchedules = true;
   try {
     const res = await fetch('/api/auto-schedules', { cache: 'no-store' });
     if (res.ok) {
@@ -6166,6 +6270,8 @@ window.loadAutoSchedules = async function (fromPoll = false) {
     if (!fromPoll) {
       autoSchedulesMap = getAutoScheduleLocalMap();
     }
+  } finally {
+    isFetchingAutoSchedules = false;
   }
   renderAutoScheduleBanner();
   window.tickAutoScheduleChecker();
