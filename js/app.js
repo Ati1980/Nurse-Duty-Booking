@@ -765,6 +765,9 @@ function renderNurseDropdownList() {
   const container = document.getElementById('nurseListDropdown');
   if (!container) return;
 
+  const sig = NURSES.map(n => `${n.id}:${n.name}:${n.num}:${n.color}`).join('|');
+  if (container.dataset.nurseSig === sig && container.childElementCount > 0) return;
+
   container.innerHTML = NURSES.map(n => `
     <div onclick="selectNurseForLogin('${n.id}')"
       class="flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
@@ -775,6 +778,7 @@ function renderNurseDropdownList() {
       <span class="text-[10px] font-mono font-bold text-slate-400 shrink-0">${n.id}</span>
     </div>
   `).join('');
+  container.dataset.nurseSig = sig;
 }
 
 let keypadCurrentPin = "";
@@ -825,7 +829,7 @@ window.pressKeypad = function (digit, btnEl, ev) {
     if (keypadCurrentPin.length === 4) {
       setTimeout(() => {
         submitKeypadLogin();
-      }, 170);
+      }, 35);
     }
   }
 };
@@ -931,12 +935,6 @@ window.openNurseLoginModal = function (optionalContext) {
   }
 
   if (modal) modal.classList.remove('hidden');
-  const grid = document.getElementById('nursePinKeypadGrid');
-  if (grid) {
-    grid.classList.remove('admin-pin-keypad-open');
-    void grid.offsetWidth;
-    grid.classList.add('admin-pin-keypad-open');
-  }
   document.removeEventListener('keydown', handleNurseModalKeydown);
   document.addEventListener('keydown', handleNurseModalKeydown);
 };
@@ -953,28 +951,11 @@ window.closeNurseLoginModal = function () {
   updateKeypadDotsUI();
 };
 
-function spawnAdminKeyRipple(btnEl, ev) {
+function spawnAdminKeyRipple(btnEl) {
   if (!btnEl) return;
-  try {
-    btnEl.classList.remove('is-pressed');
-    void btnEl.offsetWidth;
-    btnEl.classList.add('is-pressed');
-    setTimeout(() => btnEl.classList.remove('is-pressed'), 160);
-
-    const rect = btnEl.getBoundingClientRect();
-    const ripple = document.createElement('span');
-    ripple.className = 'admin-pin-ripple';
-    let x = rect.width / 2;
-    let y = rect.height / 2;
-    if (ev && typeof ev.clientX === 'number' && ev.clientX > 0) {
-      x = ev.clientX - rect.left;
-      y = ev.clientY - rect.top;
-    }
-    ripple.style.left = `${x}px`;
-    ripple.style.top = `${y}px`;
-    btnEl.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 520);
-  } catch (e) { }
+  btnEl.classList.add('is-pressed');
+  clearTimeout(btnEl.__pressTimer);
+  btnEl.__pressTimer = setTimeout(() => btnEl.classList.remove('is-pressed'), 100);
 }
 
 function setAdminPinErrorVisible(show) {
@@ -1022,7 +1003,7 @@ window.pressAdminKeypad = function (digit, btnEl, ev) {
     if (adminKeypadCurrentPin.length === 4) {
       setTimeout(() => {
         submitAdminKeypadLogin();
-      }, 170);
+      }, 35);
     }
   }
 };
@@ -1088,12 +1069,6 @@ window.openAdminLoginModal = function () {
   updateAdminKeypadDotsUI();
   const modal = document.getElementById('adminLoginModal');
   if (modal) modal.classList.remove('hidden');
-  const grid = document.getElementById('adminPinKeypadGrid');
-  if (grid) {
-    grid.classList.remove('admin-pin-keypad-open');
-    void grid.offsetWidth;
-    grid.classList.add('admin-pin-keypad-open');
-  }
   document.removeEventListener('keydown', handleAdminModalKeydown);
   document.addEventListener('keydown', handleAdminModalKeydown);
 };
@@ -1202,83 +1177,6 @@ window.showToast = function (message, duration = 2800) {
   }, duration);
 };
 
-function triggerFireworks(durationMs = 1800) {
-  try {
-    const existing = document.getElementById('celebrationFireworksCanvas');
-    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-
-    const canvas = document.createElement('canvas');
-    canvas.id = 'celebrationFireworksCanvas';
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.width = '100vw';
-    canvas.style.height = '100vh';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.zIndex = '99999';
-    document.body.appendChild(canvas);
-
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4', '#eab308', '#ffffff', '#6366f1'];
-    const particles = [];
-
-    function createBurst(x, y, particleCount = 45) {
-      for (let i = 0; i < particleCount; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 6.5 + 2.5;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size: Math.random() * 3.5 + 1.5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          alpha: 1,
-          decay: Math.random() * 0.025 + 0.015,
-          gravity: 0.12,
-          friction: 0.96
-        });
-      }
-    }
-
-    createBurst(width * 0.5, height * 0.35, 55);
-    setTimeout(() => createBurst(width * 0.25, height * 0.38, 45), 180);
-    setTimeout(() => createBurst(width * 0.75, height * 0.36, 45), 320);
-
-    const startTime = performance.now();
-    function render() {
-      const elapsed = performance.now() - startTime;
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.vx *= p.friction; p.vy *= p.friction; p.vy += p.gravity;
-        p.x += p.vy;
-        p.alpha -= p.decay;
-
-        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      if (elapsed < durationMs || particles.length > 0) {
-        requestAnimationFrame(render);
-      } else if (canvas.parentNode) {
-        canvas.parentNode.removeChild(canvas);
-      }
-    }
-    requestAnimationFrame(render);
-  } catch (err) { }
-}
-
 async function loginAsNurse(nurseId, enteredPin, options = {}) {
   const nurse = NURSES.find(n => n.id === nurseId);
   if (!nurse) {
@@ -1298,48 +1196,43 @@ async function loginAsNurse(nurseId, enteredPin, options = {}) {
   closeNurseLoginModal();
   updateAuthUI();
 
-  // 1. ดึงข้อมูลจริงล่าสุดจาก Supabase ก่อน เพื่อให้ได้ฐานข้อมูลที่ถูกต้องที่สุด
-  if (typeof window.fetchRosterFromSheet === 'function') {
+  // ดึงข้อมูลจาก Supabase แบบไม่บล็อกหน้าจอ หากเคยซิงค์รอบแรกมาแล้ว
+  const needsInitialSync = !lastKnownRosterHash;
+  if (needsInitialSync && typeof window.fetchRosterFromSheet === 'function') {
     await window.fetchRosterFromSheet(false);
   }
 
-  // 2. บันทึก Snapshot ล่าสุดจาก Supabase ไว้เปรียบเทียบหา Pending Changes
   const serverShifts = (monthState.roster && monthState.roster[nurse.id]) || {};
   syncedNurseShiftsSnapshot = JSON.parse(JSON.stringify(serverShifts));
   localStorage.setItem(`nurse_synced_shifts_${nurse.id}_${currentYear}_${currentMonth}`, JSON.stringify(syncedNurseShiftsSnapshot));
 
-  // 3. ตรวจสอบว่ามี Draft ที่ User เคยเลือกค้างไว้หรือไม่
   const draftKey = `nurse_draft_${nurse.id}_${currentYear}_${currentMonth}`;
   const savedDraft = localStorage.getItem(draftKey);
 
   if (savedDraft) {
     try {
-      // ✅ กรณีมี Draft ค้าง: นำ Draft มาใส่เพื่อให้ User ทำต่อได้
       if (!monthState.roster) monthState.roster = {};
       monthState.roster[nurse.id] = JSON.parse(savedDraft);
     } catch (e) {
       console.error('Error loading nurse draft:', e);
     }
   } else {
-    // ✅ กรณีเข้าระบบครั้งแรก (ไม่มี Draft): ให้ยึดตามฐานข้อมูล Supabase เป็นหลัก ไม่เอาค่ามั่วในเครื่องมาแสดง
     if (!monthState.roster) monthState.roster = {};
     monthState.roster[nurse.id] = JSON.parse(JSON.stringify(serverShifts));
   }
 
-  // 4. กรณีที่คลิกเลือกเวรจากหน้าปฏิทินก่อน Login
   if (savedPendingShift) {
     const { day, shift } = savedPendingShift;
     if (!monthState.roster[nurse.id]) monthState.roster[nurse.id] = {};
     if (!monthState.roster[nurse.id][day]) monthState.roster[nurse.id][day] = [];
     if (!monthState.roster[nurse.id][day].includes(shift)) {
       monthState.roster[nurse.id][day].push(shift);
-      saveMonthState();
     }
   }
 
-  // 5. บันทึกสถานะและเรนเดอร์หน้าจอ
   saveMonthState();
-  renderPublicDashboard();
+  dirtyPublicCalViews.grid = true;
+  dirtyPublicCalViews.daily = true;
   switchView('personal');
   updatePendingShiftBadgeUI();
 
@@ -1355,7 +1248,10 @@ async function loginAsNurse(nurseId, enteredPin, options = {}) {
     checkAndOpenFastClaimModalOnLogin();
   }
 
-  triggerFireworks(1800);
+  if (!needsInitialSync && !savedDraft && !savedPendingShift && typeof window.fetchRosterFromSheet === 'function') {
+    window.fetchRosterFromSheet(false);
+  }
+
   return true;
 }
 
@@ -1370,7 +1266,6 @@ function loginAsAdmin(password, options = {}) {
     closeAdminLoginModal();
     updateAuthUI();
     switchView('admin');
-    triggerFireworks(1800);
     return true;
   }
   if (!options.silentAlert) {
