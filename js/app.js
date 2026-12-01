@@ -671,8 +671,11 @@ function updateRealTimeClock() {
   const mm = String(dNow.getMinutes()).padStart(2, '0');
   const ss = String(dNow.getSeconds()).padStart(2, '0');
 
-  dateEl.textContent = `${dayName}ที่ ${dayNum} ${monthName} ${yearBE}`;
-  timeEl.textContent = `${hh}:${mm}:${ss} น.`;
+  const dateStr = `${dayName}ที่ ${dayNum} ${monthName} ${yearBE}`;
+  const timeStr = `${hh}:${mm}:${ss} น.`;
+
+  if (dateEl.textContent !== dateStr) dateEl.textContent = dateStr;
+  if (timeEl.textContent !== timeStr) timeEl.textContent = timeStr;
 }
 
 function getDaysCount(year, month) {
@@ -6184,8 +6187,8 @@ function renderAutoScheduleBanner() {
   if (!banner) return;
 
   if (!sched) {
-    banner.classList.add('hidden');
-    banner.innerHTML = '';
+    if (!banner.classList.contains('hidden')) banner.classList.add('hidden');
+    if (banner.innerHTML !== '') banner.innerHTML = '';
     return;
   }
 

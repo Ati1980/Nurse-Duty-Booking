@@ -10,9 +10,10 @@
 }
 
 html {
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   width: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -26,8 +27,8 @@ body {
   min-height: 100vh;
   color: #0f172a;
   position: relative;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -6809,6 +6810,272 @@ html.dark .summary-glass-tfoot {
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(19, 78, 74, 0.45) 100%);
   border-top-color: rgba(56, 189, 248, 0.4);
 }
+
+/* ==========================================================================
+   MOBILE & TOUCH FLUIDITY ENGINE (GPU COMPOSITING + SCROLL + TOUCH FEEDBACK)
+   ========================================================================== */
+
+/* Fast touch response & momentum scroll across all viewports */
+button,
+a,
+select,
+input,
+[role="button"],
+.cal-shift-row,
+.daily-shift-glass-row,
+.main-cal-day-cell,
+.nurse-card-modern,
+#mobileBottomNav .mobile-glass-nav-btn,
+.glass-pill-tab,
+.btn-glass,
+.btn-glass-primary,
+.btn-glass-secondary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calendar-scroll-wrapper,
+.overflow-x-auto,
+.glass-modal,
+.booking-modal-sheet,
+[id$="Modal"] .overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Isolate repeated card/row layouts to prevent full-document reflow during scroll */
+.main-cal-day-cell,
+.daily-agenda-glass-card,
+.stat-glass-card,
+.nurse-stat-glass,
+.excel-nurse-glass-card,
+.excel-glass-card,
+.summary-glass-row {
+  contain: layout style;
+}
+
+@media screen and (max-width: 1024px) {
+  /* 1. Eliminate software full-viewport background-attachment: fixed repaints on scroll */
+  body {
+    background-image: none !important;
+    background-attachment: scroll !important;
+  }
+
+  html.dark body {
+    background-image: none !important;
+    background-attachment: scroll !important;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #7ccce6;
+    background-image:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 165, 233, 0.1) 100%),
+      url('/assets/aistudio/copy-space-heart-shape-stethoscope_62099c3a.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transform: translate3d(0, 0, 0);
+  }
+
+  html.dark body::before {
+    background-color: #080d1a;
+    background-image:
+      linear-gradient(135deg, rgba(8, 13, 26, 0.78) 0%, rgba(3, 6, 15, 0.84) 100%),
+      url('/assets/aistudio/copy-space-heart-shape-stethoscope_62099c3a.jpg');
+  }
+
+  /* 2. Disable stacked backdrop-filter blurs that bottleneck mobile GPU compositors */
+  [class*="backdrop-blur"],
+  .glass-container,
+  .glass-card,
+  .glass-header,
+  .header-glass-logo,
+  .header-glass-btn,
+  .realtime-clock-glass,
+  .glass-pill-dock,
+  .glass-pill-tab,
+  .stat-glass-card,
+  .dash-stat-glass-icon,
+  .cal-glass-container,
+  .main-cal-day-cell,
+  .cal-shift-row,
+  .nurse-card-modern,
+  .app-glass-toast,
+  .admin-modal-glass-sheet,
+  .admin-pin-box,
+  .admin-keypad-btn,
+  .excel-glass-section,
+  .excel-subtitle-glass,
+  .excel-glass-card,
+  .excel-nurse-glass-card,
+  .excel-storck-note-banner,
+  #publicDashboardSection.dashboard-glass-bg,
+  #publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass,
+  #adminControlsSection.admin-controls-glass-card,
+  #adminControlsSection .admin-action-toolbar,
+  #adminControlsSection .admin-sub-glass-card,
+  #nursePersonalSection.nurse-personal-glass-section,
+  #nursePersonalSection .nurse-stat-glass,
+  #nursePersonalSection .nurse-cal-glass-card,
+  #nursePersonalSection .nurse-btn-crystal,
+  #nursePersonalSection .nurse-holiday-strip,
+  .daily-agenda-glass-card,
+  .daily-shift-glass-row,
+  .summary-stats-glass-card,
+  .summary-kpi-card,
+  .summary-glass-table-wrap,
+  #mobileBottomNav.mobile-glass-dock,
+  .booking-modal-sheet,
+  .booking-dropdown-menu,
+  .booking-date-pill,
+  .booking-shift-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* High-opacity bright frosted fallbacks so mobile stays crisp & glassy without blur lag */
+  #publicDashboardSection.dashboard-glass-bg,
+  #nursePersonalSection.nurse-personal-glass-section,
+  .excel-glass-section,
+  #adminControlsSection.admin-controls-glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.92) 55%, rgba(245, 243, 255, 0.92) 100%) !important;
+    animation: none !important;
+    background-size: 100% 100% !important;
+  }
+
+  html.dark #publicDashboardSection.dashboard-glass-bg,
+  html.dark #nursePersonalSection.nurse-personal-glass-section,
+  html.dark .excel-glass-section,
+  html.dark #adminControlsSection.admin-controls-glass-card {
+    background: linear-gradient(140deg, rgba(15, 23, 42, 0.95) 0%, rgba(17, 24, 39, 0.94) 60%, rgba(30, 41, 59, 0.93) 100%) !important;
+  }
+
+  .cal-glass-container,
+  .daily-agenda-glass-card,
+  .summary-stats-glass-card,
+  .stat-glass-card,
+  .excel-glass-card,
+  .excel-nurse-glass-card {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  html.dark .cal-glass-container,
+  html.dark .daily-agenda-glass-card,
+  html.dark .summary-stats-glass-card,
+  html.dark .stat-glass-card,
+  html.dark .excel-glass-card,
+  html.dark .excel-nurse-glass-card {
+    background-color: rgba(15, 23, 42, 0.93) !important;
+  }
+
+  #mobileBottomNav.mobile-glass-dock {
+    background: rgba(255, 255, 255, 0.95) !important;
+    animation: none !important;
+  }
+
+  html.dark #mobileBottomNav.mobile-glass-dock {
+    background: rgba(15, 23, 42, 0.95) !important;
+  }
+
+  /* 3. Hide expensive blurred ambient orbs & heavy CSS filter: blur pseudo-layers */
+  .pointer-events-none[class*="blur-"],
+  #publicDashboardSection.dashboard-glass-bg::before,
+  #publicDashboardSection.dashboard-glass-bg::after,
+  #nursePersonalSection.nurse-personal-glass-section::before,
+  #adminControlsSection.admin-controls-glass-card::before,
+  .booking-modal-sheet::before {
+    display: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  /* 4. Stop idle continuous animations & layer promotions on mobile */
+  .glass-header::before,
+  .glass-header::after,
+  .header-logo-modern-img,
+  .header-glass-btn-login,
+  .header-glass-btn-login::after,
+  .header-glass-btn-admin,
+  .header-glass-btn-admin::after,
+  .admin-shield-icon,
+  .dash-cal-subtitle-glass::after,
+  .dash-cal-subtitle-dot,
+  .excel-subtitle-glass::after,
+  .excel-storck-note-banner::after,
+  .excel-hero-icon,
+  .excel-glass-card,
+  .excel-nurse-glass-card,
+  .daily-agenda-glass-card,
+  .daily-vacant-dot,
+  .nurse-stat-glass,
+  .booking-sun-icon,
+  .booking-cloud-icon,
+  .booking-moon-icon,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-icon-wrap,
+  #mobileBottomNav .mobile-glass-nav-btn.is-active .nav-icon-wrap::after,
+  #mobileBottomNav .mobile-glass-nav-btn.is-active svg rect,
+  #mobileBottomNav .mobile-glass-nav-btn.is-active svg circle,
+  #mobileBottomNav .mobile-glass-nav-btn.is-active svg path,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  /* Keep header wave layer static without mix-blend-mode/transform loop */
+  .glass-header::after {
+    mix-blend-mode: normal !important;
+  }
+
+  /* Fast compositor-only sheet entry */
+  .booking-modal-sheet,
+  .admin-modal-glass-sheet {
+    animation-duration: 0.18s !important;
+  }
+}
+
+/* 5. Prevent sticky hover states & heavy shadow transitions on touchscreens */
+@media (hover: none), (pointer: coarse) {
+  .stat-glass-card:hover,
+  .daily-agenda-glass-card:hover,
+  .daily-shift-glass-row:hover,
+  .cal-shift-row:hover,
+  .main-cal-day-cell:hover,
+  .nurse-card-modern:hover,
+  .excel-glass-card:hover,
+  .excel-nurse-glass-card:hover,
+  #mobileBottomNav .mobile-glass-nav-btn:hover {
+    transform: none !important;
+  }
+
+  .daily-shift-glass-row,
+  .cal-shift-row,
+  .main-cal-day-cell,
+  .nurse-card-modern,
+  #mobileBottomNav .mobile-glass-nav-btn,
+  .btn-glass,
+  .btn-glass-primary,
+  .btn-glass-secondary {
+    transition-property: transform, opacity, background-color, border-color !important;
+    transition-duration: 0.12s !important;
+  }
+
+  .daily-shift-glass-row:active,
+  .cal-shift-row:active,
+  #mobileBottomNav .mobile-glass-nav-btn:active,
+  .btn-glass:active,
+  .btn-glass-primary:active,
+  .btn-glass-secondary:active {
+    transform: scale(0.97) !important;
+    transition-duration: 0.08s !important;
+  }
+}
+
 
 
 
