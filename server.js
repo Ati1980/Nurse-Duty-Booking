@@ -5,15 +5,21 @@ const path = require('path');
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = '0.0.0.0';
-const SCHEDULES_FILE = path.join(__dirname, 'auto_schedules.json');
+const ROOT_DIR = fs.existsSync(path.join(process.cwd(), 'index.html')) ? process.cwd() : __dirname;
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const BUNDLED_SCHEDULES_FILE = path.join(ROOT_DIR, 'auto_schedules.json');
+const SCHEDULES_FILE = IS_VERCEL ? path.join('/tmp', 'auto_schedules.json') : BUNDLED_SCHEDULES_FILE;
 
 let schedulesCache = null;
 
 function loadSchedules() {
   if (schedulesCache) return schedulesCache;
   try {
-    if (fs.existsSync(SCHEDULES_FILE)) {
-      const raw = fs.readFileSync(SCHEDULES_FILE, 'utf8');
+    const sourceFile = fs.existsSync(SCHEDULES_FILE)
+      ? SCHEDULES_FILE
+      : (IS_VERCEL && fs.existsSync(BUNDLED_SCHEDULES_FILE) ? BUNDLED_SCHEDULES_FILE : null);
+    if (sourceFile) {
+      const raw = fs.readFileSync(sourceFile, 'utf8');
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         schedulesCache = parsed;
@@ -64,9 +70,14 @@ app.use(express.json());
 app.use((req, res, next) => {
   if (
     req.path === '/server.js' ||
+    req.path === '/vercel.json' ||
+    req.path === '/api/index.js' ||
     req.path === '/package.json' ||
     req.path === '/package-lock.json' ||
-    req.path === '/auto_schedules.json'
+    req.path === '/bun.lock' ||
+    req.path === '/auto_schedules.json' ||
+    req.path === '/db.json' ||
+    req.path === '/Code.gs'
   ) {
     return res.status(404).send('Not found');
   }
@@ -169,13 +180,13 @@ app.post('/api/auto-schedules/:year/:month/complete', (req, res) => {
   res.json({ status: 'success', schedule: item });
 });
 
-app.use(express.static(path.join(__dirname, 'public'), {
+app.use(express.static(path.join(ROOT_DIR, 'public'), {
   setHeaders: (res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   }
 }));
 
-app.use(express.static(path.join(__dirname), {
+app.use(express.static(ROOT_DIR, {
   index: 'index.html',
   setHeaders: (res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
@@ -183,9 +194,13 @@ app.use(express.static(path.join(__dirname), {
 }));
 
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server running at http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Server running at http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;
