@@ -41,15 +41,17 @@
 
     <!-- ==================== TOP NAVIGATION HEADER ==================== -->
     <header
-      class="glass-header rounded-3xl p-4 sm:p-5 mb-4 text-white shadow-lg border border-white/20 backdrop-blur-xl bg-gradient-to-r from-blue-600/90 via-sky-600/90 to-blue-700/90">
+      class="glass-header rounded-3xl p-4 sm:p-5 mb-4 text-white shadow-lg border border-white/25 backdrop-blur-xl">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
 
         <!-- Left: Branding & Mobile Theme Toggle -->
         <div class="flex items-center justify-between w-full md:w-auto">
           <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('dashboard')">
             <div
-              class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-sm text-xl sm:text-2xl">
-              🏥
+              class="header-glass-logo w-14 h-14 sm:w-16 sm:h-16 md:w-[68px] md:h-[68px] p-1 rounded-2xl sm:rounded-3xl flex items-center justify-center shrink-0 overflow-hidden transition-all duration-300 hover:scale-105">
+              <img src="/src/assets/images/nurse_emblem_modern_1795851876367.jpg" alt="โลโก้ระบบเวรพยาบาล"
+                referrerpolicy="no-referrer"
+                class="header-logo-modern-img w-full h-full object-contain mix-blend-multiply select-none" />
             </div>
             <div>
               <h1 class="text-base sm:text-lg md:text-xl font-black tracking-tight font-heading text-white">
@@ -60,7 +62,7 @@
 
           <!-- Mobile Theme Toggle -->
           <button id="themeToggleBtnMobile" onclick="toggleTheme()"
-            class="md:hidden w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-lg shadow-sm transition active:scale-90 text-white"
+            class="md:hidden w-9 h-9 rounded-2xl bg-white/20 hover:bg-white/32 border border-white/45 backdrop-blur-md flex items-center justify-center text-lg shadow-md shadow-sky-900/15 transition-all duration-200 hover:-translate-y-0.5 active:scale-90 text-white cursor-pointer"
             title="สลับโหมดสว่าง/มืด (Dark Mode)">
             🌙
           </button>
@@ -71,35 +73,47 @@
 
           <!-- Desktop Theme Toggle -->
           <button id="themeToggleBtnDesktop" onclick="toggleTheme()"
-            class="hidden md:flex w-10 h-10 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 items-center justify-center text-lg shadow-sm transition hover:scale-105 active:scale-95 text-white"
+            class="hidden md:flex w-10 h-10 rounded-2xl bg-white/22 hover:bg-white/35 border border-white/45 backdrop-blur-md items-center justify-center text-lg shadow-md shadow-sky-900/15 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 text-white cursor-pointer"
             title="สลับโหมดสว่าง/มืด (Dark Mode)">
             🌙
           </button>
 
-          <!-- When Unauthenticated: เปลี่ยนเป็นปุ่ม Login และ Admin ขนาดเท่ากันเป๊ะ -->
-          <div id="unauthButtons" class="flex items-center gap-2 sm:gap-3">
-            <!-- ปุ่ม Login (ขนาดปุ่มจองตารางเวรเดิม) -->
+          <!-- When Unauthenticated: เน้นปุ่ม Login เป็นหลัก และปุ่ม Admin แบบ Icon-Only ความสูงเท่ากัน -->
+          <div id="unauthButtons" class="flex items-stretch gap-2 sm:gap-2.5">
+            <!-- ปุ่ม Login (ปุ่มหลัก เด่นชัด Modern Glassy + Animation) -->
             <button id="btnOpenNurseLogin" onclick="openNurseLoginModal()"
-              class="group flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 border border-white/40 shadow-md shadow-sky-600/30 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              class="header-glass-btn header-glass-btn-login group relative overflow-hidden flex items-center gap-2.5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-2xl text-sm sm:text-[15px] font-black transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               title="เข้าสู่ระบบสำหรับพยาบาล (Login)">
-              <span class="text-lg sm:text-xl group-hover:scale-110 transition transform">👩‍⚕️</span>
-              <span class="tracking-wide">Login</span>
+              <span
+                class="login-avatar-badge w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden bg-sky-100 flex items-center justify-center shadow-md shadow-sky-500/35 ring-2 ring-white/90 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 shrink-0">
+                <img src="/assets/aistudio/female_nurse_login_icon.png" alt="พยาบาลผู้หญิง" referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover select-none" />
+              </span>
+              <span class="relative z-10 tracking-wide whitespace-nowrap">Login</span>
             </button>
 
-            <!-- ปุ่ม Admin (ปรับขนาดเท่ากับปุ่ม Login/จองตารางเวรเดิม) -->
+            <!-- ปุ่ม Admin (Icon-Only ความสูงเท่าปุ่ม Login + Glassy Shield Animation) -->
             <button id="btnOpenAdminLogin" onclick="openAdminLoginModal()"
-              class="group flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 hover:from-slate-800 hover:to-indigo-900 border border-white/30 shadow-md shadow-indigo-950/40 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-              title="เข้าสู่ระบบ Admin">
-              <span class="text-lg sm:text-xl group-hover:scale-110 transition transform">🛡️</span>
-              <span class="tracking-wide">Admin</span>
+              class="header-glass-btn header-glass-btn-admin group relative overflow-hidden flex items-center justify-center p-2 sm:p-2.5 aspect-square rounded-2xl opacity-95 hover:opacity-100 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer shrink-0"
+              title="เข้าสู่ระบบ Admin" aria-label="เข้าสู่ระบบ Admin">
+              <span
+                class="admin-shield-badge relative z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/15 border border-white/35 text-white flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300 shrink-0">
+                <svg class="admin-shield-svg w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_2px_6px_rgba(125,211,252,0.6)]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3l7 3v5.5c0 4.65-2.98 8.78-7 10.5-4.02-1.72-7-5.85-7-10.5V6l7-3z"
+                    fill="rgba(255,255,255,0.16)" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9.5 12.2l1.7 1.7 3.5-3.6" />
+                </svg>
+              </span>
             </button>
           </div>
 
-          <!-- When Authenticated: Profile Badge & Logout (Redesigned Exit) -->
+          <!-- When Authenticated: Profile Badge & Logout (Modern Glassy Exit) -->
           <div id="authControls" class="hidden flex items-center gap-2 flex-wrap">
             <div id="userProfileBadge"></div>
             <button onclick="handleLogout()"
-              class="group flex items-center gap-1.5 px-3 py-2 bg-rose-500/20 hover:bg-rose-500 border border-rose-300/40 hover:border-rose-400 text-rose-100 hover:text-white rounded-2xl text-xs font-black backdrop-blur-md shadow-sm transition-all duration-200 transform hover:scale-105 active:scale-95 cursor-pointer"
+              class="btn-glass-rose group flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-black"
               title="ออกจากระบบ (Exit)">
               <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor"
                 viewBox="0 0 24 24">
@@ -126,7 +140,7 @@
         <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 w-full lg:w-auto">
           <!-- ปุ่ม Back -->
           <button id="prevMonthBtn"
-            class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-400 border border-slate-200/90 dark:border-slate-700 shadow-sm hover:shadow transition transform active:scale-90 flex items-center justify-center shrink-0 cursor-pointer"
+            class="btn-glass-icon w-9 h-9 sm:w-10 sm:h-10 rounded-2xl text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0"
             title="เดือนก่อนหน้า">
             <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -134,10 +148,17 @@
           </button>
 
           <div
-            class="flex items-center justify-center bg-blue-50/70 dark:bg-slate-800 border border-blue-200/60 dark:border-slate-700 rounded-2xl px-3 py-1.5 gap-2 shadow-2xs flex-1 sm:flex-initial">
-            <span class="text-base sm:text-lg shrink-0">📅</span>
-            <select id="monthSelect"
-              class="font-black text-slate-800 dark:text-slate-100 bg-transparent border-none outline-none cursor-pointer text-xs sm:text-sm">
+            class="flex items-center justify-center bg-blue-50/70 dark:bg-slate-800 border border-blue-200/60 dark:border-slate-700 rounded-2xl px-2.5 sm:px-3 py-1.5 gap-2 shadow-2xs flex-1 sm:flex-initial">
+            <span
+              class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white inline-flex items-center justify-center shadow-sm shadow-sky-500/30 ring-1 ring-white/85 dark:ring-sky-300/25 shrink-0"
+              aria-hidden="true">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-2xs" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <select id="monthSelect" aria-label="เลือกเดือน"
+              class="month-year-clean-select font-black text-slate-800 dark:text-slate-100 bg-transparent border-none outline-none cursor-pointer text-xs sm:text-sm">
               <option value="0">มกราคม</option>
               <option value="1">กุมภาพันธ์</option>
               <option value="2">มีนาคม</option>
@@ -151,8 +172,8 @@
               <option value="10">พฤศจิกายน</option>
               <option value="11">ธันวาคม</option>
             </select>
-            <select id="yearSelect"
-              class="font-black text-blue-700 dark:text-blue-400 bg-transparent border-none outline-none cursor-pointer text-xs sm:text-sm">
+            <select id="yearSelect" aria-label="เลือกปี พ.ศ."
+              class="month-year-clean-select font-black text-blue-700 dark:text-blue-400 bg-transparent border-none outline-none cursor-pointer text-xs sm:text-sm">
               <option value="2026">2569</option>
               <option value="2027">2570</option>
               <option value="2028">2571</option>
@@ -165,7 +186,7 @@
 
           <!-- ปุ่ม Next -->
           <button id="nextMonthBtn"
-            class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-400 border border-slate-200/90 dark:border-slate-700 shadow-sm hover:shadow transition transform active:scale-90 flex items-center justify-center shrink-0 cursor-pointer"
+            class="btn-glass-icon w-9 h-9 sm:w-10 sm:h-10 rounded-2xl text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0"
             title="เดือนถัดไป">
             <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -173,27 +194,27 @@
           </button>
         </div>
 
-        <!-- Right: 3 ปุ่มลัด -->
+        <!-- Right: 3 ปุ่มลัด Modern Glassy -->
         <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-end w-full lg:w-auto">
           <!-- 1. ปุ่ม ปฏิทินหลัก -->
           <button id="topNavDashboardBtn" onclick="switchView('dashboard')"
-            class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border shadow-2xs transition active:scale-95 cursor-pointer">
+            class="btn-glass flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-extrabold">
             <span class="text-sm">📊</span>
             <span>ปฏิทินหลัก</span>
           </button>
 
-          <!-- 2. ปุ่ม สรุปตารางเวร -->
+          <!-- 2. ปุ่ม สรุปเวร -->
           <button id="topNavExcelBtn" onclick="switchView('excel')"
-            class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border shadow-2xs transition active:scale-95 cursor-pointer">
+            class="btn-glass flex-1 sm:flex-initial self-stretch min-w-0 sm:min-w-[120px] flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-extrabold">
             <span class="text-sm">📋</span>
-            <span>สรุปตารางเวร</span>
+            <span class="leading-tight text-center">สรุปเวร</span>
           </button>
 
           <!-- 3. ปุ่ม ตารางรวม (Admin เท่านั้นที่เห็น) -->
           <button id="topNavAdminBtn" onclick="switchView('admin')"
-            class="hidden flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border shadow-2xs transition active:scale-95 cursor-pointer">
+            class="hidden btn-glass flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-extrabold">
             <span class="text-sm">🛡️</span>
-            <span id="topNavAdminBtnText">ตารางรวม</span>
+            <span id="topNavAdminBtnText" class="leading-tight text-center">รวมทั้งหมด</span>
           </button>
         </div>
 
@@ -201,13 +222,21 @@
 
       <!-- Bottom Row: แถบแสดงวันที่และเวลาปัจจุบัน (Real-Time Clock) -->
       <div id="realTimeClockContainer"
-        class="flex items-center justify-center gap-2 bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 py-1.5 px-4 rounded-xl text-xs shadow-2xs backdrop-blur-md w-full">
-        <span class="text-sm text-blue-600 dark:text-blue-400">🕒</span>
-        <div class="text-center font-mono flex items-center gap-1.5 sm:gap-2">
-          <span id="realTimeClockDate" class="font-bold text-slate-700 dark:text-slate-200 text-xs sm:text-sm">--</span>
-          <span class="text-slate-300 dark:text-slate-600 font-bold">|</span>
-          <span id="realTimeClockTime" class="font-black text-blue-700 dark:text-blue-400 text-xs sm:text-sm">--:--:--
-            น.</span>
+        class="realtime-clock-glass flex items-center justify-center gap-2.5 sm:gap-3 py-2 px-3.5 sm:px-5 rounded-2xl text-xs w-full">
+        <span
+          class="realtime-clock-icon-tile w-6 h-6 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-white shrink-0"
+          aria-hidden="true">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 drop-shadow-2xs" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+              d="M12 8v4l3 2.2m6-2.2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </span>
+        <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap text-center">
+          <span id="realTimeClockDate"
+            class="realtime-clock-date font-heading font-semibold text-slate-700 dark:text-slate-200 text-xs sm:text-sm tracking-tight tabular-nums">--</span>
+          <span class="realtime-clock-divider h-3.5 w-px bg-sky-300/80 dark:bg-sky-700/60 shrink-0" aria-hidden="true"></span>
+          <span id="realTimeClockTime"
+            class="realtime-clock-time font-heading font-black text-xs sm:text-[15px] tracking-wide tabular-nums whitespace-nowrap">--:--:-- น.</span>
         </div>
       </div>
 
@@ -215,7 +244,7 @@
 
     <!-- ==================== VIEW 1: หน้า MAIN ในปฏิทิน ==================== -->
     <section id="publicDashboardSection"
-      class="glass-container rounded-3xl p-2.5 sm:p-5 md:p-8 shadow-2xl border border-white/60 mb-8 flex-1 w-full max-w-full overflow-hidden">
+      class="dashboard-glass-bg rounded-3xl p-2.5 sm:p-5 md:p-8 shadow-2xl mb-8 flex-1 w-full max-w-full overflow-hidden">
 
       <!-- Dashboard Title Banner -->
       <div
@@ -230,8 +259,12 @@
               <h2 class="text-lg sm:text-xl md:text-2xl font-black text-blue-950 dark:text-white font-heading">
                 ปฏิทินจองเวรประจำเดือน
               </h2>
-              <p id="dashCalendarSubtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                ประจำเดือน ตุลาคม 2569 | คลิกเลือกดูหรือจองเวรได้ทันที
+              <p id="dashCalendarSubtitle"
+                class="dash-cal-subtitle-glass inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1 rounded-xl mt-1.5 text-xs font-semibold">
+                <span class="dash-cal-subtitle-dot w-2 h-2 rounded-full shrink-0" aria-hidden="true"></span>
+                <span class="dash-cal-subtitle-month font-heading font-extrabold tracking-tight">ประจำเดือน ตุลาคม 2569</span>
+                <span class="dash-cal-subtitle-divider h-3 w-px shrink-0" aria-hidden="true"></span>
+                <span class="dash-cal-subtitle-hint">คลิกเลือกดูหรือจองเวรได้ทันที</span>
               </p>
             </div>
           </div>
@@ -240,113 +273,180 @@
         <!-- Quick Action on Dashboard -->
         <div class="flex items-center gap-2.5 flex-wrap">
           <button id="dashExcelShortcutBtn" onclick="switchView('excel')"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+            class="btn-glass-soft-emerald px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-1.5">
             <span class="text-base">📋</span>
             <span>สรุปตารางเวร</span>
           </button>
-          <button onclick="openPersonalBookingModal()"
-            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md transition flex items-center gap-1.5 cursor-pointer">
+          <button id="dashQuickBookBtn" onclick="handleDashboardQuickBookClick()"
+            class="btn-glass-primary px-4 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-1.5">
             <span class="text-base">✍️</span>
             <span>จองหลายวันพร้อมกัน</span>
           </button>
         </div>
       </div>
 
-      <!-- 4 Stat Cards Minimal + Animation -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mb-5">
+      <!-- 4 Stat Cards Bright Modern Glassy -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-2.5 sm:gap-3.5 mb-5">
         <div
-          class="glass-card p-3 sm:p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-xs flex items-center gap-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-default">
+          class="stat-glass-card stat-glass-blue relative overflow-hidden h-full p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2.5 sm:gap-3 transition-all duration-200 hover:-translate-y-1 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-blue-400/20 blur-xl"></div>
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl sm:text-2xl shrink-0 border border-blue-100 dark:border-blue-900">
-            📋
+            class="dash-stat-glass-icon dash-stat-glass-icon-blue relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl text-white flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="dash-stat-svg w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="dashIconGlassBlue" x1="3" y1="4" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14" />
+                </linearGradient>
+              </defs>
+              <rect x="3.5" y="5" width="17" height="15.5" rx="4" fill="url(#dashIconGlassBlue)" stroke="#ffffff" stroke-width="1.65" />
+              <path d="M3.5 9.5h17" stroke="#ffffff" stroke-width="1.65" stroke-opacity="0.9" />
+              <path d="M8 3.2v3M16 3.2v3" stroke="#ffffff" stroke-width="1.85" stroke-linecap="round" />
+              <rect x="7" y="12.2" width="4" height="2.4" rx="1" fill="#ffffff" />
+              <rect x="13" y="12.2" width="4" height="2.4" rx="1" fill="#ffffff" fill-opacity="0.65" />
+              <rect x="7" y="16" width="6.5" height="2.2" rx="1" fill="#ffffff" fill-opacity="0.75" />
+              <circle cx="16.2" cy="17.1" r="1.25" fill="#bae6fd" />
+            </svg>
           </div>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold truncate">เวรทั้งหมดในเดือนนี้</div>
-            <div id="dashStatTotal"
-              class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white font-heading tracking-tight">0 เวร
+          <div class="relative min-w-0 flex-1">
+            <div class="text-[10px] sm:text-xs text-blue-900/75 dark:text-blue-200/85 font-bold truncate">จำนวนเวรประจำเดือน</div>
+            <div class="flex items-center gap-1 sm:gap-2 flex-nowrap mt-0.5">
+              <div id="dashStatTotal"
+                class="text-base sm:text-2xl font-black text-slate-900 dark:text-white font-heading tracking-tight drop-shadow-2xs leading-tight whitespace-nowrap">0 เวร</div>
+              <span id="dashStatBookingsPctBadge"
+                class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-lg sm:rounded-xl text-[9.5px] sm:text-xs font-black tabular-nums bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-sm shadow-blue-500/30 ring-1 ring-white/80 dark:ring-blue-300/30 whitespace-nowrap shrink-0"
+                title="อัตราการจองเวร (จำนวนการจองเวรรวม ÷ จำนวนเวรทั้งหมด × 100)">
+                0%
+              </span>
             </div>
           </div>
         </div>
 
         <div
-          class="glass-card p-3 sm:p-4 rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/30 shadow-xs flex items-center gap-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-default">
+          class="stat-glass-card stat-glass-rose relative overflow-hidden h-full p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2.5 sm:gap-3 transition-all duration-200 hover:-translate-y-1 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-rose-400/25 blur-xl"></div>
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-500 text-white flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-xs">
-            🚨
+            class="dash-stat-glass-icon dash-stat-glass-icon-rose relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl text-white flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="dash-stat-svg w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="dashIconGlassRose" x1="5" y1="3" x2="19" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.16" />
+                </linearGradient>
+              </defs>
+              <path d="M12 3.75a5.5 5.5 0 0 0-5.5 5.5v3.35c0 .72-.27 1.41-.75 1.94l-.9 1A1.2 1.2 0 0 0 5.74 17.6h12.52a1.2 1.2 0 0 0 .89-2.06l-.9-1a2.9 2.9 0 0 1-.75-1.94V9.25a5.5 5.5 0 0 0-5.5-5.5Z" fill="url(#dashIconGlassRose)" stroke="#ffffff" stroke-width="1.65" stroke-linejoin="round" />
+              <path d="M9.6 18.2a2.55 2.55 0 0 0 4.8 0" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" />
+              <path d="M12 8.2v3.2" stroke="#ffffff" stroke-width="1.85" stroke-linecap="round" />
+              <circle cx="12" cy="14" r="1.1" fill="#ffffff" />
+              <circle cx="17.8" cy="5.6" r="2.2" fill="#fde047" stroke="#ffffff" stroke-width="1.15" />
+            </svg>
           </div>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-xs text-rose-700 dark:text-rose-300 font-black truncate">ยังไม่มีคนเลือก
-            </div>
+          <div class="relative min-w-0 flex-1">
+            <div class="text-[10px] sm:text-xs text-rose-800 dark:text-rose-200 font-black truncate">ยังไม่มีผู้จองเวร</div>
             <div id="dashStatUnassigned"
-              class="text-lg sm:text-2xl font-black text-rose-600 dark:text-rose-400 font-heading tracking-tight">0 เวร
-            </div>
+              class="text-base sm:text-2xl font-black text-rose-600 dark:text-rose-300 font-heading tracking-tight drop-shadow-2xs leading-tight mt-0.5 whitespace-nowrap">0 เวร</div>
           </div>
         </div>
 
         <div
-          class="glass-card p-3 sm:p-4 rounded-2xl border border-sky-200 dark:border-sky-900/50 bg-white/90 dark:bg-slate-900/90 shadow-xs flex items-center gap-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-default">
+          class="stat-glass-card stat-glass-sky relative overflow-hidden h-full p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2.5 sm:gap-3 transition-all duration-200 hover:-translate-y-1 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-cyan-400/25 blur-xl"></div>
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl sm:text-2xl shrink-0 border border-sky-100 dark:border-sky-900">
-            👥
+            class="dash-stat-glass-icon dash-stat-glass-icon-sky relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl text-white flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="dash-stat-svg w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="dashIconGlassSky" x1="3" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+                </linearGradient>
+              </defs>
+              <circle cx="9.2" cy="8.2" r="3.1" fill="url(#dashIconGlassSky)" stroke="#ffffff" stroke-width="1.65" />
+              <path d="M3.8 18.6c0-2.75 2.42-4.6 5.4-4.6s5.4 1.85 5.4 4.6" fill="url(#dashIconGlassSky)" stroke="#ffffff" stroke-width="1.65" stroke-linecap="round" />
+              <circle cx="16.4" cy="9.1" r="2.35" fill="#ffffff" fill-opacity="0.25" stroke="#ffffff" stroke-width="1.45" />
+              <circle cx="17.2" cy="16.2" r="3.6" fill="#38bdf8" fill-opacity="0.55" stroke="#ffffff" stroke-width="1.5" />
+              <path d="m15.65 16.25 1.05 1.05 2.15-2.25" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold truncate">เวรที่มีคนเลือกแล้ว</div>
+          <div class="relative min-w-0 flex-1">
+            <div class="text-[10px] sm:text-xs text-sky-900/75 dark:text-sky-200/85 font-bold truncate">เวรที่มีผู้จองแล้ว</div>
             <div id="dashStatAssigned"
-              class="text-lg sm:text-2xl font-black text-sky-950 dark:text-sky-300 font-heading tracking-tight">0 เวร
-            </div>
+              class="text-base sm:text-2xl font-black text-sky-950 dark:text-sky-200 font-heading tracking-tight drop-shadow-2xs leading-tight mt-0.5 whitespace-nowrap">0 เวร</div>
           </div>
         </div>
 
         <div
-          class="glass-card p-3 sm:p-4 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-white/90 dark:bg-slate-900/90 shadow-xs flex items-center gap-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-default">
+          class="stat-glass-card stat-glass-emerald relative overflow-hidden h-full p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2.5 sm:gap-3 transition-all duration-200 hover:-translate-y-1 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-emerald-400/25 blur-xl"></div>
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl sm:text-2xl shrink-0 border border-emerald-100 dark:border-emerald-900">
-            👩‍⚕️
+            class="dash-stat-glass-icon dash-stat-glass-icon-emerald relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl text-white flex items-center justify-center shrink-0"
+            aria-hidden="true">
+            <svg class="dash-stat-svg w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="dashIconGlassEmerald" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.16" />
+                </linearGradient>
+              </defs>
+              <rect x="4.5" y="4.5" width="15" height="16" rx="4" fill="url(#dashIconGlassEmerald)" stroke="#ffffff" stroke-width="1.65" />
+              <rect x="8.5" y="2.8" width="7" height="3.2" rx="1.4" fill="#ffffff" fill-opacity="0.9" />
+              <path d="M12 9.4v5.2M9.4 12h5.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+              <path d="M7.8 17.2h8.4" stroke="#a7f3d0" stroke-width="1.65" stroke-linecap="round" />
+            </svg>
           </div>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold truncate">ยอดการเลือกเวรรวม</div>
+          <div class="relative min-w-0 flex-1">
+            <div class="text-[10px] sm:text-xs text-emerald-900/75 dark:text-emerald-200/85 font-bold truncate">จำนวนการจองเวรรวม</div>
             <div id="dashStatBookings"
-              class="text-lg sm:text-2xl font-black text-emerald-800 dark:text-emerald-300 font-heading tracking-tight">
-              0 ครั้ง</div>
+              class="text-base sm:text-2xl font-black text-emerald-800 dark:text-emerald-200 font-heading tracking-tight drop-shadow-2xs leading-tight mt-0.5 whitespace-nowrap">0 ครั้ง</div>
           </div>
         </div>
       </div>
 
       <!-- Quick Legend & Filter Bar -->
       <div
-        class="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 mb-5 backdrop-blur-sm">
+        class="glass-pill-dock flex flex-wrap items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl mb-5">
         <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap" id="dashFilterButtons">
-          <span class="text-xs font-bold text-slate-700 dark:text-slate-300 mr-1">กรองแสดง:</span>
-          <button onclick="setDashboardFilter('ALL')" id="filterBtnALL"
-            class="px-3 py-1 rounded-xl text-xs font-bold bg-blue-700 text-white shadow-xs transition">
-            🌟 ทุกเวร (เช้า/บ่าย/ดึก)
+          <span class="inline-flex items-center gap-1 text-[11px] font-black tracking-wide text-slate-600 dark:text-slate-300 px-2 py-1 rounded-xl bg-white/60 dark:bg-slate-800/70 border border-white/80 dark:border-slate-700/60 select-none">
+            <span>🔍</span>
+            <span>กรอง</span>
+          </span>
+          <button onclick="setDashboardFilter('ALL')" id="filterBtnALL" title="แสดงทุกเวร (เช้า/บ่าย/ดึก)"
+            class="dash-filter-pill btn-glass-primary h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span class="text-sm leading-none">🌟</span>
+            <span>ทั้งหมด</span>
           </button>
-          <button onclick="setDashboardFilter('UNASSIGNED')" id="filterBtnUNASSIGNED"
-            class="px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-rose-700 border border-rose-300 hover:bg-rose-50 transition flex items-center gap-1">
-            <span>🚨 เฉพาะเวรที่ยังไม่มีคนเลือก</span>
+          <button onclick="setDashboardFilter('UNASSIGNED')" id="filterBtnUNASSIGNED" title="เฉพาะเวรที่ยังไม่มีคนเลือก"
+            class="dash-filter-pill btn-glass-soft-rose h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span class="text-sm leading-none">🚨</span>
+            <span>เวรว่าง</span>
           </button>
-          <button onclick="setDashboardFilter('M')" id="filterBtnM"
-            class="px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-sky-800 dark:text-sky-300 border border-sky-300 hover:bg-sky-50 transition">
-            ☀️ เวรเช้า (M)
+          <button onclick="setDashboardFilter('M')" id="filterBtnM" title="เวรเช้า (M)"
+            class="dash-filter-pill btn-glass-soft-sky h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span class="text-sm leading-none">☀️</span>
+            <span>เช้า</span>
           </button>
-          <button onclick="setDashboardFilter('A')" id="filterBtnA"
-            class="px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-amber-800 dark:text-amber-300 border border-amber-300 hover:bg-amber-50 transition">
-            ⛅ เวรบ่าย (A)
+          <button onclick="setDashboardFilter('A')" id="filterBtnA" title="เวรบ่าย (A)"
+            class="dash-filter-pill btn-glass-soft-amber h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span class="text-sm leading-none">⛅</span>
+            <span>บ่าย</span>
           </button>
-          <button onclick="setDashboardFilter('N')" id="filterBtnN"
-            class="px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-purple-800 dark:text-purple-300 border border-purple-300 hover:bg-purple-50 transition">
-            🌙 เวรดึก (N)
+          <button onclick="setDashboardFilter('N')" id="filterBtnN" title="เวรดึก (N)"
+            class="dash-filter-pill btn-glass-soft-violet h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span class="text-sm leading-none">🌙</span>
+            <span>ดึก</span>
           </button>
         </div>
 
         <div class="flex items-center gap-3 text-xs flex-wrap font-medium">
           <span class="flex items-center gap-1.5">
             <span class="w-3 h-3 rounded-md bg-rose-500 border border-rose-600 inline-block"></span>
-            <span class="text-rose-900 dark:text-rose-300 font-bold">ยังไม่มีคนเลือก</span>
+            <span class="text-rose-900 dark:text-rose-300 font-bold">ยังไม่มีผู้จองเวร</span>
           </span>
           <span class="flex items-center gap-1.5">
             <span class="w-3 h-3 rounded-md bg-sky-400 border border-sky-500 inline-block"></span>
-            <span class="text-sky-900 dark:text-sky-300 font-semibold">มีคนเลือกแล้ว</span>
+            <span class="text-sky-900 dark:text-sky-300 font-semibold">มีผู้จองเวรแล้ว</span>
           </span>
         </div>
       </div>
@@ -354,14 +454,14 @@
       <!-- สลับมุมมอง: รายวัน / รายเดือน -->
       <div class="flex items-center justify-between mb-3.5 flex-wrap gap-2">
         <div
-          class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-800 p-1 border border-slate-300/80 dark:border-slate-700 shadow-inner">
+          class="glass-pill-dock inline-flex rounded-2xl p-1 gap-1">
           <button id="calViewDailyBtn" onclick="setCalendarViewMode('daily')"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-700 transition cursor-pointer">
+            class="btn-glass flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold">
             <span>📑</span>
             <span>รายวัน</span>
           </button>
           <button id="calViewGridBtn" onclick="setCalendarViewMode('grid')"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black bg-blue-700 text-white shadow-xs transition cursor-pointer">
+            class="btn-glass-primary flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black">
             <span>📅</span>
             <span>รายเดือน</span>
           </button>
@@ -371,12 +471,12 @@
         </div>
       </div>
 
-      <!-- 1. MOBILE AGENDA VIEW -->
-      <div id="mainCalendarDailyContainer" class="space-y-3 mb-6 hidden"></div>
+      <!-- 1. MOBILE & DESKTOP DAILY AGENDA VIEW -->
+      <div id="mainCalendarDailyContainer" class="daily-agenda-grid mb-6 hidden"></div>
 
       <!-- 2. MONTHLY CALENDAR GRID -->
       <div id="mainCalendarGridContainer"
-        class="glass-card p-1 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl border border-blue-200 dark:border-slate-800 shadow-sm w-full overflow-hidden">
+        class="cal-glass-container p-1.5 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl w-full overflow-hidden">
         <div class="w-full">
           <div id="mainCalendarHeader" class="calendar-grid-header mb-1.5 sm:mb-3"></div>
           <div id="mainCalendarGrid" class="calendar-grid-body"></div>
@@ -385,99 +485,118 @@
 
     </section>
 
-    <!-- ==================== VIEW 2: ตารางเวรของฉัน ==================== -->
+    <!-- ==================== VIEW 2: ตารางเวรของฉัน (MODERN GLASSY ANIMATED) ==================== -->
     <section id="nursePersonalSection"
-      class="glass-container rounded-3xl p-5 md:p-8 shadow-2xl border border-white/60 mb-8 hidden flex-1"
+      class="nurse-personal-glass-section rounded-3xl p-4 sm:p-6 md:p-8 mb-8 hidden flex-1"
       style="display: none;">
 
       <div id="nurseRoundStatusBanner"></div>
 
-      <div id="nursePersonalStatsContainer" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mb-5">
-        <div class="glass-card p-3 sm:p-4 rounded-2xl border border-sky-200 shadow-xs flex items-center gap-3">
+      <!-- 4 Personal Stat Cards: Modern Glassy Animated (2 Columns x 2 Rows on Mobile) -->
+      <div id="nursePersonalStatsContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-5">
+        <div class="nurse-stat-glass nurse-stat-sky p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2 sm:gap-3 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-sky-400/25 blur-xl"></div>
           <div
-            class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-black text-2xl shadow-inner border border-sky-200">
+            class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-400 via-sky-500 to-blue-600 text-white flex items-center justify-center font-black text-base sm:text-2xl shadow-md shadow-sky-500/30 ring-2 ring-white/80 dark:ring-sky-300/25 shrink-0">
             ☀️
           </div>
-          <div>
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold">เวรเช้าของฉัน</div>
-            <div id="nurseStatM" class="text-xl sm:text-2xl font-black text-sky-950 font-heading">0 ครั้ง</div>
+          <div class="relative min-w-0">
+            <div class="text-[10px] sm:text-xs text-sky-900/75 dark:text-sky-200/85 font-bold truncate">เวรเช้าของฉัน</div>
+            <div id="nurseStatM" class="text-[15px] sm:text-2xl font-black text-sky-950 dark:text-white font-heading tracking-tight leading-tight">0 ครั้ง</div>
           </div>
         </div>
 
-        <div class="glass-card p-3 sm:p-4 rounded-2xl border border-amber-200 shadow-xs flex items-center gap-3">
+        <div class="nurse-stat-glass nurse-stat-amber p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2 sm:gap-3 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-amber-400/25 blur-xl"></div>
           <div
-            class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-2xl shadow-inner border border-amber-200">
+            class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 text-white flex items-center justify-center font-black text-base sm:text-2xl shadow-md shadow-amber-500/30 ring-2 ring-white/80 dark:ring-amber-300/25 shrink-0">
             ⛅
           </div>
-          <div>
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold">เวรบ่ายของฉัน</div>
-            <div id="nurseStatA" class="text-xl sm:text-2xl font-black text-amber-950 font-heading">0 ครั้ง</div>
+          <div class="relative min-w-0">
+            <div class="text-[10px] sm:text-xs text-amber-900/75 dark:text-amber-200/85 font-bold truncate">เวรบ่ายของฉัน</div>
+            <div id="nurseStatA" class="text-[15px] sm:text-2xl font-black text-amber-950 dark:text-white font-heading tracking-tight leading-tight">0 ครั้ง</div>
           </div>
         </div>
 
         <div id="nurseStatNCard"
-          class="glass-card p-3 sm:p-4 rounded-2xl border border-purple-200 shadow-xs flex items-center gap-3">
+          class="nurse-stat-glass nurse-stat-purple p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2 sm:gap-3 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-purple-400/25 blur-xl"></div>
           <div
-            class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-2xl shadow-inner border border-purple-200">
+            class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-violet-500 via-purple-600 to-indigo-600 text-white flex items-center justify-center font-black text-base sm:text-2xl shadow-md shadow-purple-500/30 ring-2 ring-white/80 dark:ring-purple-300/25 shrink-0">
             🌙
           </div>
-          <div>
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold">เวรดึกของฉัน</div>
-            <div id="nurseStatN" class="text-xl sm:text-2xl font-black text-purple-950 font-heading">0 ครั้ง</div>
+          <div class="relative min-w-0">
+            <div class="text-[10px] sm:text-xs text-purple-900/75 dark:text-purple-200/85 font-bold truncate">เวรดึกของฉัน</div>
+            <div id="nurseStatN" class="text-[15px] sm:text-2xl font-black text-purple-950 dark:text-white font-heading tracking-tight leading-tight">0 ครั้ง</div>
           </div>
         </div>
 
-        <div class="glass-card p-3 sm:p-4 rounded-2xl border border-blue-200 shadow-xs flex items-center gap-3">
+        <div class="nurse-stat-glass nurse-stat-blue p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl flex items-center gap-2 sm:gap-3 cursor-default">
+          <div class="pointer-events-none absolute -top-6 -right-6 w-20 h-20 rounded-full bg-blue-400/25 blur-xl"></div>
           <div
-            class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-2xl shadow-inner border border-blue-200">
+            class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-600 text-white flex items-center justify-center font-black text-base sm:text-2xl shadow-md shadow-blue-500/30 ring-2 ring-white/80 dark:ring-blue-300/25 shrink-0">
             ⏱️
           </div>
-          <div>
-            <div class="text-[10px] sm:text-xs text-slate-500 font-bold">รวมเวร / ชั่วโมง</div>
-            <div id="nurseStatTotal" class="text-xl sm:text-2xl font-black text-blue-950 font-heading">0 เวร (0 ชม.)
+          <div class="relative min-w-0">
+            <div class="text-[10px] sm:text-xs text-blue-900/75 dark:text-blue-200/85 font-bold truncate">รวมเวร / ชั่วโมง</div>
+            <div id="nurseStatTotal" class="text-[13px] sm:text-2xl font-black text-blue-950 dark:text-white font-heading tracking-tight leading-tight">0 เวร (0 ชม.)
             </div>
           </div>
         </div>
       </div>
 
-      <div class="glass-card p-3 sm:p-5 md:p-6 rounded-3xl border border-blue-200 shadow-sm mb-8">
+      <!-- My Duty Calendar Card: Modern Glassy Animated -->
+      <div class="nurse-cal-glass-card p-3.5 sm:p-5 md:p-6 rounded-3xl mb-2">
         <div class="w-full">
           <div
-            class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-slate-100 gap-3">
-            <div>
-              <h3 class="text-lg sm:text-xl font-black text-blue-950 font-heading flex items-center gap-2">
-                <span class="text-2xl">📅</span>
-                <span id="nurseCalendarSectionTitle">ตารางเวรประจำเดือนของฉัน (My Duty Calendar)</span>
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">แสดงเฉพาะเวรที่คุณเลือกเข้าเวร
-                (คลิกที่ช่องวันที่เพื่อเลือกหรือปรับเปลี่ยนเวรของคุณ)</p>
+            class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-4 border-b border-white/80 dark:border-slate-700/60 gap-3.5">
+            <div class="flex items-center gap-3.5">
+              <div
+                class="excel-glass-icon-orb w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30 ring-2 ring-white/85 dark:ring-sky-300/25 shrink-0">
+                📅
+              </div>
+              <div>
+                <h3 class="text-base sm:text-xl font-black text-slate-900 dark:text-white font-heading tracking-tight">
+                  <span id="nurseCalendarSectionTitle">ตารางเวรประจำเดือนของฉัน (My Duty Calendar)</span>
+                </h3>
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">แสดงเฉพาะเวรที่คุณเลือกเข้าเวร
+                  พร้อมวันหยุดนักขัตฤกษ์ไทย (คลิกที่ช่องวันที่เพื่อเลือกหรือปรับเปลี่ยนเวร)</p>
+              </div>
             </div>
-            <div class="flex items-center gap-2 flex-wrap">
+
+            <!-- Redesigned Modern Glassy Action Buttons -->
+            <div class="flex items-center gap-2.5 flex-wrap">
               <button onclick="switchView('dashboard')"
-                class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition">
-                ดูปฏิทินหลัก ➔
+                class="nurse-btn-crystal px-3.5 py-2 rounded-2xl text-xs font-extrabold">
+                <span class="nurse-btn-icon-chip bg-sky-100/90 dark:bg-sky-900/60 text-sky-700 dark:text-sky-200 border border-sky-200/80 dark:border-sky-700/50">📊</span>
+                <span>ดูปฏิทินหลัก</span>
+                <span class="opacity-70">➔</span>
               </button>
+
               <div id="personalBookingBtnContainer">
                 <button id="personalBookingBtn" onclick="openPersonalBookingModal()"
-                  class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md transition flex items-center gap-1.5 cursor-pointer">
-                  <span class="text-base">✍️</span>
+                  class="nurse-btn-ocean px-4 py-2 rounded-2xl text-xs font-extrabold">
+                  <span class="nurse-btn-icon-chip bg-white/22 border border-white/35 text-white">✍️</span>
                   <span>จองหลายวันพร้อมกัน</span>
                 </button>
               </div>
 
-              <!-- ปุ่ม ยืนยันจองตารางเวร (เรียก Popup สรุปรายการ และมี Visual Disabled เมื่อไม่มีตัวเลข) -->
+              <!-- ปุ่ม ยืนยันจองตารางเวร Modern Glassy -->
               <button id="submitNurseBookingBtn" onclick="openBookingSummaryModal()"
-                class="relative px-5 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl text-sm sm:text-base font-black shadow-lg shadow-emerald-500/30 border-2 border-emerald-300/40 transition-all duration-200 transform hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer ring-2 ring-emerald-400/20">
+                class="nurse-btn-confirm px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-black">
                 <!-- Badge แจ้งเตือนสีแดงใหญ่เด่นชัด -->
                 <span id="submitBtnPendingBadge"
                   class="hidden absolute -top-3 -right-2.5 min-w-[28px] h-7 px-1.5 bg-gradient-to-r from-rose-600 to-red-600 text-white text-xs sm:text-sm font-black rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-md shadow-rose-600/50 animate-bounce z-20">
                   0
                 </span>
-                <span class="text-base sm:text-lg">💾</span>
+                <span class="nurse-btn-icon-chip bg-white/22 border border-white/35 text-white">💾</span>
                 <span class="tracking-wide">ยืนยันจองตารางเวร</span>
               </button>
             </div>
           </div>
+
+          <!-- Thai Public Holidays Strip (auto-shown when holidays exist in selected month) -->
+          <div id="nurseCalendarHolidayStrip" class="hidden nurse-holiday-strip rounded-2xl px-3.5 py-2.5 mb-4"></div>
 
           <div id="nurseCalendarHeader" class="calendar-grid-header mb-3"></div>
           <div id="nurseCalendarGrid" class="calendar-grid-body"></div>
@@ -486,51 +605,61 @@
 
     </section>
 
-    <!-- ==================== VIEW 4: สรุปตารางเวร (EXCEL VIEW) ==================== -->
+    <!-- ==================== VIEW 4: สรุปตารางเวร (EXCEL VIEW - MODERN GLASSY) ==================== -->
     <section id="userExcelViewSection"
-      class="glass-container rounded-3xl overflow-hidden shadow-2xl border border-white/60 mb-8 hidden flex-1 flex-col p-4 sm:p-6 space-y-4"
+      class="excel-glass-section relative rounded-3xl overflow-hidden mb-8 hidden flex-1 flex-col p-4 sm:p-6 space-y-5"
       style="display: none;">
-      <div class="flex items-center justify-between pb-3.5 border-b border-slate-200 flex-wrap gap-3">
-        <div class="flex items-center gap-3">
+      <!-- Subtle Ambient Glass Orbs -->
+      <div class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl"></div>
+
+      <div class="relative flex items-center justify-between pb-4 border-b border-white/70 dark:border-slate-700/60 flex-wrap gap-3">
+        <div class="flex items-center gap-3.5">
           <div
-            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-bold text-xl shadow-md border border-white/20">
+            class="excel-glass-icon-orb w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 text-white flex items-center justify-center font-bold text-2xl shadow-lg shadow-teal-500/30 ring-2 ring-white/85 dark:ring-teal-300/25 shrink-0">
             📑
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-sm md:text-base font-black text-slate-900 font-heading" id="userExcelSectionTitle">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base md:text-lg font-black text-slate-900 dark:text-white font-heading tracking-tight" id="userExcelSectionTitle">
                 สรุปตารางเวร (Excel View)
               </h2>
             </div>
-            <p class="text-xs text-slate-500">แสดงตารางเวรแผนกพร้อมหมายเลขและสีประจำตัวพยาบาล</p>
+            <p id="userExcelSubtitle"
+              class="excel-subtitle-glass inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1 rounded-xl mt-1.5 text-xs font-semibold">
+              <span class="excel-subtitle-badge inline-flex items-center justify-center w-4 h-4 rounded-md shrink-0" aria-hidden="true">
+                <svg class="w-2.5 h-2.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  <path d="M3 10h18M9 4v16" />
+                </svg>
+              </span>
+              <span class="excel-subtitle-lead font-heading font-extrabold tracking-tight">แสดงตารางเวรแผนก</span>
+              <span class="excel-subtitle-divider h-3 w-px shrink-0" aria-hidden="true"></span>
+              <span class="excel-subtitle-hint">พร้อมหมายเลขและสีประจำตัวพยาบาล</span>
+            </p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
           <button onclick="switchView('personal')"
-            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition flex items-center gap-1 cursor-pointer">
+            class="excel-glass-action-btn px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <span>📅</span>
             <span>ตารางเวรของฉัน</span>
           </button>
           <button onclick="switchView('dashboard')"
-            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition flex items-center gap-1 cursor-pointer">
+            class="excel-glass-action-btn px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <span>📊</span>
             <span>ปฏิทินหลัก</span>
           </button>
           <button onclick="exportRoster()"
-            class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-2xs transition flex items-center gap-1 cursor-pointer">
-            <span>📊</span>
+            class="excel-glass-action-btn excel-glass-action-emerald px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span>📥</span>
             <span>ส่งออก Excel</span>
-          </button>
-          <button onclick="window.print()"
-            class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-2xs transition flex items-center gap-1 cursor-pointer">
-            <span>🖨️</span>
-            <span>พิมพ์ A4</span>
           </button>
         </div>
       </div>
 
-      <div id="userExcelViewContent"></div>
+      <div id="userExcelViewContent" class="relative space-y-5"></div>
     </section>
 
     <!-- ==================== VIEW 3: ระบบผู้ดูแลระบบ (ADMIN MASTER SECTION) ==================== -->
@@ -539,148 +668,158 @@
       style="display: none;">
 
       <div id="adminControlsSection"
-        class="p-4 md:p-5 bg-slate-100/90 border-b border-slate-200 space-y-3.5 backdrop-blur-md">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 flex-wrap gap-3">
-          <div class="flex items-center gap-3">
+        class="admin-controls-glass-card p-4 sm:p-5 md:p-6 space-y-4">
+        <div class="flex items-center justify-between pb-3.5 border-b border-white/75 dark:border-slate-700/60 flex-wrap gap-3">
+          <div class="flex items-center gap-3.5">
             <div
-              class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-950 to-blue-900 text-white flex items-center justify-center font-bold text-lg shadow-md border border-white/20">
+              class="excel-glass-icon-orb w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-600 to-violet-700 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-600/30 ring-2 ring-white/85 dark:ring-indigo-300/25 shrink-0">
               🛡️
             </div>
             <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-sm md:text-base font-black text-slate-900 font-heading">พื้นที่ผู้ดูแลระบบ (Admin
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-base md:text-lg font-black text-slate-900 dark:text-white font-heading tracking-tight">พื้นที่ผู้ดูแลระบบ (Admin
                   Portal)</h2>
                 <span
-                  class="text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  class="text-[10px] font-black bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300/80 dark:border-emerald-700/60 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-2xs backdrop-blur-sm">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>กำลังใช้งาน</span>
                 </span>
               </div>
-              <p class="text-xs text-slate-500">จัดการตารางเวรทั้งแผนกและระบบจัดตารางอัตโนมัติ</p>
+              <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">จัดการตารางเวรทั้งแผนกและระบบจัดตารางอัตโนมัติ</p>
             </div>
-          </div>
-
-          <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="openAdminChangePasswordModal()"
-              class="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-xl text-xs font-bold shadow-2xs transition cursor-pointer">
-              <span>🔑</span>
-              <span>เปลี่ยนรหัสผ่าน Admin</span>
-            </button>
-            <button onclick="switchView('dashboard')"
-              class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold shadow-2xs transition">
-              <span>📊</span>
-              <span>ดูปฏิทินหลัก</span>
-            </button>
           </div>
         </div>
 
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-          <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs flex-wrap">
-            <button id="viewMatrixBtn"
-              class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-700 text-white shadow-xs transition">
-              ตารางรวม 14 ท่าน (Matrix)
+        <div class="flex flex-col gap-3">
+          <!-- แถบที่ 1: สลับมุมมองตารางและรายงาน (6 แท็บสมมาตร) -->
+          <div class="glass-pill-dock grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1.5 rounded-2xl w-full">
+            <button id="viewMatrixBtn" type="button"
+              class="btn-glass-primary h-9 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              title="ตารางรวมพยาบาล (Matrix)">
+              <span>🗂️</span>
+              <span>ตารางรวม</span>
             </button>
-            <button id="viewExcelBtn"
-              class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700 transition">
-              📋 สรุปตารางเวร
+            <button id="viewExcelBtn" type="button"
+              class="btn-glass h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>📋</span>
+              <span>สรุปตารางเวร</span>
             </button>
-            <button id="viewDailyBtn"
-              class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700 transition">
-              ปฏิทินรายวัน
+            <button id="viewDailyBtn" type="button"
+              class="btn-glass h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>📅</span>
+              <span>ปฏิทินรายวัน</span>
             </button>
-            <button id="viewSummaryBtn"
-              class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700 transition">
-              สรุปชั่วโมงเวร
+            <button id="viewSummaryBtn" type="button"
+              class="btn-glass h-9 px-2 sm:px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>⏱️</span>
+              <span>สรุปชั่วโมง เบี้ยเลี้ยง</span>
             </button>
-            <button id="viewVacanciesBtn"
-              class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-700 transition">
-              ⚠️ ตรวจสอบเวรที่ขาด
+            <button id="viewVacanciesBtn" type="button"
+              class="btn-glass h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>⚠️</span>
+              <span>เวรที่ขาด</span>
             </button>
-            <button id="viewChartBtn"
-              class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700 transition">
-              📈 กราฟสรุปจำนวนเข้าเวร
+            <button id="viewChartBtn" type="button"
+              class="btn-glass h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>📈</span>
+              <span>กราฟสรุปเวร</span>
             </button>
           </div>
 
-          <div class="flex items-center gap-2 flex-wrap">
-            <button id="adminOptimizeBtn" onclick="runOptimization()"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer">
-              <span>⚡</span>
-              <span>จัดตารางเวรอัตโนมัติ</span>
-            </button>
-            <button id="adminUnconfirmBtn" onclick="handleUnconfirmSchedule()"
-              class="hidden flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-amber-600 to-red-600 text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer">
-              <span>❌</span>
-              <span>ยกเลิกการยืนยัน</span>
-            </button>
-            <button onclick="openNurseManageModal()"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-purple-600 to-violet-700 hover:from-purple-700 hover:to-violet-800 text-white rounded-xl text-xs font-bold shadow-md transition cursor-pointer">
-              <span>👩‍⚕️</span>
-              <span>รายชื่อพยาบาล</span>
-            </button>
-            <button id="openBookingModalBtn"
-              class="flex items-center gap-1 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition">
-              <span>+ จองเวร</span>
-            </button>
-            <button id="adminRefreshBtn" onclick="handleAdminRefresh()"
-              class="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-blue-50 border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-xs transition">
-              <span>🔄</span>
-              <span>รีเฟรช</span>
-            </button>
-            <button onclick="restoreOriginalBookingsFromCloud()"
-              class="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold shadow-xs transition cursor-pointer">
-              <span>📥</span>
-              <span>ดึงข้อมูลจองเดิม</span>
-            </button>
-            <button id="exportExcelBtn"
-              class="flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-xs transition">
-              <span>📊 ส่งออก Excel</span>
-            </button>
-            <button id="printBtn"
-              class="flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 rounded-xl text-xs font-bold shadow-xs transition">
-              <span>🖨️ พิมพ์ A4</span>
-            </button>
-            <button id="resetMonthBtn" onclick="handleResetMonth()"
-              class="flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer">
-              <span>🗑️</span>
-              <span>ล้างเวร</span>
-            </button>
+          <!-- แถบที่ 2: เครื่องมือจัดเวรและจัดการข้อมูล (แบ่งกลุ่มซ้าย-ขวาเป็นระเบียบ) -->
+          <div class="admin-action-toolbar flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 p-2 rounded-2xl">
+            <!-- กลุ่มจัดการเวรและบุคลากร -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="adminOptimizeBtn" type="button" onclick="runOptimization()"
+                class="btn-glass-primary h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>⚡</span>
+                <span>จัดเวรอัตโนมัติ</span>
+              </button>
+              <button id="adminAutoScheduleBtn" type="button" onclick="openAutoScheduleModal()"
+                class="btn-glass-amber h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                title="ตั้งวันและเวลาให้ระบบจัดเวรอัตโนมัติ">
+                <span>⏰</span>
+                <span id="adminAutoScheduleBtnText">ตั้งเวลาจัดเวร</span>
+              </button>
+              <button id="adminUnconfirmBtn" type="button" onclick="handleUnconfirmSchedule()"
+                class="hidden btn-glass-rose h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>❌</span>
+                <span>ยกเลิกการยืนยัน</span>
+              </button>
+              <button type="button" onclick="openNurseManageModal()"
+                class="btn-glass-violet h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>👩‍⚕️</span>
+                <span>รายชื่อพยาบาล</span>
+              </button>
+              <button id="openBookingModalBtn" type="button"
+                class="btn-glass-emerald h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>➕</span>
+                <span>จองเวร</span>
+              </button>
+            </div>
+
+            <!-- กลุ่มข้อมูล ส่งออก และล้างตาราง -->
+            <div class="flex items-center gap-2 flex-wrap lg:justify-end pt-2 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-200/75 dark:border-slate-700/60 lg:pl-3">
+              <button id="adminRefreshBtn" type="button" onclick="handleAdminRefresh()"
+                class="btn-glass-soft-sky h-9 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>🔄</span>
+                <span>รีเฟรช</span>
+              </button>
+              <button type="button" onclick="restoreOriginalBookingsFromCloud()"
+                class="btn-glass-soft-amber h-9 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>📥</span>
+                <span>ดึงจองเดิม</span>
+              </button>
+              <button id="exportExcelBtn" type="button"
+                class="btn-glass-soft-emerald h-9 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>📊</span>
+                <span>ส่งออก Excel</span>
+              </button>
+              <button id="resetMonthBtn" type="button" onclick="handleResetMonth()"
+                class="btn-glass-soft-rose h-9 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span>🗑️</span>
+                <span>ล้างเวร</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- Shift Mode Switcher -->
-        <div class="flex items-center justify-between text-xs pt-1 flex-wrap gap-2">
+        <div class="flex items-center justify-between text-xs pt-1 flex-wrap gap-2.5">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-bold text-slate-700 dark:text-slate-300">⚙️ โหมดจัดเวร:</span>
+            <span class="font-extrabold text-slate-700 dark:text-slate-200">⚙️ โหมดจัดเวร:</span>
             <div
-              class="inline-flex rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-0.5 shadow-2xs">
+              class="glass-pill-dock inline-flex rounded-2xl p-1 gap-1">
               <button id="mode2ShiftBtn" type="button" onclick="setShiftMode(2)"
-                class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
-                ☀️⛅ 2 เวร/วัน
+                class="btn-glass px-3 py-1.5 rounded-xl text-xs font-extrabold">
+                <span>☀️⛅ 2 เวร/วัน</span>
               </button>
               <button id="mode3ShiftBtn" type="button" onclick="setShiftMode(3)"
-                class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
-                ☀️⛅🌙 3 เวร/วัน
+                class="btn-glass px-3 py-1.5 rounded-xl text-xs font-extrabold">
+                <span>☀️⛅🌙 3 เวร/วัน</span>
               </button>
               <!-- ปุ่ม Custom ที่เพิ่มใหม่ -->
               <button id="modeCustomShiftBtn" type="button" onclick="openCustomShiftModal()"
-                class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+                class="btn-glass px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1">
                 <span>🛠️</span>
                 <span id="customShiftBtnText">Custom เวร</span>
               </button>
             </div>
           </div>
 
-          <!-- วางปุ่ม ยืนยันจองตารางเวร -->
+          <!-- วางปุ่ม ยืนยันจองตารางเวร Modern Glassy -->
           <button id="adminSubmitRosterBtn" onclick="handleAdminSubmitRoster()"
-            class="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-800 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-700/30 border border-emerald-400/40 transition-all duration-200 transform hover:scale-105 active:scale-95 cursor-pointer">
+            class="btn-glass-emerald flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-black">
             <span class="text-sm">💾</span>
             <span>ยืนยันจองตารางเวร</span>
           </button>
         </div>
 
+        <!-- Auto-Schedule Countdown / Status Banner -->
+        <div id="adminAutoScheduleBanner" class="hidden"></div>
+
         <!-- Master Views Section -->
-        <div id="masterMatrixSection">
+        <div id="masterMatrixSection" class="admin-subpanel-glass rounded-3xl overflow-hidden">
           <div id="matrixViewSection" class="relative overflow-x-auto border-b border-slate-200">
             <table class="w-full text-xs text-left border-collapse">
               <thead
@@ -696,32 +835,69 @@
             <div id="excelRosterContainer"></div>
           </div>
 
-          <div id="dailyViewSection" class="hidden p-4 sm:p-6 bg-slate-50/50">
-            <h3 class="text-base font-black text-slate-800 mb-3 font-heading">ตารางพยาบาลเข้าเวรรายวัน (Daily View)</h3>
-            <div id="dailyCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+          <div id="dailyViewSection" class="hidden p-4 sm:p-6 bg-slate-50/40 dark:bg-slate-900/35">
+            <h3 class="text-base font-black text-slate-800 dark:text-slate-100 mb-3.5 font-heading">ตารางพยาบาลเข้าเวรรายวัน (Daily View)</h3>
+            <div id="dailyCardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             </div>
           </div>
 
-          <div id="summaryViewSection" class="hidden p-4 sm:p-6 bg-slate-50/50 space-y-4">
+          <div id="summaryViewSection" class="hidden p-4 sm:p-6 bg-slate-50/40 dark:bg-slate-900/35 space-y-4">
             <div id="summaryNurseCardsContainer"></div>
-            <div>
-              <h3 class="text-base font-black text-slate-800 mb-3 font-heading">สรุปสถิติจำนวนเวรและชั่วโมงการทำงาน</h3>
-              <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs bg-white">
-                <table class="min-w-full divide-y divide-slate-200 text-sm">
-                  <thead class="bg-slate-50 font-semibold text-slate-700">
-                    <tr>
-                      <th class="py-2.5 px-3 text-center">หมายเลข</th>
-                      <th class="py-2.5 px-3 text-left">รหัส</th>
-                      <th class="py-2.5 px-3 text-left">ชื่อ - สกุล</th>
-                      <th class="py-2.5 px-3 text-center bg-sky-50 text-sky-800">เวรเช้า (ครั้ง)</th>
-                      <th class="py-2.5 px-3 text-center bg-amber-50 text-amber-800">เวรบ่าย (ครั้ง)</th>
-                      <th id="summaryColNHead" class="py-2.5 px-3 text-center bg-purple-50 text-purple-800">เวรดึก
-                        (ครั้ง)</th>
-                      <th class="py-2.5 px-3 text-center bg-blue-50 text-blue-900 font-bold">รวมเวร</th>
-                      <th class="py-2.5 px-3 text-center bg-emerald-50 text-emerald-900 font-bold">รวมชั่วโมง</th>
+            <div class="summary-stats-glass-card relative overflow-hidden rounded-3xl p-4 sm:p-5">
+              <div class="pointer-events-none absolute -top-16 -right-14 w-52 h-52 rounded-full bg-cyan-400/20 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-20 -left-12 w-56 h-56 rounded-full bg-emerald-400/20 blur-3xl"></div>
+
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-white/75 dark:border-slate-700/60">
+                <div class="flex items-center gap-3">
+                  <div class="summary-stats-icon-orb w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                      <rect x="3.5" y="13" width="4" height="7" rx="1.5" fill="rgba(255,255,255,0.45)" stroke="#ffffff" stroke-width="1.6" />
+                      <rect x="10" y="8.5" width="4" height="11.5" rx="1.5" fill="rgba(255,255,255,0.65)" stroke="#ffffff" stroke-width="1.6" />
+                      <rect x="16.5" y="4.5" width="4" height="15.5" rx="1.5" fill="#ffffff" stroke="#ffffff" stroke-width="1.4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white font-heading tracking-tight">
+                      สรุปสถิติจำนวนเวร ชั่วโมง และเบี้ยเลี้ยง
+                    </h3>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5 tabular-nums">
+                      อัตราค่าเวร: เช้า 900 ฿ · บ่าย 950 ฿<span id="summaryRateNightNote"> · ดึก 1,000 ฿</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                  <div class="summary-kpi-glass summary-kpi-blue px-3 py-1.5 rounded-2xl flex items-center gap-2">
+                    <span class="text-[11px] font-bold text-blue-900/75 dark:text-blue-200/80">เวรรวมทั้งหมด</span>
+                    <span id="summaryHeaderTotalShifts" class="font-heading font-black text-sm text-blue-700 dark:text-blue-200 tabular-nums">0 เวร</span>
+                  </div>
+                  <div class="summary-kpi-glass summary-kpi-teal px-3 py-1.5 rounded-2xl flex items-center gap-2">
+                    <span class="text-[11px] font-bold text-teal-900/75 dark:text-emerald-200/80">ยอดรวมเบี้ยเลี้ยง</span>
+                    <span id="summaryHeaderTotalIncome" class="font-heading font-black text-sm text-teal-700 dark:text-emerald-200 tabular-nums">0 ฿</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-glass-table-wrap relative z-10 overflow-x-auto rounded-2xl">
+                <table class="min-w-full text-sm border-collapse">
+                  <thead class="summary-glass-thead font-bold">
+                    <tr class="whitespace-nowrap">
+                      <th class="py-3 px-3 text-center text-xs font-heading text-slate-700 dark:text-slate-200">หมายเลข</th>
+                      <th class="py-3 px-3 text-left text-xs font-heading text-slate-700 dark:text-slate-200">รหัส</th>
+                      <th class="py-3 px-3 text-left text-xs font-heading text-slate-700 dark:text-slate-200">ชื่อ - สกุล</th>
+                      <th class="py-3 px-3 text-center text-xs font-heading bg-sky-100/75 dark:bg-sky-950/55 text-sky-900 dark:text-sky-200">เวรเช้า (ครั้ง)</th>
+                      <th class="py-3 px-3 text-center text-xs font-heading bg-amber-100/75 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200">เวรบ่าย (ครั้ง)</th>
+                      <th id="summaryColNHead" class="py-3 px-3 text-center text-xs font-heading bg-violet-100/75 dark:bg-violet-950/50 text-violet-900 dark:text-violet-200">เวรดึก (ครั้ง)</th>
+                      <th class="py-3 px-3 text-center text-xs font-heading bg-blue-100/80 dark:bg-blue-950/60 text-blue-950 dark:text-blue-200 font-black">รวมเวร</th>
+                      <th class="py-3 px-3 text-center text-xs font-heading bg-emerald-100/80 dark:bg-emerald-950/55 text-emerald-950 dark:text-emerald-200 font-black">รวมชั่วโมง</th>
+                      <th class="py-3 px-3 text-right text-xs font-heading bg-sky-100/60 dark:bg-sky-950/40 text-sky-950 dark:text-sky-200 border-l-2 border-sky-200/85 dark:border-slate-700">เบี้ยเลี้ยงเช้า<span class="block text-[10px] font-semibold opacity-75">900 ฿/เวร</span></th>
+                      <th class="py-3 px-3 text-right text-xs font-heading bg-amber-100/60 dark:bg-amber-950/35 text-amber-950 dark:text-amber-200">เบี้ยเลี้ยงบ่าย<span class="block text-[10px] font-semibold opacity-75">950 ฿/เวร</span></th>
+                      <th id="summaryIncomeColNHead" class="py-3 px-3 text-right text-xs font-heading bg-violet-100/60 dark:bg-violet-950/35 text-violet-950 dark:text-violet-200">เบี้ยเลี้ยงดึก<span class="block text-[10px] font-semibold opacity-75">1,000 ฿/เวร</span></th>
+                      <th class="py-3 px-3 text-right text-xs font-heading bg-teal-100/85 dark:bg-teal-950/60 text-teal-950 dark:text-emerald-200 font-black">รวมเบี้ยเลี้ยง<span class="block text-[10px] font-semibold opacity-75">บาท</span></th>
                     </tr>
                   </thead>
-                  <tbody id="summaryTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                  <tbody id="summaryTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800/80"></tbody>
+                  <tfoot id="summaryTableFoot" class="summary-glass-tfoot"></tfoot>
                 </table>
               </div>
             </div>
@@ -755,6 +931,7 @@
             </div>
           </div>
         </div>
+      </div>
 
     </section>
 
@@ -762,27 +939,33 @@
 
   <!-- ==================== LOGIN MODALS ==================== -->
 
-  <!-- ==================== 1. NURSE LOGIN MODAL (REDESIGNED) ==================== -->
+  <!-- ==================== 1. NURSE LOGIN MODAL (MODERN GLASSY ANIMATED) ==================== -->
   <div id="nurseLoginModal"
-    class="fixed inset-0 bg-slate-950/75 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
+    class="fixed inset-0 bg-slate-950/65 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-3">
     <div
-      class="glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-3xl max-w-sm w-full p-5 sm:p-6 border border-white/80 dark:border-slate-700 shadow-2xl max-h-[95vh] overflow-y-auto bg-white/95 dark:bg-slate-900/95">
-      <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+      class="admin-pin-modal-glass nurse-login-vibrant-panel modal-sheet-panel relative overflow-hidden rounded-t-3xl sm:rounded-[26px] max-w-[356px] w-full p-4">
+      <!-- Ambient Glass Glow Orbs -->
+      <div class="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-cyan-400/45 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-sky-500/35 blur-2xl"></div>
+      <div class="pointer-events-none absolute top-1/2 -right-14 w-32 h-32 rounded-full bg-emerald-400/25 blur-2xl"></div>
+
+      <div class="relative w-10 h-1 bg-sky-400/70 dark:bg-sky-400/50 rounded-full mx-auto mb-2.5 sm:hidden shrink-0"></div>
 
       <!-- Header -->
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-3.5">
+      <div class="relative flex items-center justify-between pb-2.5 border-b border-sky-200/80 dark:border-sky-500/25 mb-2.5">
         <div class="flex items-center gap-2.5">
           <div
-            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center text-xl font-bold shadow-md shadow-sky-500/20 border border-white/30">
-            👩‍⚕️
+            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-500 to-teal-500 flex items-center justify-center shadow-lg shadow-cyan-500/40 ring-2 ring-white/95 overflow-hidden shrink-0">
+            <img src="/assets/aistudio/nurse_avatar.png" alt="Nurse" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
           </div>
           <div>
-            <h3 class="text-base font-black text-slate-900 dark:text-white font-heading">เข้าสู่ระบบจองตารางเวร</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">สำหรับพยาบาลวิชาชีพ</p>
+            <h3 class="text-sm sm:text-base font-black text-sky-950 dark:text-white font-heading tracking-tight leading-tight">เข้าสู่ระบบจองตารางเวร</h3>
+            <p class="text-[11px] font-bold text-sky-700 dark:text-cyan-300 leading-tight mt-0.5">สำหรับพยาบาลวิชาชีพ</p>
           </div>
         </div>
-        <button onclick="closeNurseLoginModal()"
-          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">
+        <button type="button" onclick="closeNurseLoginModal()"
+          class="nurse-close-glass-btn w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+          title="ปิดหน้าต่าง">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
@@ -790,39 +973,45 @@
       </div>
 
       <div id="nurseLoginTargetBanner"
-        class="hidden p-2.5 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 text-xs text-blue-900 dark:text-blue-200 mb-3 font-semibold">
+        class="relative hidden p-2 rounded-xl bg-sky-100/90 dark:bg-cyan-950/65 border border-sky-300/85 dark:border-cyan-600/60 text-[11px] text-sky-950 dark:text-cyan-100 mb-2.5 font-bold backdrop-blur-sm">
       </div>
 
-      <form id="modalNurseLoginForm" onsubmit="event.preventDefault();" class="space-y-3.5">
+      <form id="modalNurseLoginForm" onsubmit="event.preventDefault();" class="relative space-y-2.5">
         <!-- การ์ดแสดงพยาบาลที่เลือก พร้อมปุ่มเลือกสีสันชัดเจน -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">ผู้เข้าใช้งาน
+          <label class="block text-[11px] font-extrabold text-sky-900 dark:text-cyan-100 mb-1">ผู้เข้าใช้งาน
             (พยาบาล)</label>
           <div class="relative">
             <!-- Custom Visual Nurse Selector Card -->
             <div id="nurseSelectedCard" onclick="toggleNurseListDropdown()"
-              class="w-full flex items-center justify-between p-2.5 rounded-2xl border-2 border-blue-200 dark:border-slate-700 bg-blue-50/50 dark:bg-slate-800/80 cursor-pointer shadow-sm hover:border-blue-400 transition-all">
+              class="nurse-selector-vibrant-card w-full flex items-center justify-between p-2 rounded-2xl cursor-pointer transition-all">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span id="nurseBadgeNum"
-                  class="w-7 h-7 rounded-xl text-xs font-black text-white flex items-center justify-center shrink-0 shadow-sm"
-                  style="background-color: #c026d3;">1</span>
+                <div id="nurseSelectedAvatarRing"
+                  class="relative w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all"
+                  style="background-color: #c026d3; border: 2px solid #ffffff; box-shadow: 0 0 0 2px #c026d3;">
+                  <img src="/assets/aistudio/nurse_avatar.png" alt="Nurse Profile" referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover rounded-full" />
+                  <span id="nurseBadgeNum"
+                    class="absolute -bottom-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center border border-white shadow-sm"
+                    style="background-color: #c026d3;">1</span>
+                </div>
                 <div class="truncate">
-                  <div id="nurseBadgeName" class="text-xs font-black text-slate-800 dark:text-slate-100 truncate">
+                  <div id="nurseBadgeName" class="text-xs font-black text-slate-900 dark:text-white truncate">
                     น.ส.ภิญญดา คำผาเชื้อ</div>
-                  <div id="nurseBadgeId" class="text-[10px] font-mono text-slate-400 font-bold">6100001</div>
+                  <div id="nurseBadgeId" class="text-[10px] font-mono text-sky-700 dark:text-cyan-300 font-bold">6100001</div>
                 </div>
               </div>
-              <span class="text-xs text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1 shrink-0">
+              <span class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow-md shadow-sky-500/30 shrink-0">
                 <span>เปลี่ยน</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </div>
 
             <!-- กล่อง Dropdown รายชื่อพยาบาลพร้อมสีและลำดับเด่นชัด -->
             <div id="nurseListDropdown"
-              class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl max-h-56 overflow-y-auto z-30 p-1.5 space-y-1">
+              class="hidden absolute left-0 right-0 top-full mt-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-sky-200 dark:border-cyan-700/60 rounded-2xl shadow-xl max-h-48 overflow-y-auto z-30 p-1.5 space-y-1">
               <!-- รายชื่อพยาบาลจะถูกสร้างอัตโนมัติจาก app.js -->
             </div>
 
@@ -830,70 +1019,67 @@
           </div>
         </div>
 
-        <!-- หน้าจอแสดงผล PIN 4 หลัก (แบบจุด ปลอดภัย ไม่แสดงตัวเลข) -->
+        <!-- หน้าจอแสดงผล PIN 4 หลัก (Modern Glassy) -->
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-bold text-slate-700 dark:text-slate-300">กดรหัสผ่าน PIN 4 หลัก</label>
-            <span id="pinLengthStatus" class="text-[10px] font-mono font-black text-blue-600 dark:text-blue-400">0 /
-              4</span>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-extrabold text-sky-900 dark:text-cyan-100">กดรหัสผ่าน PIN 4 หลัก</label>
+            <span id="pinLengthStatus"
+              class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-sm shadow-sky-500/30">0 / 4</span>
           </div>
 
           <input type="password" id="modalLoginNursePin" maxlength="4" class="sr-only">
 
           <!-- กล่องจุดไฟสถานะ PIN 4 ดวง -->
-          <div
-            class="flex items-center justify-center gap-4 py-3 px-4 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 shadow-inner">
-            <div id="pinDot0"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
-            <div id="pinDot1"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
-            <div id="pinDot2"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
-            <div id="pinDot3"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
+          <div id="nursePinTray"
+            class="admin-pin-tray flex items-center justify-center gap-4 py-2.5 px-4 rounded-2xl">
+            <div id="pinDot0" class="admin-pin-dot"></div>
+            <div id="pinDot1" class="admin-pin-dot"></div>
+            <div id="pinDot2" class="admin-pin-dot"></div>
+            <div id="pinDot3" class="admin-pin-dot"></div>
           </div>
+
+          <p id="nursePinErrorMsg"
+            class="hidden mt-1.5 text-center text-[11px] font-bold text-rose-600 dark:text-rose-400">
+            ❌ รหัสผ่าน PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          </p>
         </div>
 
-        <!-- แผงปุ่มกดตัวเลขเสมือนเครื่องคิดเลข: ตัวเลขใหญ่ขึ้น, C สีแดงกุหลาบ, Back สีส้มอำพัน -->
-        <div class="grid grid-cols-3 gap-2 pt-1">
-          <button type="button" onclick="pressKeypad('1')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">1</button>
-          <button type="button" onclick="pressKeypad('2')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">2</button>
-          <button type="button" onclick="pressKeypad('3')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">3</button>
+        <!-- แผงปุ่มกดตัวเลข Modern Glassy Animated -->
+        <div id="nursePinKeypadGrid" class="admin-pin-keypad-grid grid grid-cols-3 gap-2 pt-0.5">
+          <button type="button" data-digit="1" onclick="pressKeypad('1', this, event)"
+            class="admin-pin-key"><span>1</span></button>
+          <button type="button" data-digit="2" onclick="pressKeypad('2', this, event)"
+            class="admin-pin-key"><span>2</span></button>
+          <button type="button" data-digit="3" onclick="pressKeypad('3', this, event)"
+            class="admin-pin-key"><span>3</span></button>
 
-          <button type="button" onclick="pressKeypad('4')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">4</button>
-          <button type="button" onclick="pressKeypad('5')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">5</button>
-          <button type="button" onclick="pressKeypad('6')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">6</button>
+          <button type="button" data-digit="4" onclick="pressKeypad('4', this, event)"
+            class="admin-pin-key"><span>4</span></button>
+          <button type="button" data-digit="5" onclick="pressKeypad('5', this, event)"
+            class="admin-pin-key"><span>5</span></button>
+          <button type="button" data-digit="6" onclick="pressKeypad('6', this, event)"
+            class="admin-pin-key"><span>6</span></button>
 
-          <button type="button" onclick="pressKeypad('7')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">7</button>
-          <button type="button" onclick="pressKeypad('8')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">8</button>
-          <button type="button" onclick="pressKeypad('9')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">9</button>
+          <button type="button" data-digit="7" onclick="pressKeypad('7', this, event)"
+            class="admin-pin-key"><span>7</span></button>
+          <button type="button" data-digit="8" onclick="pressKeypad('8', this, event)"
+            class="admin-pin-key"><span>8</span></button>
+          <button type="button" data-digit="9" onclick="pressKeypad('9', this, event)"
+            class="admin-pin-key"><span>9</span></button>
 
-          <!-- ปุ่ม C: Font สีแดงกุหลาบใหญ่ชัดเจน -->
-          <button type="button" onclick="clearKeypadPin()"
-            class="h-14 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-black text-2xl border border-rose-200 dark:border-rose-900/50 shadow-sm active:scale-95 transition-all flex items-center justify-center">
-            C
+          <!-- ปุ่ม C: Frosted Rose Glass -->
+          <button type="button" data-action="clear" onclick="clearKeypadPin(this, event)"
+            class="admin-pin-key admin-pin-key-clear" title="ล้างรหัส">
+            <span>C</span>
           </button>
 
-          <button type="button" onclick="pressKeypad('0')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">0</button>
+          <button type="button" data-digit="0" onclick="pressKeypad('0', this, event)"
+            class="admin-pin-key"><span>0</span></button>
 
-          <!-- ปุ่ม Backspace: Font และไอคอนสีส้มอำพันใหญ่เด่นชัด -->
-          <button type="button" onclick="backspaceKeypadPin()"
-            class="h-14 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-black text-2xl border border-amber-200 dark:border-amber-900/50 shadow-sm active:scale-95 transition-all flex items-center justify-center">
-            <svg class="w-6 h-6 stroke-[2.4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <!-- ปุ่ม Backspace: Frosted Amber Glass -->
+          <button type="button" data-action="backspace" onclick="backspaceKeypadPin(this, event)"
+            class="admin-pin-key admin-pin-key-back" title="ลบทีละหลัก">
+            <svg class="w-6 h-6 stroke-[2.4] relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414-6.414a2 2 0 011.414-.586H19a2 2 0 012 2v10a2 2 0 01-2 2h-8.172a2 2 0 01-1.414-.586L3 12z" />
             </svg>
@@ -903,94 +1089,97 @@
     </div>
   </div>
 
-  <!-- ==================== 2. ADMIN LOGIN MODAL (REDESIGNED) ==================== -->
+  <!-- ==================== 2. ADMIN LOGIN MODAL (MODERN GLASSY ANIMATED) ==================== -->
   <div id="adminLoginModal"
-    class="fixed inset-0 bg-slate-950/75 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
+    class="fixed inset-0 bg-slate-950/65 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-3">
     <div
-      class="glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-3xl max-w-sm w-full p-5 sm:p-6 border border-white/80 dark:border-slate-700 shadow-2xl max-h-[95vh] overflow-y-auto bg-white/95 dark:bg-slate-900/95">
-      <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+      class="admin-pin-modal-glass admin-login-vibrant-panel modal-sheet-panel relative overflow-hidden rounded-t-3xl sm:rounded-[26px] max-w-[356px] w-full p-4">
+      <!-- Ambient Glass Glow Orbs -->
+      <div class="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-violet-500/40 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-14 -left-10 w-44 h-44 rounded-full bg-indigo-500/35 blur-2xl"></div>
+      <div class="pointer-events-none absolute top-1/2 -right-14 w-32 h-32 rounded-full bg-fuchsia-400/25 blur-2xl"></div>
 
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-3.5">
+      <div class="relative w-10 h-1 bg-indigo-400/70 dark:bg-violet-400/50 rounded-full mx-auto mb-2.5 sm:hidden shrink-0"></div>
+
+      <div class="relative flex items-center justify-between pb-2.5 border-b border-indigo-200/80 dark:border-violet-500/25 mb-3">
         <div class="flex items-center gap-2.5">
           <div
-            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-700 to-slate-900 text-white flex items-center justify-center text-xl font-bold shadow-md shadow-indigo-900/30 border border-white/30">
+            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-600 text-white flex items-center justify-center text-lg font-bold shadow-lg shadow-violet-500/40 ring-2 ring-white/90 dark:ring-violet-300/35 shrink-0">
             🛡️
           </div>
           <div>
-            <h3 class="text-base font-black text-slate-900 dark:text-white font-heading">เข้าสู่ระบบ Admin</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">สำหรับผู้ดูแลระบบตารางเวร</p>
+            <h3 class="text-sm sm:text-base font-black text-indigo-950 dark:text-white font-heading tracking-tight leading-tight">เข้าสู่ระบบ Admin</h3>
+            <p class="text-[11px] font-bold text-violet-700 dark:text-violet-300 leading-tight mt-0.5">กรอกรหัส PIN 4 หลักเพื่อจัดการระบบ</p>
           </div>
         </div>
-        <button onclick="closeAdminLoginModal()"
-          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">
+        <button type="button" onclick="closeAdminLoginModal()"
+          class="nurse-close-glass-btn w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+          title="ปิดหน้าต่าง">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
 
-      <form id="modalAdminLoginForm" onsubmit="event.preventDefault();" class="space-y-3.5">
+      <form id="modalAdminLoginForm" onsubmit="event.preventDefault();" class="relative space-y-2.5">
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-bold text-slate-700 dark:text-slate-300">รหัสผ่าน Admin (PIN 4 หลัก)</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-extrabold text-indigo-950 dark:text-violet-100">รหัสผ่าน Admin (PIN 4 หลัก)</label>
             <span id="adminPinLengthStatus"
-              class="text-[10px] font-mono font-black text-indigo-600 dark:text-indigo-400">0 / 4</span>
+              class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-sm shadow-violet-500/30">0 / 4</span>
           </div>
 
           <input type="password" id="modalAdminPasswordOnly" maxlength="4" class="sr-only">
 
-          <div
-            class="flex items-center justify-center gap-4 py-3.5 px-4 rounded-2xl bg-indigo-50/70 dark:bg-slate-800/90 border border-indigo-100 dark:border-slate-700/80 shadow-inner">
-            <div id="adminPinDot0"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
-            <div id="adminPinDot1"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
-            <div id="adminPinDot2"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
-            <div id="adminPinDot3"
-              class="w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 transition-all duration-200">
-            </div>
+          <div id="adminPinTray"
+            class="admin-pin-tray flex items-center justify-center gap-4 py-2.5 px-4 rounded-2xl">
+            <div id="adminPinDot0" class="admin-pin-dot"></div>
+            <div id="adminPinDot1" class="admin-pin-dot"></div>
+            <div id="adminPinDot2" class="admin-pin-dot"></div>
+            <div id="adminPinDot3" class="admin-pin-dot"></div>
           </div>
+
+          <p id="adminPinErrorMsg"
+            class="hidden mt-1.5 text-center text-[11px] font-bold text-rose-600 dark:text-rose-400">
+            ❌ รหัสผ่าน Admin ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          </p>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 pt-1">
-          <button type="button" onclick="pressAdminKeypad('1')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">1</button>
-          <button type="button" onclick="pressAdminKeypad('2')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">2</button>
-          <button type="button" onclick="pressAdminKeypad('3')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">3</button>
+        <div id="adminPinKeypadGrid" class="admin-pin-keypad-grid grid grid-cols-3 gap-2 pt-0.5">
+          <button type="button" data-digit="1" onclick="pressAdminKeypad('1', this, event)"
+            class="admin-pin-key"><span>1</span></button>
+          <button type="button" data-digit="2" onclick="pressAdminKeypad('2', this, event)"
+            class="admin-pin-key"><span>2</span></button>
+          <button type="button" data-digit="3" onclick="pressAdminKeypad('3', this, event)"
+            class="admin-pin-key"><span>3</span></button>
 
-          <button type="button" onclick="pressAdminKeypad('4')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">4</button>
-          <button type="button" onclick="pressAdminKeypad('5')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">5</button>
-          <button type="button" onclick="pressAdminKeypad('6')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">6</button>
+          <button type="button" data-digit="4" onclick="pressAdminKeypad('4', this, event)"
+            class="admin-pin-key"><span>4</span></button>
+          <button type="button" data-digit="5" onclick="pressAdminKeypad('5', this, event)"
+            class="admin-pin-key"><span>5</span></button>
+          <button type="button" data-digit="6" onclick="pressAdminKeypad('6', this, event)"
+            class="admin-pin-key"><span>6</span></button>
 
-          <button type="button" onclick="pressAdminKeypad('7')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">7</button>
-          <button type="button" onclick="pressAdminKeypad('8')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">8</button>
-          <button type="button" onclick="pressAdminKeypad('9')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">9</button>
+          <button type="button" data-digit="7" onclick="pressAdminKeypad('7', this, event)"
+            class="admin-pin-key"><span>7</span></button>
+          <button type="button" data-digit="8" onclick="pressAdminKeypad('8', this, event)"
+            class="admin-pin-key"><span>8</span></button>
+          <button type="button" data-digit="9" onclick="pressAdminKeypad('9', this, event)"
+            class="admin-pin-key"><span>9</span></button>
 
-          <!-- ปุ่ม C: Font สีแดงกุหลาบใหญ่ชัดเจน -->
-          <button type="button" onclick="clearAdminKeypadPin()"
-            class="h-14 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-black text-2xl border border-rose-200 dark:border-rose-900/50 shadow-sm active:scale-95 transition-all flex items-center justify-center">
-            C
+          <!-- ปุ่ม C: Frosted Rose Glass -->
+          <button type="button" data-action="clear" onclick="clearAdminKeypadPin(this, event)"
+            class="admin-pin-key admin-pin-key-clear" title="ล้างรหัส">
+            <span>C</span>
           </button>
 
-          <button type="button" onclick="pressAdminKeypad('0')"
-            class="h-14 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-2xl border border-slate-200 dark:border-slate-700 shadow-sm active:scale-95 transition-all">0</button>
+          <button type="button" data-digit="0" onclick="pressAdminKeypad('0', this, event)"
+            class="admin-pin-key"><span>0</span></button>
 
-          <!-- ปุ่ม Backspace: Font และไอคอนสีส้มอำพันใหญ่เด่นชัด -->
-          <button type="button" onclick="backspaceAdminKeypadPin()"
-            class="h-14 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-black text-2xl border border-amber-200 dark:border-amber-900/50 shadow-sm active:scale-95 transition-all flex items-center justify-center">
-            <svg class="w-6 h-6 stroke-[2.4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <!-- ปุ่ม Backspace: Frosted Amber Glass -->
+          <button type="button" data-action="backspace" onclick="backspaceAdminKeypadPin(this, event)"
+            class="admin-pin-key admin-pin-key-back" title="ลบทีละหลัก">
+            <svg class="w-6 h-6 stroke-[2.4] relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414-6.414a2 2 0 011.414-.586H19a2 2 0 012 2v10a2 2 0 01-2 2h-8.172a2 2 0 01-1.414-.586L3 12z" />
             </svg>
@@ -1249,67 +1438,147 @@
 
   <!-- 7. Quick Booking Form Modal -->
   <div id="bookingModal"
-    class="fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
+    class="booking-modal-backdrop fixed inset-0 bg-slate-950/60 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
     <div
-      class="glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-5 border border-white/80 dark:border-slate-700 max-h-[92vh] overflow-y-auto">
-      <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+      class="booking-glass-modal modal-sheet-panel rounded-t-[2rem] sm:rounded-[2rem] max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
+      <div class="w-11 h-1.5 bg-slate-300/80 dark:bg-slate-600/80 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
 
-      <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800 mb-3">
-        <h3 class="text-sm font-bold text-slate-800 dark:text-white font-heading">ฟอร์มจองเวรพยาบาล</h3>
-        <button id="closeBookingModalBtn" class="text-slate-400 hover:text-slate-600 p-1">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      <!-- Glassy Header -->
+      <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-200/70 dark:border-slate-700/60 mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="booking-header-icon-tile w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white drop-shadow-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white font-heading leading-tight">
+              ฟอร์มจองเวรพยาบาล
+            </h3>
+            <p id="bookingModalMonthSubtitle"
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+              เลือกเวรและวันที่ต้องการปฏิบัติงาน
+            </p>
+          </div>
+        </div>
+
+        <button type="button" id="closeBookingModalBtn" aria-label="ปิดหน้าต่างจองเวร"
+          class="nurse-close-glass-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
 
-      <form id="quickBookingForm" class="space-y-3.5">
+      <form id="quickBookingForm" class="space-y-4">
+        <!-- 01. Nurse Selector (Matches Login User Visual Card) -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">พยาบาลผู้จอง</label>
-          <select id="modalNurseSelect"
-            class="w-full glass-input rounded-xl p-2 text-xs outline-none font-medium text-slate-800 dark:text-slate-100"></select>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5 font-heading">
+            01. พยาบาลผู้จอง
+          </label>
+          <div id="bookingNursePickerWrap" class="relative">
+            <!-- Custom Visual Nurse Selector Card -->
+            <div id="bookingNurseSelectedCard" onclick="toggleBookingNurseDropdown()"
+              class="booking-nurse-card w-full flex items-center justify-between p-2.5 rounded-2xl cursor-pointer transition-all">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="bookingNurseAvatarRing"
+                  class="relative w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all"
+                  style="background-color: #2563eb; border: 2px solid #ffffff; box-shadow: 0 0 0 2px #2563eb;">
+                  <img src="/assets/aistudio/nurse_avatar.png" alt="Nurse Profile"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover rounded-full" />
+                  <span id="bookingNurseBadgeNum"
+                    class="absolute -bottom-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center border border-white shadow-sm"
+                    style="background-color: #2563eb;">1</span>
+                </div>
+                <div class="truncate">
+                  <div id="bookingNurseBadgeName" class="text-xs sm:text-[13px] font-black text-slate-800 dark:text-slate-100 truncate">
+                    กรุณาเลือกพยาบาล</div>
+                  <div id="bookingNurseBadgeId" class="text-[10px] font-mono text-slate-400 font-bold tabular-nums">-</div>
+                </div>
+              </div>
+              <span id="bookingNurseChangeBtn"
+                class="text-xs text-sky-600 dark:text-sky-400 font-bold flex items-center gap-1 shrink-0">
+                <span>เปลี่ยน</span>
+                <svg id="bookingNurseChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Glassy Nurse Dropdown List -->
+            <div id="bookingNurseListDropdown"
+              class="booking-nurse-dropdown hidden absolute left-0 right-0 top-full mt-1.5 rounded-2xl max-h-56 overflow-y-auto z-30 p-1.5 space-y-1">
+            </div>
+
+            <input type="hidden" id="modalNurseSelect" value="">
+          </div>
         </div>
 
+        <!-- 02. Shift Selector -->
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">เลือกเวรเวลา</label>
-          <div id="modalShiftOptionsContainer" class="grid grid-cols-3 gap-2">
+          <div class="flex items-baseline justify-between gap-2 mb-1.5">
+            <label class="text-xs font-bold text-slate-700 dark:text-slate-200 font-heading">02. เลือกเวรเวลา</label>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">เลือกได้มากกว่า 1 เวร</span>
+          </div>
+          <div id="modalShiftOptionsContainer" class="grid grid-cols-3 gap-2.5">
             <label id="shiftBtnContainerM" class="shift-toggle-btn shift-toggle-m">
               <input type="checkbox" name="modalShift" value="M" checked class="sr-only">
-              <span class="badge-check">✓</span>
-              <span class="text-lg">☀️</span>
-              <span class="text-xs font-black">เวรเช้า</span>
+              <span class="badge-check" aria-hidden="true">✓</span>
+              <span class="shift-emoji text-xl leading-none mb-1">☀️</span>
+              <span class="text-xs sm:text-[13px] font-extrabold font-heading leading-tight">เวรเช้า</span>
+              <span class="shift-time-hint text-[10px] font-semibold mt-0.5 tabular-nums opacity-75">08:30–16:30</span>
             </label>
             <label id="shiftBtnContainerA" class="shift-toggle-btn shift-toggle-a">
               <input type="checkbox" name="modalShift" value="A" class="sr-only">
-              <span class="badge-check">✓</span>
-              <span class="text-lg">⛅</span>
-              <span class="text-xs font-black">เวรบ่าย</span>
+              <span class="badge-check" aria-hidden="true">✓</span>
+              <span class="shift-emoji text-xl leading-none mb-1">⛅</span>
+              <span class="text-xs sm:text-[13px] font-extrabold font-heading leading-tight">เวรบ่าย</span>
+              <span class="shift-time-hint text-[10px] font-semibold mt-0.5 tabular-nums opacity-75">16:30–00:30</span>
             </label>
             <label id="shiftBtnContainerN" class="shift-toggle-btn shift-toggle-n">
               <input type="checkbox" name="modalShift" value="N" class="sr-only">
-              <span class="badge-check">✓</span>
-              <span class="text-lg">🌙</span>
-              <span class="text-xs font-black">เวรดึก</span>
+              <span class="badge-check" aria-hidden="true">✓</span>
+              <span class="shift-emoji text-xl leading-none mb-1">🌙</span>
+              <span class="text-xs sm:text-[13px] font-extrabold font-heading leading-tight">เวรดึก</span>
+              <span class="shift-time-hint text-[10px] font-semibold mt-0.5 tabular-nums opacity-75">00:30–08:30</span>
             </label>
           </div>
         </div>
 
+        <!-- 03. Date Selector (Full Month Visible) -->
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold text-slate-700 dark:text-slate-300">เลือกวันที่</label>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-baseline gap-2 min-w-0">
+              <label class="text-xs font-bold text-slate-700 dark:text-slate-200 font-heading whitespace-nowrap">03. เลือกวันที่</label>
+              <span aria-hidden="true" class="text-slate-300 dark:text-slate-600 text-xs">·</span>
+              <span id="bookingSelectedCountText"
+                class="text-[11px] font-bold text-sky-700 dark:text-sky-300 tabular-nums whitespace-nowrap">เลือกแล้ว 0 วัน</span>
+            </div>
             <button type="button" id="selectAllDatesBtn" onclick="toggleSelectAllDates()"
-              class="text-xs text-blue-600 hover:underline font-bold px-2 py-0.5 rounded-lg bg-blue-50 border border-blue-200">เลือกทั้งหมด</button>
+              class="booking-select-all-btn text-[11px] font-bold px-2.5 py-1 rounded-xl whitespace-nowrap shrink-0 cursor-pointer">
+              เลือกทั้งหมด
+            </button>
           </div>
           <div id="modalDateSelector"
-            class="grid grid-cols-7 gap-1 p-2 border border-slate-200 rounded-xl max-h-48 overflow-y-auto bg-slate-50/70">
+            class="booking-calendar-tray grid grid-cols-7 gap-1.5 p-2.5 rounded-2xl">
           </div>
         </div>
 
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+        <!-- Glassy Footer Actions -->
+        <div class="pt-3.5 flex items-center justify-end gap-2.5 border-t border-slate-200/70 dark:border-slate-700/60">
           <button type="button" id="cancelBookingBtn"
-            class="px-3.5 py-2 text-slate-600 rounded-xl text-xs font-medium">ยกเลิก</button>
+            class="booking-cancel-glass-btn px-4 py-2.5 rounded-2xl text-xs sm:text-[13px] font-bold whitespace-nowrap cursor-pointer">
+            ยกเลิก
+          </button>
           <button type="submit"
-            class="px-4 py-2 bg-gradient-to-r from-blue-700 to-indigo-700 text-white rounded-xl text-xs font-bold shadow">บันทึกการจอง</button>
+            class="booking-submit-glass-btn px-5 py-2.5 rounded-2xl text-xs sm:text-[13px] font-extrabold text-white inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>บันทึกการจอง</span>
+          </button>
         </div>
       </form>
     </div>
@@ -1398,8 +1667,10 @@
                 class="glass-input rounded-xl p-1 text-xs font-mono w-24 uppercase"
                 onchange="syncNurseColorPicker(this.value)">
               <span id="nurseFormPreviewBadge"
-                class="nurse-num-badge w-6 h-6 text-xs font-black inline-flex items-center justify-center rounded-md"
-                style="background-color: #2563eb; color: #ffffff;">#</span>
+                class="relative w-9 h-9 rounded-full inline-flex items-center justify-center shrink-0 overflow-hidden"
+                style="background-color: #2563eb; border: 2px solid #ffffff; box-shadow: 0 0 0 2px #2563eb;">
+                <img src="/assets/aistudio/nurse_avatar.png" alt="Preview" class="w-full h-full object-cover rounded-full" />
+              </span>
               <button type="submit" id="saveNurseBtn"
                 class="ml-auto px-3.5 py-1.5 bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs">+
                 บันทึก</button>
@@ -1503,37 +1774,39 @@
 
   <!-- ==================== วางตรงนี้: 11. POPUP ระบบ CF (CONFIRM) จองก่อนได้ก่อน ==================== -->
   <div id="fastClaimModal"
-    class="fixed inset-0 bg-slate-950/80 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
+    class="fixed inset-0 bg-slate-950/75 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
     <div
-      class="glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 border border-amber-300/60 dark:border-amber-500/40 shadow-2xl max-h-[90vh] flex flex-col bg-white/95 dark:bg-slate-900/95 overflow-hidden">
-      <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+      class="fast-claim-glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-[28px] max-w-2xl w-full p-4 sm:p-6 max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="w-12 h-1.5 bg-slate-300/80 dark:bg-slate-600 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
 
       <!-- Header ระบบ CF -->
       <div
-        class="flex items-center justify-between pb-3.5 border-b border-amber-200/80 dark:border-amber-900/50 mb-3.5 shrink-0">
+        class="flex items-center justify-between pb-3.5 border-b border-white/75 dark:border-amber-500/20 mb-3.5 shrink-0 gap-3">
         <div class="flex items-center gap-3">
           <div
-            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white flex items-center justify-center text-2xl font-black shadow-lg shadow-orange-500/30 animate-pulse border border-white/40">
-            ⚡
+            class="excel-glass-icon-orb w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-amber-50 to-orange-100/90 dark:from-amber-50 dark:via-white dark:to-amber-100 border border-amber-300/85 text-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/25 ring-2 ring-white/95 dark:ring-amber-300/40 shrink-0">
+            <svg class="w-7 h-7 drop-shadow-[0_2px_4px_rgba(234,88,12,0.35)]" viewBox="0 0 24 24" fill="#f59e0b" stroke="#ea580c" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" />
+            </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white font-heading tracking-tight">
                 ระบบ CF (Confirm) จองก่อนได้ก่อน
               </h3>
-              <div class="flex items-center gap-2 flex-wrap"></div>
               <span
-                class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white animate-bounce shadow-xs">
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-sm shadow-rose-500/35 ring-1 ring-white/70 animate-pulse">
                 LIVE CF
               </span>
             </div>
-            <p class="text-xs text-amber-700 dark:text-amber-400 font-semibold mt-0.5">
-              🚨 ตารางเวรยืนยันแล้ว • ใครกด CF ก่อนได้สิทธิ์ทันที • ปิดสิทธิ์อัตโนมัติเมื่อมีผู้ยืนยัน!
+            <p class="text-xs text-amber-800 dark:text-amber-300 font-semibold mt-0.5">
+              🚨 ตารางเวรยืนยันแล้ว • กด CF ก่อนได้สิทธิ์ทันที • ปิดสิทธิ์อัตโนมัติเมื่อมีผู้ยืนยัน!
             </p>
           </div>
         </div>
-        <button onclick="closeFastClaimModal()"
-          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">
+        <button type="button" onclick="closeFastClaimModal()"
+          class="nurse-close-glass-btn w-9 h-9 rounded-2xl flex items-center justify-center shrink-0"
+          title="ปิดหน้าต่าง">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
@@ -1542,14 +1815,14 @@
 
       <!-- Notice Banner -->
       <div
-        class="p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border border-amber-200 dark:border-amber-800/60 mb-3 text-xs flex items-center justify-between">
-        <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold">
-          <span>📢</span>
+        class="fast-claim-notice-glass p-3 sm:p-3.5 rounded-2xl mb-3.5 text-xs flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2 text-amber-950 dark:text-amber-100 font-extrabold">
+          <span class="w-7 h-7 rounded-xl bg-amber-400/25 border border-amber-300/60 flex items-center justify-center text-sm shrink-0">📢</span>
           <span>เวรว่างที่เปิดให้ CF ในเดือนนี้: <b id="fastClaimVacantCount"
-              class="text-rose-600 dark:text-rose-400 text-sm">0</b> เวร</span>
+              class="text-rose-600 dark:text-rose-400 text-sm font-black">0</b> เวร</span>
         </div>
         <button onclick="refreshFastClaimVacancies()"
-          class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-[11px] shadow-2xs hover:bg-slate-50 transition flex items-center gap-1 cursor-pointer">
+          class="btn-glass-soft-amber px-3.5 py-1.5 rounded-2xl font-extrabold text-[11px] flex items-center gap-1.5">
           <span>🔄</span>
           <span>อัปเดตเวรว่างล่าสุด</span>
         </button>
@@ -1557,18 +1830,6 @@
 
       <!-- Card List รายการเวรว่างสำหรับ CF -->
       <div id="fastClaimListContainer" class="overflow-y-auto flex-1 pr-1 space-y-2.5 min-h-[220px]"></div>
-
-      <!-- Footer -->
-      <div
-        class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <div class="text-[11px] text-slate-400 font-medium">
-          * ข้อมูลการ CF จะบันทึกลง Google Sheets ทันทีที่กดยืนยัน
-        </div>
-        <button type="button" onclick="closeFastClaimModal()"
-          class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-black transition cursor-pointer">
-          ปิดหน้าต่าง
-        </button>
-      </div>
     </div>
   </div>
   <!-- ============================================================================== -->
@@ -1649,53 +1910,213 @@
   </div>
   <!-- ============================================================================== -->
 
-  <!-- ==================== FIXED MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <!-- ==================== FIXED MOBILE BOTTOM NAVIGATION BAR (MODERN GLASSY DOCK) ==================== -->
   <nav id="mobileBottomNav"
-    class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-800 shadow-2xl px-3 py-2 md:hidden safe-area-bottom">
-    <div class="grid grid-cols-4 gap-1 items-center max-w-md mx-auto">
+    class="mobile-glass-dock fixed inset-x-3 z-40 rounded-[26px] p-1.5 max-w-md mx-auto md:hidden">
+    <div class="grid grid-cols-4 gap-1.5 items-center">
 
       <!-- 1. ปฏิทินหลัก -->
       <button id="bottomNavDashboardBtn" onclick="switchView('dashboard')"
-        class="relative flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-transform duration-150 active:scale-90 hover:scale-105 cursor-pointer text-blue-600 dark:text-blue-400 font-black">
-        <span
-          class="nav-indicator-dot absolute top-0.5 right-4 w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white dark:ring-slate-900 animate-pulse hidden"></span>
-        <span class="text-2xl leading-none">📊</span>
-        <span class="text-[11px] tracking-tight mt-1 font-bold">ปฏิทินหลัก</span>
+        class="mobile-glass-nav-btn is-active nav-theme-blue">
+        <span class="nav-glass-sheen"></span>
+        <span class="nav-indicator-dot"></span>
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg class="nav-icon-svg nav-svg-dashboard w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="4" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.9" />
+            <path d="M8 3.2V6.2M16 3.2V6.2M4 9.5H20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <rect class="nav-cal-tile nav-cal-tile-1" x="7" y="12" width="3.2" height="2.8" rx="0.9" fill="currentColor" fill-opacity="0.85" />
+            <rect class="nav-cal-tile nav-cal-tile-2" x="13.8" y="12" width="3.2" height="2.8" rx="0.9" fill="currentColor" />
+            <rect class="nav-cal-tile nav-cal-tile-3" x="7" y="16" width="3.2" height="2.4" rx="0.8" fill="currentColor" fill-opacity="0.55" />
+            <rect class="nav-cal-tile nav-cal-tile-4" x="13.8" y="16" width="3.2" height="2.4" rx="0.8" fill="currentColor" fill-opacity="0.7" />
+          </svg>
+        </span>
+        <span class="nav-label">ปฏิทินหลัก</span>
       </button>
 
       <!-- 2. ตารางเวรของฉัน พร้อม Badge ตัวเลขสีแดงเตือน -->
       <button id="bottomNavPersonalBtn" onclick="switchView('personal')"
-        class="relative flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-transform duration-150 active:scale-90 hover:scale-105 cursor-pointer text-slate-500 dark:text-slate-400 font-semibold">
+        class="mobile-glass-nav-btn nav-theme-sky">
+        <span class="nav-glass-sheen"></span>
         <span id="bottomNavPersonalBadge"
-          class="hidden absolute -top-1.5 right-2 min-w-[22px] h-5 px-1 bg-gradient-to-r from-rose-600 to-red-600 text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-md shadow-rose-600/50 animate-pulse z-20">
+          class="hidden absolute -top-1.5 right-1.5 min-w-[22px] h-5 px-1 bg-gradient-to-r from-rose-600 to-red-600 text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-md shadow-rose-600/50 animate-bounce z-20">
           0
         </span>
-        <span
-          class="nav-indicator-dot absolute top-0.5 right-4 w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white dark:ring-slate-900 animate-pulse hidden"></span>
-        <span class="text-2xl leading-none">📅</span>
-        <span class="text-[11px] tracking-tight mt-1">เวรของฉัน</span>
+        <span class="nav-indicator-dot hidden"></span>
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg class="nav-icon-svg nav-svg-personal w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.5" cy="8.2" r="3.4" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.9" />
+            <path d="M4.2 19.2C4.5 15.8 7.1 14 10.5 14C12.3 14 13.8 14.5 15 15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <circle class="nav-personal-ring" cx="17.2" cy="16.5" r="3.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" />
+            <path class="nav-personal-check" d="M15.7 16.5L16.8 17.6L18.9 15.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="nav-label">เวรของฉัน</span>
       </button>
 
       <!-- 3. สรุปตารางเวร (Excel) -->
       <button id="bottomNavExcelBtn" onclick="switchView('excel')"
-        class="relative flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-transform duration-150 active:scale-90 hover:scale-105 cursor-pointer text-slate-500 dark:text-slate-400 font-semibold">
-        <span
-          class="nav-indicator-dot absolute top-0.5 right-4 w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white dark:ring-slate-900 animate-pulse hidden"></span>
-        <span class="text-2xl leading-none">📋</span>
-        <span class="text-[11px] tracking-tight mt-1 font-bold">สรุปตารางเวร</span>
+        class="mobile-glass-nav-btn nav-theme-emerald">
+        <span class="nav-glass-sheen"></span>
+        <span class="nav-indicator-dot hidden"></span>
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg class="nav-icon-svg nav-svg-excel w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4.2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.9" />
+            <rect class="nav-excel-bar nav-excel-bar-1" x="7.2" y="12.5" width="2.5" height="4.8" rx="1.1" fill="currentColor" />
+            <rect class="nav-excel-bar nav-excel-bar-2" x="10.8" y="8.2" width="2.5" height="9.1" rx="1.1" fill="currentColor" />
+            <rect class="nav-excel-bar nav-excel-bar-3" x="14.4" y="10.4" width="2.5" height="6.9" rx="1.1" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">สรุปเวร</span>
       </button>
 
       <!-- 4. พื้นที่ Admin -->
       <button id="bottomNavAdminBtn" onclick="switchView('admin')"
-        class="relative flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-transform duration-150 active:scale-90 hover:scale-105 cursor-pointer text-slate-500 dark:text-slate-400 font-semibold">
-        <span
-          class="nav-indicator-dot absolute top-0.5 right-4 w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white dark:ring-slate-900 animate-pulse hidden"></span>
-        <span class="text-2xl leading-none">🛡️</span>
-        <span class="text-[11px] tracking-tight mt-1">Admin</span>
+        class="mobile-glass-nav-btn nav-theme-violet">
+        <span class="nav-glass-sheen"></span>
+        <span class="nav-indicator-dot hidden"></span>
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg class="nav-icon-svg nav-svg-admin w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.2L18.8 5.9V11.2C18.8 15.7 15.9 19.6 12 21.2C8.1 19.6 5.2 15.7 5.2 11.2V5.9L12 3.2Z"
+              fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+            <path class="nav-admin-core" d="M12 8.2L13.1 10.6L15.7 11L13.8 12.8L14.3 15.4L12 14.1L9.7 15.4L10.2 12.8L8.3 11L10.9 10.6L12 8.2Z"
+              fill="currentColor" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="nav-label">Admin</span>
       </button>
 
     </div>
   </nav>
+
+  <!-- ==================== 13. POPUP MODAL: ตั้งเวลาจัดตารางเวรอัตโนมัติ ==================== -->
+  <div id="autoScheduleModal"
+    class="fixed inset-0 bg-slate-950/75 z-50 flex items-end sm:items-center justify-center hidden backdrop-blur-md p-0 sm:p-4">
+    <div
+      class="glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 border border-white/80 dark:border-slate-700 shadow-2xl bg-white/95 dark:bg-slate-900/95 space-y-4">
+      <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto mb-2 sm:hidden shrink-0"></div>
+
+      <!-- Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div
+            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-xl font-bold shadow-md">
+            ⏰
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white font-heading">
+              ตั้งเวลาจัดตารางเวรอัตโนมัติ
+            </h3>
+            <p id="autoScheduleModalSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+              เมื่อถึงวันและเวลาที่กำหนด ระบบจะจัดเวรให้อัตโนมัติทันที
+            </p>
+          </div>
+        </div>
+        <button onclick="closeAutoScheduleModal()" type="button"
+          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-400 hover:text-slate-700 flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Notice when current month is already confirmed -->
+      <div id="autoScheduleConfirmedNotice"
+        class="hidden p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-xs space-y-2">
+        <div class="font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+          <span>🔒</span>
+          <span>เดือนนี้ยืนยันตารางเวรเรียบร้อยแล้ว</span>
+        </div>
+        <p class="text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed">
+          หากต้องการตั้งเวลาจัดเวรใหม่สำหรับเดือนนี้ กรุณากด <b>"ยกเลิกการยืนยัน"</b> ก่อน หรือสลับไปตั้งเวลาในเดือนถัดไป
+        </p>
+        <button type="button" onclick="jumpToNextMonthForAutoSchedule()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-black shadow-xs transition cursor-pointer">
+          <span>ไปเดือนถัดไปเพื่อตั้งเวลา</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="autoScheduleForm" onsubmit="saveAutoSchedule(event)" class="space-y-3.5 text-xs">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="autoScheduleDateInput" class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              📅 วันที่กำหนด
+            </label>
+            <input type="date" id="autoScheduleDateInput" required onchange="updateAutoSchedulePreview()"
+              class="w-full glass-input rounded-xl p-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-800">
+          </div>
+          <div>
+            <label for="autoScheduleTimeInput" class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              🕒 เวลา (24 ชม.)
+            </label>
+            <input type="time" id="autoScheduleTimeInput" required onchange="updateAutoSchedulePreview()"
+              class="w-full glass-input rounded-xl p-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 outline-none focus:ring-2 focus:ring-amber-500 bg-white dark:bg-slate-800">
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div>
+          <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">⚡ ตั้งค่าด่วน:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyAutoSchedulePreset('plus1m')"
+              class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[11px] font-bold transition cursor-pointer">
+              +1 นาที (ทดสอบ)
+            </button>
+            <button type="button" onclick="applyAutoSchedulePreset('today18')"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition cursor-pointer">
+              วันนี้ 18:00 น.
+            </button>
+            <button type="button" onclick="applyAutoSchedulePreset('today2359')"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition cursor-pointer">
+              วันนี้ 23:59 น.
+            </button>
+            <button type="button" onclick="applyAutoSchedulePreset('tomorrow08')"
+              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition cursor-pointer">
+              พรุ่งนี้ 08:00 น.
+            </button>
+          </div>
+        </div>
+
+        <!-- Auto-confirm option -->
+        <label
+          class="flex items-start gap-2.5 p-3 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/30 cursor-pointer">
+          <input type="checkbox" id="autoScheduleAutoConfirmInput" checked
+            class="mt-0.5 w-4 h-4 text-emerald-600 rounded">
+          <div>
+            <div class="font-bold text-emerald-950 dark:text-emerald-200">
+              ยืนยันตารางและเปิดระบบ CF อัตโนมัติทันที
+            </div>
+            <div class="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">
+              เมื่อถึงเวลา ระบบจะจัดเวรตามกติกา 9 ข้อ บันทึกเข้า Supabase และยืนยันตารางให้อัตโนมัติ
+            </div>
+          </div>
+        </label>
+
+        <!-- Preview Box -->
+        <div id="autoSchedulePreviewBox"
+          class="p-3 rounded-2xl bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200/80 dark:border-slate-700 text-[11px] text-blue-900 dark:text-blue-200 font-semibold">
+          กรุณาเลือกวันและเวลาที่ต้องการ
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" id="cancelAutoScheduleBtn" onclick="deleteCurrentAutoSchedule()"
+            class="hidden px-3 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800 rounded-xl text-xs font-bold transition cursor-pointer">
+            🗑️ ยกเลิกตั้งเวลา
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeAutoScheduleModal()"
+              class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 rounded-xl text-xs font-bold transition cursor-pointer">
+              ปิด
+            </button>
+            <button type="submit" id="saveAutoScheduleBtn"
+              class="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-xl text-xs font-black shadow-md transition cursor-pointer">
+              💾 บันทึกตั้งเวลา
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- 1. โหลดไลบรารี Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

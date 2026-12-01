@@ -17,7 +17,12 @@ html {
 
 body {
   font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at 10% 10%, #17386d 0%, #0c234b 45%, #06152e 100%);
+  background-color: #7ccce6;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 165, 233, 0.1) 100%), url('/assets/aistudio/copy-space-heart-shape-stethoscope_62099c3a.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   min-height: 100vh;
   color: #0f172a;
   position: relative;
@@ -33,45 +38,10 @@ h1, h2, h3, h4, .font-heading {
 }
 
 /* ================= Ambient Glow Effects ================= */
-.ambient-glow-1 {
-  position: fixed;
-  top: -100px;
-  left: 15%;
-  width: 450px;
-  max-width: 80vw;
-  height: 450px;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.32) 0%, rgba(37, 99, 235, 0.15) 50%, transparent 75%);
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: 0;
-  animation: float-glow 14s ease-in-out infinite alternate;
-}
-
-.ambient-glow-2 {
-  position: fixed;
-  bottom: -120px;
-  right: 5%;
-  width: 420px;
-  max-width: 80vw;
-  height: 420px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, rgba(59, 130, 246, 0.15) 50%, transparent 75%);
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: 0;
-  animation: float-glow 18s ease-in-out infinite alternate-reverse;
-}
-
+.ambient-glow-1,
+.ambient-glow-2,
 .ambient-glow-3 {
-  position: fixed;
-  top: 35%;
-  right: 20%;
-  width: 320px;
-  max-width: 70vw;
-  height: 320px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, transparent 70%);
-  filter: blur(100px);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -97,13 +67,421 @@ h1, h2, h3, h4, .font-heading {
   box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
 
-/* Theme Header อ่อนลง แต่สดใส (Soft Royal Blue & Cyan Luminous Glass) */
+/* Theme Header using uploaded sky-blue wave background with subtle flowing animation */
 .glass-header {
-  background: linear-gradient(135deg, rgba(30, 80, 210, 0.88) 0%, rgba(14, 165, 233, 0.82) 50%, rgba(59, 130, 246, 0.88) 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #0ea5e9;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+}
+
+.glass-header > * {
+  position: relative;
+  z-index: 2;
+}
+
+.glass-header::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(7, 65, 140, 0.24) 0%, rgba(14, 165, 233, 0.08) 55%, rgba(7, 65, 140, 0.2) 100%),
+    url('/assets/aistudio/header_bg_1f544bc4.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: headerSkyWaveDrift 16s ease-in-out infinite alternate;
+}
+
+.glass-header::after {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 70% at 22% 45%, rgba(255, 255, 255, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 42% 65% at 78% 55%, rgba(125, 211, 252, 0.24) 0%, transparent 65%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: headerGlassSheenFlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes headerSkyWaveDrift {
+  0% {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(2.8%, -1%, 0) scale(1.05);
+  }
+}
+
+@keyframes headerGlassSheenFlow {
+  0% {
+    transform: translate3d(-4%, 1%, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(5%, 1.5%, 0);
+    opacity: 0.6;
+  }
+}
+
+/* ================= Modern Glassy Header Logo & Action Buttons ================= */
+.header-glass-logo {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 247, 255, 0.86) 55%, rgba(255, 255, 255, 0.92) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 28px -6px rgba(2, 132, 199, 0.32),
+    0 4px 12px -2px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+.header-glass-logo:hover {
+  box-shadow:
+    0 16px 34px -6px rgba(14, 165, 233, 0.42),
+    0 6px 16px -2px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+.header-glass-logo .header-logo-modern-img {
+  transform-origin: center;
+  animation: headerLogoGentleMotion 4s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+  will-change: transform;
+}
+
+.header-glass-logo:hover .header-logo-modern-img {
+  animation-play-state: paused;
+  transform: translateY(-1.5px) scale(1.52) rotate(-4deg);
+  filter: saturate(1.12) contrast(1.04);
+}
+
+@keyframes headerLogoGentleMotion {
+  0%, 100% {
+    transform: translateY(0) scale(1.4) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-2px) scale(1.44) rotate(-2.5deg);
+  }
+  66% {
+    transform: translateY(1px) scale(1.42) rotate(2.5deg);
+  }
+}
+
+.header-glass-btn {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.header-glass-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+}
+
+.header-glass-btn-login {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.92) 55%, rgba(186, 230, 253, 0.94) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 1);
+  color: #0369a1;
+  box-shadow:
+    0 12px 28px -6px rgba(2, 132, 199, 0.36),
+    0 0 0 2px rgba(255, 255, 255, 0.35),
+    0 3px 8px rgba(15, 23, 42, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+  animation: loginAmbientPulse 3.6s ease-in-out infinite;
+}
+
+.header-glass-btn-login::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -135%;
+  width: 55%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: headerBtnSheenSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.header-glass-btn-login .login-avatar-badge {
+  position: relative;
+  animation: none;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+  will-change: transform, box-shadow;
+}
+
+.header-glass-btn-login .login-avatar-badge::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.header-glass-btn-login .login-avatar-badge img {
+  transform-origin: 50% 88%;
+  animation: none;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.header-glass-btn-login:hover,
+.header-glass-btn-login:focus-visible {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(224, 242, 254, 0.98) 100%);
+  box-shadow:
+    0 16px 34px -6px rgba(14, 165, 233, 0.52),
+    0 0 0 3.5px rgba(255, 255, 255, 0.55),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+.header-glass-btn-login:hover::after,
+.header-glass-btn-login:focus-visible::after {
+  animation: none;
+  left: 145%;
+}
+
+.header-glass-btn-login:hover .login-avatar-badge,
+.header-glass-btn-login:focus-visible .login-avatar-badge {
+  animation: loginAvatarFloat 1.6s ease-in-out infinite;
+}
+
+.header-glass-btn-login:hover .login-avatar-badge::after,
+.header-glass-btn-login:focus-visible .login-avatar-badge::after {
+  animation: loginAvatarSheen 1.8s ease-in-out infinite;
+}
+
+.header-glass-btn-login:hover .login-avatar-badge img,
+.header-glass-btn-login:focus-visible .login-avatar-badge img {
+  animation: loginNurseGreeting 1.25s ease-in-out infinite;
+}
+
+.header-glass-btn-login:active .login-avatar-badge {
+  animation: none;
+  transform: scale(0.92) translateY(1px);
+}
+
+.header-glass-btn-login:active .login-avatar-badge img {
+  animation: loginNursePressBounce 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.header-glass-btn-admin {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.36) 0%, rgba(30, 58, 138, 0.44) 55%, rgba(67, 56, 202, 0.38) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 10px 22px -6px rgba(15, 23, 42, 0.36),
+    0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.32);
+  animation: adminAmbientPulse 4s ease-in-out infinite;
+}
+
+.header-glass-btn-admin::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -145%;
+  width: 65%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 18%, rgba(255, 255, 255, 0.62) 50%, transparent 82%);
+  transform: skewX(-18deg);
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: headerBtnSheenSweep 5.4s ease-in-out 1.4s infinite;
+  pointer-events: none;
+}
+
+.header-glass-btn-admin .admin-shield-badge {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-glass-btn-admin .admin-shield-svg {
+  animation: adminShieldFloat 3.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.header-glass-btn-admin:hover {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.62) 0%, rgba(79, 70, 229, 0.58) 100%);
+  border-color: rgba(186, 230, 253, 0.85);
+  color: #ffffff;
+  box-shadow:
+    0 14px 28px -6px rgba(30, 27, 75, 0.48),
+    0 0 0 3px rgba(125, 211, 252, 0.32),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.header-glass-btn-admin:hover::after {
+  animation: none;
+  left: 150%;
+}
+
+.header-glass-btn-admin:hover .admin-shield-badge {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
+}
+
+.header-glass-btn-admin:hover .admin-shield-svg {
+  animation: adminShieldPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes headerBtnSheenSweep {
+  0%, 66% {
+    left: -145%;
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.95;
+  }
+  88%, 100% {
+    left: 150%;
+    opacity: 0;
+  }
+}
+
+@keyframes loginAmbientPulse {
+  0%, 100% {
+    box-shadow:
+      0 12px 28px -6px rgba(2, 132, 199, 0.36),
+      0 0 0 2px rgba(255, 255, 255, 0.35),
+      0 3px 8px rgba(15, 23, 42, 0.1),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+  }
+  50% {
+    box-shadow:
+      0 15px 34px -5px rgba(14, 165, 233, 0.52),
+      0 0 0 4px rgba(186, 230, 253, 0.48),
+      0 4px 12px rgba(15, 23, 42, 0.12),
+      inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  }
+}
+
+@keyframes loginAvatarFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 10px -2px rgba(14, 165, 233, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.9);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.05);
+    box-shadow: 0 8px 16px -3px rgba(14, 165, 233, 0.55), 0 0 0 3px rgba(186, 230, 253, 0.95);
+  }
+}
+
+@keyframes loginAvatarSheen {
+  0%, 62% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  88%, 100% {
+    transform: translateX(135%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes loginNurseGreeting {
+  0%, 100% {
+    transform: scale(1.03) rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: scale(1.08) rotate(-6deg) translateY(-1.5px);
+  }
+  50% {
+    transform: scale(1.05) rotate(0deg) translateY(0);
+  }
+  75% {
+    transform: scale(1.08) rotate(6deg) translateY(-1.5px);
+  }
+}
+
+@keyframes loginNurseHoverWave {
+  0% {
+    transform: scale(1.05) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.16) rotate(-10deg) translateY(-2px);
+  }
+  65% {
+    transform: scale(1.14) rotate(8deg) translateY(-1px);
+  }
+  100% {
+    transform: scale(1.1) rotate(-3deg);
+  }
+}
+
+@keyframes loginNursePressBounce {
+  0% {
+    transform: scale(1.12) rotate(0deg) translateY(0);
+  }
+  45% {
+    transform: scale(0.9) rotate(-8deg) translateY(2px);
+  }
+  100% {
+    transform: scale(1.04) rotate(4deg) translateY(0);
+  }
+}
+
+@keyframes adminAmbientPulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 22px -6px rgba(15, 23, 42, 0.36),
+      0 0 0 1.5px rgba(255, 255, 255, 0.16),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.32);
+  }
+  50% {
+    box-shadow:
+      0 12px 26px -5px rgba(56, 189, 248, 0.38),
+      0 0 0 3px rgba(165, 180, 252, 0.28),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+  }
+}
+
+@keyframes adminShieldFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 2px 5px rgba(125, 211, 252, 0.48));
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.06);
+    filter: drop-shadow(0 3px 9px rgba(165, 180, 252, 0.85));
+  }
+}
+
+@keyframes adminShieldPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  75% {
+    transform: scale(0.96) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.06) rotate(0deg);
+  }
 }
 
 /* ================= View Navigation Switcher Pills (Active vs Inactive) ================= */
@@ -269,59 +647,181 @@ h1, h2, h3, h4, .font-heading {
   }
 }
 
-/* Main Calendar specific day cells (Clean & Multi-shift without names) */
+/* ================= Bright Modern Glassy Stat Cards ================= */
+.stat-glass-card {
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 28px -8px rgba(15, 23, 42, 0.08),
+    0 4px 10px -2px rgba(37, 99, 235, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.stat-glass-card:hover {
+  box-shadow:
+    0 18px 36px -10px rgba(37, 99, 235, 0.18),
+    0 6px 14px -3px rgba(14, 165, 233, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+.stat-glass-blue {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(224, 242, 254, 0.78) 55%, rgba(219, 234, 254, 0.85) 100%);
+}
+
+.stat-glass-rose {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 228, 230, 0.78) 55%, rgba(254, 205, 211, 0.72) 100%);
+  border-color: rgba(254, 205, 211, 0.95);
+}
+
+.stat-glass-sky {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(207, 250, 254, 0.76) 55%, rgba(224, 242, 254, 0.86) 100%);
+}
+
+.stat-glass-emerald {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(209, 250, 229, 0.76) 55%, rgba(204, 251, 241, 0.85) 100%);
+}
+
+/* ================= Bright Modern Glassy Calendar Container & Cells ================= */
+.cal-glass-container {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(240, 249, 255, 0.7) 50%, rgba(255, 255, 255, 0.82) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 20px 48px -12px rgba(37, 99, 235, 0.14),
+    0 6px 16px -4px rgba(14, 165, 233, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Main Calendar specific day cells (Bright Modern Glassy) */
 .main-cal-empty-cell {
-  background: rgba(241, 245, 249, 0.25);
-  border: 1px dashed rgba(203, 213, 225, 0.5);
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px dashed rgba(148, 163, 184, 0.35);
   border-radius: 8px;
   min-height: 80px;
 }
 @media (min-width: 640px) {
   .main-cal-empty-cell {
-    border-radius: 14px;
+    border-radius: 16px;
     min-height: 120px;
   }
 }
 @media (min-width: 1024px) {
   .main-cal-empty-cell {
-    border-radius: 18px;
-    min-height: 155px;
+    border-radius: 20px;
+    min-height: 158px;
   }
 }
 
 .main-cal-day-cell {
-  min-height: 64px;
-  border-radius: 6px;
-  padding: 2px 1.5px;
-  transition: all 0.15s ease;
+  min-height: 68px;
+  border-radius: 8px;
+  padding: 3px 2px;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
+  box-shadow:
+    0 4px 14px -4px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.main-cal-day-cell:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px -8px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 @media (min-width: 640px) {
   .main-cal-day-cell {
-    min-height: 120px;
-    padding: 6px 4px;
-    border-radius: 14px;
+    min-height: 124px;
+    padding: 7px 6px;
+    border-radius: 16px;
     justify-content: space-between;
   }
 }
 
 @media (min-width: 1024px) {
   .main-cal-day-cell {
-    min-height: 155px;
-    padding: 8px 6px;
-    border-radius: 18px;
+    min-height: 158px;
+    padding: 9px 8px;
+    border-radius: 20px;
+  }
+}
+
+.cal-day-weekday {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 249, 255, 0.72) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.cal-day-sunday {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 228, 230, 0.68) 100%) !important;
+  border-color: rgba(253, 164, 175, 0.72) !important;
+}
+
+.cal-day-saturday {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(243, 232, 255, 0.68) 100%) !important;
+  border-color: rgba(216, 180, 254, 0.72) !important;
+}
+
+.cal-day-holiday {
+  background: linear-gradient(160deg, rgba(255, 251, 235, 0.92) 0%, rgba(255, 228, 230, 0.86) 55%, rgba(254, 205, 211, 0.78) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.85) !important;
+  box-shadow:
+    0 6px 18px -6px rgba(244, 63, 94, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.cal-day-today {
+  box-shadow:
+    0 0 0 2px rgba(14, 165, 233, 0.85),
+    0 10px 24px -6px rgba(14, 165, 233, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+.cal-holiday-badge {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px;
+  margin-bottom: 3px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.14) 0%, rgba(251, 146, 60, 0.16) 100%);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: #be123c;
+  font-size: 7.5px;
+  line-height: 1.15;
+  font-weight: 800;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .cal-holiday-badge {
+    padding: 2px 6px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    font-size: 10px;
+    gap: 3px;
   }
 }
 
 /* Interactive shift rows inside main calendar (Fit to mobile, shows only count) */
 .cal-shift-row {
-  border-radius: 5px;
-  padding: 2px 2px;
-  transition: all 0.15s ease;
+  border-radius: 6px;
+  padding: 2px 3px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.16s ease;
   cursor: pointer;
   border-width: 1px;
   border-style: solid;
@@ -330,43 +830,43 @@ h1, h2, h3, h4, .font-heading {
 }
 .cal-shift-row:hover {
   transform: translateY(-1px) scale(1.02);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 5px 12px rgba(14, 165, 233, 0.16);
   filter: brightness(1.03);
 }
 @media (min-width: 640px) {
   .cal-shift-row {
-    border-radius: 8px;
-    padding: 3px 4px;
+    border-radius: 10px;
+    padding: 3.5px 6px;
     border-width: 1.5px;
   }
 }
 @media (min-width: 1024px) {
   .cal-shift-row {
-    border-radius: 10px;
-    padding: 4px 6px;
+    border-radius: 11px;
+    padding: 4.5px 7px;
   }
 }
 
-/* 1. เวรที่ยังไม่มีคนเลือก (0 คน) - ปรับโทนสีให้อ่อนลง นุ่มนวล สบายตา */
+/* 1. เวรที่ยังไม่มีคนเลือก (0 คน) - Bright Coral-Rose Glass */
 .cal-shift-unassigned {
-  background: linear-gradient(135deg, #fffafa 0%, #fff1f2 100%) !important;
-  border-color: #fecdd3 !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 228, 230, 0.88) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.65) !important;
   color: #be123c !important;
-  box-shadow: 0 1px 3px rgba(225, 29, 72, 0.05) !important;
+  box-shadow: 0 2px 6px rgba(244, 63, 94, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
 .cal-shift-unassigned:hover {
-  background: linear-gradient(135deg, #fff5f5 0%, #ffe4e6 100%) !important;
-  border-color: #fda4af !important;
-  box-shadow: 0 4px 10px rgba(244, 63, 94, 0.1) !important;
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.96) 0%, rgba(254, 205, 211, 0.92) 100%) !important;
+  border-color: rgba(244, 63, 94, 0.8) !important;
+  box-shadow: 0 5px 12px rgba(244, 63, 94, 0.16) !important;
 }
 
-/* 2. เวรที่มีคนเลือกแล้ว (ตามจำนวนพยาบาล) */
+/* 2. เวรที่มีคนเลือกแล้ว (ตามจำนวนพยาบาล) - Bright Sky-Cyan Glass */
 .cal-shift-assigned {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
-  border-color: #7dd3fc !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 242, 254, 0.92) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.65) !important;
   color: #0369a1 !important;
-  box-shadow: 0 1px 3px rgba(14, 165, 233, 0.12);
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
 /* Custom scrollbars */
@@ -426,6 +926,47 @@ h1, h2, h3, h4, .font-heading {
     left: 90px;
     min-width: 110px;
     max-width: 130px;
+  }
+}
+
+/* Refined Typography for Nurse ID & Name Columns in #matrixBody */
+#matrixBody .matrix-nurse-id-cell {
+  font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.025em;
+  color: #1d4ed8;
+  -webkit-font-smoothing: antialiased;
+}
+
+#matrixBody .matrix-nurse-name-cell {
+  font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark #matrixBody .matrix-nurse-id-cell {
+  color: #93c5fd !important;
+}
+
+html.dark #matrixBody .matrix-nurse-name-cell {
+  color: #f1f5f9 !important;
+}
+
+@media (max-width: 639px) {
+  #matrixBody .matrix-nurse-id-cell {
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+  }
+  #matrixBody .matrix-nurse-name-cell {
+    font-size: 0.72rem;
   }
 }
 
@@ -825,34 +1366,159 @@ h1, h2, h3, h4, .font-heading {
   color: #7e22ce;
 }
 
-/* ================= Toast Notification System ================= */
+/* ================= Toast Notification System (Top Nav Bar Compact Glass) ================= */
 .app-toast {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-  background: rgba(15, 23, 42, 0.94);
-  color: #ffffff;
-  padding: 0.85rem 1.35rem;
-  border-radius: 1.15rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 0.875rem;
-  font-weight: 600;
-  display: flex;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  z-index: 10050;
+  width: max-content;
+  max-width: min(92vw, 370px);
+  padding: 0.42rem 0.92rem 0.42rem 0.46rem;
+  border-radius: 1.05rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 249, 255, 0.94) 55%, rgba(224, 242, 254, 0.94) 100%);
+  color: #0f172a;
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1.5px solid rgba(56, 189, 248, 0.78);
+  box-shadow:
+    0 14px 30px -8px rgba(14, 165, 233, 0.36),
+    0 4px 12px -4px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.52rem;
+  overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(-50%, -22px, 0) scale(0.94);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.22s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .app-toast {
+    top: 1.15rem;
+    max-width: min(88vw, 420px);
+    padding: 0.46rem 1rem 0.46rem 0.5rem;
+    font-size: 0.84rem;
+  }
+}
+
+.app-toast::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -130%;
+  width: 48%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.65) 50%, transparent 85%);
+  transform: skewX(-18deg);
+  pointer-events: none;
 }
 
 .app-toast.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.app-toast.show::after {
+  animation: appToastSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s 1;
+}
+
+@keyframes appToastSheen {
+  0% {
+    left: -130%;
+  }
+  100% {
+    left: 165%;
+  }
+}
+
+.app-toast-icon {
+  position: relative;
+  z-index: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.72rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.app-toast-icon svg {
+  width: 0.96rem;
+  height: 0.96rem;
+}
+
+.app-toast-text {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+/* Semantic Light Mode Variants */
+.app-toast.toast-success {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(236, 253, 245, 0.95) 55%, rgba(209, 250, 229, 0.94) 100%);
+  color: #064e3b;
+  border-color: rgba(16, 185, 129, 0.76);
+  box-shadow:
+    0 14px 30px -8px rgba(16, 185, 129, 0.34),
+    0 4px 12px -4px rgba(6, 78, 59, 0.14),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+.app-toast.toast-success .app-toast-icon {
+  background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+  box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.app-toast.toast-warning {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 251, 235, 0.95) 55%, rgba(254, 243, 199, 0.94) 100%);
+  color: #78350f;
+  border-color: rgba(245, 158, 11, 0.82);
+  box-shadow:
+    0 14px 30px -8px rgba(245, 158, 11, 0.36),
+    0 4px 12px -4px rgba(120, 53, 15, 0.14),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+.app-toast.toast-warning .app-toast-icon {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  box-shadow: 0 4px 10px -2px rgba(234, 88, 12, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.app-toast.toast-danger {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 241, 242, 0.95) 55%, rgba(254, 226, 226, 0.94) 100%);
+  color: #881337;
+  border-color: rgba(244, 63, 94, 0.78);
+  box-shadow:
+    0 14px 30px -8px rgba(244, 63, 94, 0.34),
+    0 4px 12px -4px rgba(136, 19, 55, 0.14),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+.app-toast.toast-danger .app-toast-icon {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  box-shadow: 0 4px 10px -2px rgba(225, 29, 72, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.55);
 }
 
 /* ==========================================================================
@@ -865,7 +1531,12 @@ html {
 }
 
 html.dark body {
-  background: radial-gradient(circle at 10% 10%, #0e1726 0%, #080d1a 50%, #03060f 100%) !important;
+  background-color: #080d1a !important;
+  background-image: linear-gradient(135deg, rgba(8, 13, 26, 0.78) 0%, rgba(3, 6, 15, 0.84) 100%), url('/assets/aistudio/copy-space-heart-shape-stethoscope_62099c3a.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
   color: #f1f5f9 !important;
 }
 
@@ -902,9 +1573,50 @@ html.dark .glass-card:hover {
 }
 
 html.dark .glass-header {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 58, 138, 0.9) 55%, rgba(15, 23, 42, 0.96) 100%) !important;
+  background-color: #0f172a !important;
   border-bottom: 1px solid rgba(51, 65, 85, 0.7) !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .glass-header::before {
+  background-image:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.56) 55%, rgba(15, 23, 42, 0.72) 100%),
+    url('/assets/aistudio/header_bg_1f544bc4.png') !important;
+}
+
+html.dark .glass-header::after {
+  background:
+    radial-gradient(ellipse 46% 65% at 25% 45%, rgba(56, 189, 248, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 42% 65% at 75% 55%, rgba(99, 102, 241, 0.22) 0%, transparent 65%) !important;
+}
+
+html.dark .header-glass-logo {
+  background: linear-gradient(145deg, rgba(248, 250, 252, 0.92) 0%, rgba(224, 242, 254, 0.85) 100%) !important;
+  border-color: rgba(186, 230, 253, 0.75) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(56, 189, 248, 0.28) !important;
+}
+
+html.dark .header-glass-btn-login {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.38) 0%, rgba(37, 99, 235, 0.42) 100%) !important;
+  border-color: rgba(125, 211, 252, 0.62) !important;
+  color: #f0f9ff !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(56, 189, 248, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+  animation: loginAmbientPulseDark 3.6s ease-in-out infinite;
+}
+
+@keyframes loginAmbientPulseDark {
+  0%, 100% {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(56, 189, 248, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+  }
+  50% {
+    box-shadow: 0 14px 30px rgba(14, 165, 233, 0.42), 0 0 0 3.5px rgba(125, 211, 252, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.48);
+  }
+}
+
+html.dark .header-glass-btn-admin {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.75) 0%, rgba(67, 56, 202, 0.52) 100%) !important;
+  border-color: rgba(165, 180, 252, 0.5) !important;
+  color: #f8fafc !important;
 }
 
 html.dark .glass-input {
@@ -926,11 +1638,58 @@ html.dark .glass-modal {
   color: #f8fafc !important;
 }
 
+/* Dark Mode Glassy Stat Cards & Calendar */
+html.dark .stat-glass-card {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .stat-glass-blue {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(30, 58, 138, 0.55) 100%) !important;
+}
+html.dark .stat-glass-rose {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(136, 19, 55, 0.48) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+html.dark .stat-glass-sky {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(12, 74, 110, 0.55) 100%) !important;
+}
+html.dark .stat-glass-emerald {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(6, 78, 59, 0.52) 100%) !important;
+}
+
+html.dark .cal-glass-container {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.72) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
 /* Dark Mode Main Calendar Cells */
 html.dark .main-cal-day-cell {
-  background: rgba(15, 23, 42, 0.8) !important;
+  background: rgba(15, 23, 42, 0.78) !important;
   border-color: rgba(51, 65, 85, 0.75) !important;
   color: #f8fafc !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+html.dark .cal-day-sunday {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.82) 0%, rgba(136, 19, 55, 0.28) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
+}
+
+html.dark .cal-day-saturday {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.82) 0%, rgba(88, 28, 135, 0.3) 100%) !important;
+  border-color: rgba(192, 132, 252, 0.38) !important;
+}
+
+html.dark .cal-day-holiday {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.85) 0%, rgba(159, 18, 57, 0.38) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.6) !important;
+}
+
+html.dark .cal-holiday-badge {
+  background: rgba(244, 63, 94, 0.22) !important;
+  border-color: rgba(251, 113, 133, 0.45) !important;
+  color: #fecdd3 !important;
 }
 
 html.dark .main-cal-empty-cell {
@@ -939,21 +1698,21 @@ html.dark .main-cal-empty-cell {
 }
 
 html.dark .cal-shift-assigned {
-  background: linear-gradient(135deg, rgba(30, 58, 138, 0.35) 0%, rgba(15, 23, 42, 0.7) 100%) !important;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.42) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
   border-color: rgba(59, 130, 246, 0.6) !important;
   color: #bfdbfe !important;
 }
 
 html.dark .cal-shift-unassigned {
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.12) 0%, rgba(159, 18, 57, 0.08) 100%) !important;
-  border-color: rgba(251, 113, 133, 0.35) !important;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(159, 18, 57, 0.12) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
   color: #fecdd3 !important;
   box-shadow: none !important;
 }
 
 html.dark .cal-shift-unassigned:hover {
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.18) 0%, rgba(159, 18, 57, 0.12) 100%) !important;
-  border-color: rgba(251, 113, 133, 0.5) !important;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.22) 0%, rgba(159, 18, 57, 0.18) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.55) !important;
 }
 
 /* Dark Mode Date Buttons in Quick Booking Modal */
@@ -1028,11 +1787,49 @@ html.dark .border-blue-200 {
   border-color: rgba(51, 65, 85, 0.7) !important;
 }
 
-/* Dark Mode Toast */
+/* Dark Mode Toast (Vibrant Frosted Jewel-Glass) */
 html.dark .app-toast {
-  background: rgba(30, 41, 59, 0.96) !important;
-  border-color: rgba(71, 85, 105, 0.7) !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7) !important;
+  background: linear-gradient(135deg, rgba(12, 34, 68, 0.95) 0%, rgba(15, 23, 42, 0.94) 100%);
+  color: #f0f9ff;
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow:
+    0 16px 32px -8px rgba(0, 0, 0, 0.65),
+    0 0 18px -4px rgba(56, 189, 248, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+html.dark .app-toast.toast-success {
+  background: linear-gradient(135deg, rgba(6, 55, 45, 0.95) 0%, rgba(15, 34, 42, 0.95) 100%);
+  color: #ecfdf5;
+  border-color: rgba(52, 211, 153, 0.6);
+  box-shadow:
+    0 16px 32px -8px rgba(0, 0, 0, 0.65),
+    0 0 18px -4px rgba(16, 185, 129, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+html.dark .app-toast.toast-warning {
+  background: linear-gradient(135deg, rgba(69, 34, 10, 0.95) 0%, rgba(30, 27, 42, 0.95) 100%);
+  color: #fef3c7;
+  border-color: rgba(251, 191, 36, 0.64);
+  box-shadow:
+    0 16px 32px -8px rgba(0, 0, 0, 0.65),
+    0 0 18px -4px rgba(245, 158, 11, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+html.dark .app-toast.toast-danger {
+  background: linear-gradient(135deg, rgba(76, 15, 36, 0.95) 0%, rgba(30, 20, 38, 0.95) 100%);
+  color: #ffe4e6;
+  border-color: rgba(251, 113, 133, 0.62);
+  box-shadow:
+    0 16px 32px -8px rgba(0, 0, 0, 0.65),
+    0 0 18px -4px rgba(244, 63, 94, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+html.dark .app-toast::after {
+  background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.26) 50%, transparent 85%);
 }
 
 /* Mobile Slide-Up Bottom Sheet Animations */
@@ -1114,3 +1911,4908 @@ html.dark .app-toast {
 .dark .keypad-btn:active {
   background-color: #0f172a;
 }
+
+/* ================= Admin PIN Modal: Modern Glassy & Fluid Animations ================= */
+.admin-pin-modal-glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 255, 0.84) 55%, rgba(238, 242, 255, 0.9) 100%);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 70px -15px rgba(15, 23, 42, 0.45),
+    0 10px 28px -8px rgba(59, 130, 246, 0.25),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  animation: adminModalGlassIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes adminModalGlassIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-pin-tray {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 242, 254, 0.65) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 2px 8px rgba(37, 99, 235, 0.08),
+    0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.admin-pin-tray-error {
+  border-color: rgba(244, 63, 94, 0.85) !important;
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.9) 0%, rgba(254, 205, 211, 0.68) 100%) !important;
+  box-shadow:
+    0 0 0 3px rgba(244, 63, 94, 0.16),
+    inset 0 2px 6px rgba(225, 29, 72, 0.1) !important;
+  animation: adminPinShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes adminPinShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(5px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+.admin-pin-dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(148, 163, 184, 0.55);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.admin-pin-dot-filled {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(135deg, #38bdf8 0%, #4f46e5 100%);
+  box-shadow:
+    0 0 14px rgba(79, 70, 229, 0.65),
+    0 0 4px rgba(56, 189, 248, 0.9),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  animation: adminPinDotPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes adminPinDotPop {
+  0% { transform: scale(0.55); opacity: 0.5; }
+  65% { transform: scale(1.28); }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Modern Glassy Keypad Buttons */
+.admin-pin-key {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.65rem;
+  border-radius: 1.15rem;
+  font-family: 'Prompt', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.76) 55%, rgba(238, 242, 255, 0.88) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 8px 18px -6px rgba(37, 99, 235, 0.16),
+    0 2px 5px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-pin-key > span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Top glossy specular highlight */
+.admin-pin-key::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 52%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Shimmer sweep across glass face on hover */
+.admin-pin-key::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.admin-pin-key:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  border-color: rgba(96, 165, 250, 0.9);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.9) 60%, rgba(224, 231, 255, 0.94) 100%);
+  box-shadow:
+    0 14px 26px -8px rgba(59, 130, 246, 0.3),
+    0 0 0 1px rgba(147, 197, 253, 0.45),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+.admin-pin-key:hover::after {
+  left: 140%;
+}
+
+.admin-pin-key:active,
+.admin-pin-key.is-pressed {
+  transform: scale(0.91) !important;
+  box-shadow:
+    0 3px 10px -2px rgba(59, 130, 246, 0.25),
+    inset 0 2px 6px rgba(37, 99, 235, 0.16) !important;
+}
+
+/* Clear Key (Rose Crystal) */
+.admin-pin-key-clear {
+  color: #e11d48;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 228, 230, 0.85) 100%);
+  border-color: rgba(254, 205, 211, 0.95);
+  box-shadow:
+    0 8px 18px -6px rgba(244, 63, 94, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+.admin-pin-key-clear:hover {
+  border-color: rgba(251, 113, 133, 0.9);
+  background: linear-gradient(145deg, rgba(255, 241, 242, 0.98) 0%, rgba(254, 205, 211, 0.92) 100%);
+  box-shadow:
+    0 14px 26px -8px rgba(244, 63, 94, 0.32),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+/* Backspace Key (Amber Crystal) */
+.admin-pin-key-back {
+  color: #d97706;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(254, 243, 199, 0.85) 100%);
+  border-color: rgba(253, 230, 138, 0.95);
+  box-shadow:
+    0 8px 18px -6px rgba(245, 158, 11, 0.2),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+.admin-pin-key-back:hover {
+  border-color: rgba(251, 191, 36, 0.95);
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.98) 0%, rgba(253, 230, 138, 0.9) 100%);
+  box-shadow:
+    0 14px 26px -8px rgba(245, 158, 11, 0.32),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+/* Expanding Crystal Ripple on Key Press */
+.admin-pin-ripple {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(99, 102, 241, 0.22) 55%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+  animation: adminKeyRipple 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.admin-pin-key-clear .admin-pin-ripple {
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.42) 0%, transparent 72%);
+}
+
+.admin-pin-key-back .admin-pin-ripple {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.42) 0%, transparent 72%);
+}
+
+@keyframes adminKeyRipple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(6.5);
+    opacity: 0;
+  }
+}
+
+/* Staggered Entrance Cascade When Admin PIN Modal Opens */
+.admin-pin-keypad-open .admin-pin-key {
+  animation: adminKeyCascade 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.admin-pin-keypad-open .admin-pin-key:nth-child(1)  { animation-delay: 20ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(2)  { animation-delay: 40ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(3)  { animation-delay: 60ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(4)  { animation-delay: 80ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(5)  { animation-delay: 100ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(6)  { animation-delay: 120ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(7)  { animation-delay: 140ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(8)  { animation-delay: 160ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(9)  { animation-delay: 180ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(10) { animation-delay: 200ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(11) { animation-delay: 220ms; }
+.admin-pin-keypad-open .admin-pin-key:nth-child(12) { animation-delay: 240ms; }
+
+@keyframes adminKeyCascade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dark Mode for Admin PIN Modern Glassy Keypad */
+html.dark .admin-pin-modal-glass {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.86) 55%, rgba(15, 23, 42, 0.94) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .admin-pin-tray {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(30, 41, 59, 0.72) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark .admin-pin-dot {
+  border-color: rgba(100, 116, 139, 0.65);
+  background: rgba(15, 23, 42, 0.75);
+}
+
+html.dark .admin-pin-key {
+  color: #f8fafc;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.85) 0%, rgba(51, 65, 85, 0.65) 100%);
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.dark .admin-pin-key::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 50%);
+}
+
+html.dark .admin-pin-key::after {
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+}
+
+html.dark .admin-pin-key:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: linear-gradient(145deg, rgba(30, 58, 138, 0.65) 0%, rgba(51, 65, 85, 0.8) 100%);
+  box-shadow:
+    0 14px 26px -8px rgba(14, 165, 233, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+html.dark .admin-pin-key-clear {
+  color: #fda4af;
+  background: linear-gradient(145deg, rgba(136, 19, 55, 0.45) 0%, rgba(30, 41, 59, 0.8) 100%);
+  border-color: rgba(251, 113, 133, 0.38);
+}
+
+html.dark .admin-pin-key-back {
+  color: #fcd34d;
+  background: linear-gradient(145deg, rgba(146, 64, 14, 0.42) 0%, rgba(30, 41, 59, 0.8) 100%);
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+/* ================= User Excel View Section: Modern Glassy & Fluid Animations ================= */
+.excel-glass-section {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(240, 249, 255, 0.76) 52%, rgba(236, 253, 245, 0.82) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 24px 60px -14px rgba(15, 23, 42, 0.24),
+    0 8px 24px -6px rgba(14, 165, 233, 0.14),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  animation: excelSectionFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes excelSectionFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.excel-glass-icon-orb {
+  animation: excelIconFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes excelIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Modern Glassy Action Buttons in #userExcelViewSection */
+.excel-glass-action-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.78) 100%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  box-shadow:
+    0 6px 16px -6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.excel-glass-action-btn::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.8) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.excel-glass-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(125, 211, 252, 0.95);
+  box-shadow:
+    0 12px 24px -8px rgba(14, 165, 233, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.excel-glass-action-btn:hover::after {
+  left: 140%;
+}
+
+.excel-glass-action-btn:active {
+  transform: scale(0.95);
+}
+
+.excel-glass-action-emerald {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(209, 250, 229, 0.85) 100%);
+  border-color: rgba(110, 231, 183, 0.85);
+  color: #065f46;
+}
+
+.excel-glass-action-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.9);
+  box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.28), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.excel-glass-action-sky {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.88) 100%);
+  border-color: rgba(125, 211, 252, 0.85);
+  color: #075985;
+}
+
+/* Inner Glass Cards inside #userExcelViewSection */
+.excel-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 249, 255, 0.76) 55%, rgba(255, 255, 255, 0.9) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 16px 38px -12px rgba(37, 99, 235, 0.14),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+  animation: excelCardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.excel-glass-card-delay {
+  animation-delay: 90ms;
+}
+
+.excel-glass-card:hover {
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow:
+    0 22px 44px -12px rgba(14, 165, 233, 0.2),
+    0 6px 16px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+@keyframes excelCardPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Frosted Table Wrapper inside #userExcelViewSection */
+.excel-glass-table-wrap {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 20px -10px rgba(37, 99, 235, 0.12);
+}
+
+#userExcelViewSection table tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+#userExcelViewSection table tbody tr:hover td {
+  background-color: rgba(224, 242, 254, 0.35);
+}
+
+#userExcelViewContent .excel-shift-time-cell {
+  font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+  width: 72px;
+  max-width: 78px;
+  color: #334155;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PC / Desktop Fit-to-Screen Layout for #userExcelViewContent > div:first-child (All Days Visible) */
+@media (min-width: 1024px) {
+  #userExcelViewContent > div:first-child {
+    padding: 1.15rem 1rem;
+  }
+
+  #userExcelViewContent > div:first-child > div:first-child {
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  #userExcelViewContent > div:first-child .excel-glass-table-wrap {
+    overflow-x: hidden;
+  }
+
+  #userExcelViewContent > div:first-child table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  #userExcelViewContent > div:first-child table th,
+  #userExcelViewContent > div:first-child table td {
+    min-width: 0 !important;
+  }
+
+  #userExcelViewContent > div:first-child table thead th:nth-child(1),
+  #userExcelViewContent > div:first-child table tbody td:nth-child(1) {
+    width: clamp(54px, 4.7vw, 74px);
+    padding: 0.45rem 0.35rem;
+    font-size: clamp(0.68rem, 0.78vw, 0.78rem);
+  }
+
+  #userExcelViewContent > div:first-child table thead th:nth-child(2),
+  #userExcelViewContent > div:first-child table tbody td:nth-child(2),
+  #userExcelViewContent > div:first-child .excel-shift-time-cell {
+    width: clamp(62px, 5.2vw, 78px);
+    max-width: none;
+    padding: 0.4rem 0.2rem;
+    font-size: clamp(0.6rem, 0.68vw, 0.7rem);
+  }
+
+  #userExcelViewContent > div:first-child table thead th:nth-child(n+3) {
+    padding: 0.38rem 0.06rem;
+    line-height: 1.15;
+  }
+
+  #userExcelViewContent > div:first-child table thead th:nth-child(n+3) > div:first-child {
+    font-size: clamp(0.68rem, 0.88vw, 0.875rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #userExcelViewContent > div:first-child table thead th:nth-child(n+3) > div:last-child {
+    font-size: clamp(0.48rem, 0.62vw, 0.625rem);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  #userExcelViewContent > div:first-child table tbody td:nth-child(n+3) {
+    padding: 0.28rem 0.08rem;
+    vertical-align: middle;
+    line-height: 1.15;
+    font-size: clamp(0.56rem, 0.72vw, 0.75rem);
+  }
+
+  #userExcelViewContent > div:first-child table tbody td:nth-child(n+3) .nurse-num-badge {
+    width: clamp(19px, 1.85vw, 28px);
+    height: clamp(19px, 1.85vw, 28px);
+    font-size: clamp(0.62rem, 0.76vw, 0.78rem);
+    border-radius: clamp(0.35rem, 0.45vw, 0.5rem);
+    margin: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (min-width: 1280px) {
+  #userExcelViewContent > div:first-child {
+    padding: 1.25rem 1.25rem;
+  }
+}
+
+/* Individual Nurse Cards inside #userExcelViewSection */
+.excel-nurse-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.78) 60%, rgba(240, 249, 255, 0.84) 100%);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 1rem;
+  box-shadow:
+    0 8px 20px -8px rgba(15, 23, 42, 0.1),
+    0 2px 6px rgba(37, 99, 235, 0.05),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease,
+    background 0.24s ease;
+  animation: excelNurseSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.excel-nurse-glass-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 3.5px;
+  border-radius: 0 9999px 9999px 0;
+  background: var(--nurse-accent, #38bdf8);
+  opacity: 0.85;
+  transition: top 0.22s ease, bottom 0.22s ease, opacity 0.22s ease;
+}
+
+.excel-nurse-glass-card::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.78) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.excel-nurse-glass-card:hover {
+  transform: translateY(-3px) scale(1.012);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 249, 255, 0.92) 100%);
+  border-color: var(--nurse-border, rgba(96, 165, 250, 0.85));
+  box-shadow:
+    0 16px 32px -10px rgba(37, 99, 235, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+.excel-nurse-glass-card:hover::before {
+  top: 8%;
+  bottom: 8%;
+  opacity: 1;
+}
+
+.excel-nurse-glass-card:hover::after {
+  left: 145%;
+}
+
+.excel-nurse-glass-card:nth-child(1) { animation-delay: 40ms; }
+.excel-nurse-glass-card:nth-child(2) { animation-delay: 80ms; }
+.excel-nurse-glass-card:nth-child(3) { animation-delay: 120ms; }
+.excel-nurse-glass-card:nth-child(4) { animation-delay: 160ms; }
+.excel-nurse-glass-card:nth-child(5) { animation-delay: 200ms; }
+.excel-nurse-glass-card:nth-child(6) { animation-delay: 240ms; }
+.excel-nurse-glass-card:nth-child(7) { animation-delay: 280ms; }
+.excel-nurse-glass-card:nth-child(8) { animation-delay: 320ms; }
+.excel-nurse-glass-card:nth-child(9) { animation-delay: 360ms; }
+.excel-nurse-glass-card:nth-child(10) { animation-delay: 400ms; }
+
+@keyframes excelNurseSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dark Mode for #userExcelViewSection Modern Glassy Cards */
+html.dark .excel-glass-section {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 41, 59, 0.8) 55%, rgba(15, 23, 42, 0.9) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .excel-glass-action-btn {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.86) 0%, rgba(51, 65, 85, 0.68) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .excel-glass-action-btn:hover {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.62) 0%, rgba(51, 65, 85, 0.85) 100%) !important;
+}
+
+html.dark .excel-glass-action-emerald {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.6) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark .excel-glass-action-sky {
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.62) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  color: #bae6fd !important;
+}
+
+html.dark .excel-glass-card {
+  background: linear-gradient(150deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.72) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .excel-glass-table-wrap {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border-color: rgba(71, 85, 105, 0.6) !important;
+}
+
+html.dark #userExcelViewSection table tbody tr:hover td {
+  background-color: rgba(30, 58, 138, 0.22) !important;
+}
+
+html.dark #userExcelViewContent .excel-shift-time-cell {
+  color: #e2e8f0;
+}
+
+html.dark .excel-nurse-glass-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.84) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .excel-nurse-glass-card::after {
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+}
+
+html.dark .excel-nurse-glass-card:hover {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.5) 0%, rgba(30, 41, 59, 0.92) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+}
+
+/* ================= Public Dashboard Section: Modern Glassy Animated Background ================= */
+#publicDashboardSection.dashboard-glass-bg {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(224, 242, 254, 0.78) 28%,
+    rgba(240, 249, 255, 0.82) 52%,
+    rgba(236, 254, 255, 0.78) 76%,
+    rgba(245, 243, 255, 0.82) 100%
+  );
+  background-size: 240% 240%;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 65px -16px rgba(15, 23, 42, 0.24),
+    0 10px 28px -8px rgba(14, 165, 233, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  animation: dashboardGlassGradientFlow 16s ease-in-out infinite alternate;
+}
+
+#publicDashboardSection.dashboard-glass-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Drifting Translucent Aurora Orbs */
+#publicDashboardSection.dashboard-glass-bg::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 20%, rgba(56, 189, 248, 0.32) 0%, transparent 42%),
+    radial-gradient(circle at 84% 18%, rgba(52, 211, 153, 0.24) 0%, transparent 40%),
+    radial-gradient(circle at 74% 82%, rgba(167, 139, 250, 0.25) 0%, transparent 44%),
+    radial-gradient(circle at 22% 78%, rgba(96, 165, 250, 0.26) 0%, transparent 42%);
+  filter: blur(48px);
+  animation: dashboardAuroraDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Soft Diagonal Crystal Sheen Sweep */
+#publicDashboardSection.dashboard-glass-bg::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 55%;
+  height: 160%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: skewX(-20deg);
+  animation: dashboardGlassSheen 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes dashboardGlassGradientFlow {
+  0% {
+    background-position: 0% 25%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+  100% {
+    background-position: 20% 95%;
+  }
+}
+
+@keyframes dashboardAuroraDrift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.06) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(-1.5%, 3%, 0) scale(1.02) rotate(-3deg);
+  }
+}
+
+@keyframes dashboardGlassSheen {
+  0%, 100% {
+    transform: translateX(-20%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  55% {
+    transform: translateX(320%) skewX(-20deg);
+    opacity: 0;
+  }
+  56%, 99% {
+    transform: translateX(320%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Dark Mode for #publicDashboardSection Modern Glassy Animated Background */
+html.dark #publicDashboardSection.dashboard-glass-bg {
+  background: linear-gradient(
+    130deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(23, 37, 84, 0.78) 35%,
+    rgba(15, 23, 42, 0.88) 68%,
+    rgba(19, 78, 74, 0.72) 100%
+  ) !important;
+  background-size: 240% 240% !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(14, 165, 233, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark #publicDashboardSection.dashboard-glass-bg::before {
+  background:
+    radial-gradient(circle at 16% 20%, rgba(14, 165, 233, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 84% 18%, rgba(20, 184, 166, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 74% 82%, rgba(99, 102, 241, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 22% 78%, rgba(37, 99, 235, 0.24) 0%, transparent 42%);
+}
+
+html.dark #publicDashboardSection.dashboard-glass-bg::after {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(186, 230, 253, 0.14) 50%,
+    transparent 80%
+  );
+}
+
+/* ================= Unified Modern Glassy Animated Button System (All Pages) ================= */
+.btn-glass,
+.btn-glass-primary,
+.btn-glass-emerald,
+.btn-glass-amber,
+.btn-glass-violet,
+.btn-glass-rose,
+.btn-glass-soft-emerald,
+.btn-glass-soft-rose,
+.btn-glass-soft-sky,
+.btn-glass-soft-amber,
+.btn-glass-soft-violet,
+.btn-glass-icon {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    filter 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-glass::before,
+.btn-glass-primary::before,
+.btn-glass-emerald::before,
+.btn-glass-amber::before,
+.btn-glass-violet::before,
+.btn-glass-rose::before,
+.btn-glass-soft-emerald::before,
+.btn-glass-soft-rose::before,
+.btn-glass-soft-sky::before,
+.btn-glass-soft-amber::before,
+.btn-glass-soft-violet::before,
+.btn-glass-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 52%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-glass::after,
+.btn-glass-primary::after,
+.btn-glass-emerald::after,
+.btn-glass-amber::after,
+.btn-glass-violet::after,
+.btn-glass-rose::after,
+.btn-glass-soft-emerald::after,
+.btn-glass-soft-rose::after,
+.btn-glass-soft-sky::after,
+.btn-glass-soft-amber::after,
+.btn-glass-soft-violet::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.68) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-glass > *,
+.btn-glass-primary > *,
+.btn-glass-emerald > *,
+.btn-glass-amber > *,
+.btn-glass-violet > *,
+.btn-glass-rose > *,
+.btn-glass-soft-emerald > *,
+.btn-glass-soft-rose > *,
+.btn-glass-soft-sky > *,
+.btn-glass-soft-amber > *,
+.btn-glass-soft-violet > *,
+.btn-glass-icon > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-glass:hover::after,
+.btn-glass-primary:hover::after,
+.btn-glass-emerald:hover::after,
+.btn-glass-amber:hover::after,
+.btn-glass-violet:hover::after,
+.btn-glass-rose:hover::after,
+.btn-glass-soft-emerald:hover::after,
+.btn-glass-soft-rose:hover::after,
+.btn-glass-soft-sky:hover::after,
+.btn-glass-soft-amber:hover::after,
+.btn-glass-soft-violet:hover::after {
+  left: 145%;
+}
+
+.btn-glass:hover,
+.btn-glass-primary:hover,
+.btn-glass-emerald:hover,
+.btn-glass-amber:hover,
+.btn-glass-violet:hover,
+.btn-glass-rose:hover,
+.btn-glass-soft-emerald:hover,
+.btn-glass-soft-rose:hover,
+.btn-glass-soft-sky:hover,
+.btn-glass-soft-amber:hover,
+.btn-glass-soft-violet:hover,
+.btn-glass-icon:hover {
+  transform: translateY(-2px);
+}
+
+.btn-glass:active,
+.btn-glass-primary:active,
+.btn-glass-emerald:active,
+.btn-glass-amber:active,
+.btn-glass-violet:active,
+.btn-glass-rose:active,
+.btn-glass-soft-emerald:active,
+.btn-glass-soft-rose:active,
+.btn-glass-soft-sky:active,
+.btn-glass-soft-amber:active,
+.btn-glass-soft-violet:active,
+.btn-glass-icon:active {
+  transform: scale(0.95);
+}
+
+/* Neutral Crystal Glass Button */
+.btn-glass,
+.btn-glass-icon {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 249, 255, 0.8) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  box-shadow:
+    0 6px 16px -6px rgba(15, 23, 42, 0.12),
+    0 1px 3px rgba(37, 99, 235, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.btn-glass:hover,
+.btn-glass-icon:hover {
+  border-color: rgba(125, 211, 252, 0.95);
+  color: #0369a1;
+  box-shadow:
+    0 12px 24px -8px rgba(14, 165, 233, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Vibrant Luminous Primary (Sky -> Blue -> Indigo) */
+.btn-glass-primary {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.92) 0%, rgba(37, 99, 235, 0.94) 52%, rgba(79, 70, 229, 0.94) 100%);
+  border: 1.5px solid rgba(186, 230, 253, 0.72);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -6px rgba(37, 99, 235, 0.42),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.btn-glass-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -6px rgba(37, 99, 235, 0.52),
+    0 0 18px rgba(56, 189, 248, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+/* Vibrant Luminous Emerald (Teal -> Emerald) */
+.btn-glass-emerald {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.92) 0%, rgba(13, 148, 136, 0.95) 100%);
+  border: 1.5px solid rgba(167, 243, 208, 0.72);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -6px rgba(16, 185, 129, 0.42),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.btn-glass-emerald:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -6px rgba(16, 185, 129, 0.52),
+    0 0 18px rgba(52, 211, 153, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+/* Vibrant Luminous Amber (Amber -> Orange) */
+.btn-glass-amber {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.92) 0%, rgba(234, 88, 12, 0.94) 100%);
+  border: 1.5px solid rgba(253, 230, 138, 0.75);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -6px rgba(245, 158, 11, 0.42),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.btn-glass-amber:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -6px rgba(234, 88, 12, 0.5),
+    0 0 16px rgba(251, 191, 36, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+/* Vibrant Luminous Violet (Purple -> Indigo) */
+.btn-glass-violet {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.92) 0%, rgba(109, 40, 217, 0.94) 100%);
+  border: 1.5px solid rgba(221, 214, 254, 0.72);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -6px rgba(124, 58, 237, 0.42),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.btn-glass-violet:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -6px rgba(124, 58, 237, 0.52),
+    0 0 16px rgba(167, 139, 250, 0.36),
+    inset 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+/* Vibrant Luminous Rose (Rose -> Red) */
+.btn-glass-rose {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.92) 0%, rgba(225, 29, 72, 0.94) 100%);
+  border: 1.5px solid rgba(254, 205, 211, 0.75);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -6px rgba(244, 63, 94, 0.42),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.52);
+}
+
+.btn-glass-rose:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -6px rgba(225, 29, 72, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Soft Tinted Frosted Crystal Buttons */
+.btn-glass-soft-emerald {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(209, 250, 229, 0.85) 100%);
+  border: 1.5px solid rgba(110, 231, 183, 0.85);
+  color: #065f46;
+  box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+.btn-glass-soft-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.95);
+  box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.3), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.btn-glass-soft-rose {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 228, 230, 0.85) 100%);
+  border: 1.5px solid rgba(253, 164, 175, 0.88);
+  color: #be123c;
+  box-shadow: 0 6px 16px -6px rgba(244, 63, 94, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+.btn-glass-soft-rose:hover {
+  border-color: rgba(244, 63, 94, 0.95);
+  box-shadow: 0 12px 24px -8px rgba(244, 63, 94, 0.3), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.btn-glass-soft-sky {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.86) 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.88);
+  color: #075985;
+  box-shadow: 0 6px 16px -6px rgba(14, 165, 233, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+.btn-glass-soft-sky:hover {
+  border-color: rgba(14, 165, 233, 0.95);
+  box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.3), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.btn-glass-soft-amber {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(254, 243, 199, 0.86) 100%);
+  border: 1.5px solid rgba(252, 211, 77, 0.88);
+  color: #92400e;
+  box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+.btn-glass-soft-amber:hover {
+  border-color: rgba(245, 158, 11, 0.95);
+  box-shadow: 0 12px 24px -8px rgba(245, 158, 11, 0.3), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.btn-glass-soft-violet {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 232, 255, 0.86) 100%);
+  border: 1.5px solid rgba(216, 180, 254, 0.88);
+  color: #6b21a8;
+  box-shadow: 0 6px 16px -6px rgba(147, 51, 234, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+.btn-glass-soft-violet:hover {
+  border-color: rgba(168, 85, 247, 0.95);
+  box-shadow: 0 12px 24px -8px rgba(147, 51, 234, 0.3), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Segmented Glass Pill Dock */
+.glass-pill-dock {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 242, 254, 0.62) 100%);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 4px rgba(15, 23, 42, 0.06),
+    0 6px 16px -8px rgba(37, 99, 235, 0.16);
+}
+
+/* ================= Admin Controls Section: Modern Glassy Animated Card ================= */
+#adminControlsSection.admin-controls-glass-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(224, 242, 254, 0.78) 34%,
+    rgba(238, 242, 255, 0.82) 68%,
+    rgba(236, 254, 255, 0.84) 100%
+  );
+  background-size: 240% 240%;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  animation:
+    adminControlsReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    dashboardGlassGradientFlow 18s ease-in-out infinite alternate;
+}
+
+#adminControlsSection.admin-controls-glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#adminControlsSection.admin-controls-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 86% 10%, rgba(129, 140, 248, 0.25) 0%, transparent 38%),
+    radial-gradient(circle at 52% 85%, rgba(45, 212, 191, 0.2) 0%, transparent 45%);
+  filter: blur(46px);
+  animation: dashboardAuroraDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes adminControlsReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-subpanel-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 32px -12px rgba(37, 99, 235, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Dark Mode for Unified Modern Glassy Buttons & Admin Controls Card */
+html.dark .btn-glass,
+html.dark .btn-glass-icon {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.86) 0%, rgba(51, 65, 85, 0.68) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .btn-glass:hover,
+html.dark .btn-glass-icon:hover {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  color: #bae6fd !important;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.6) 0%, rgba(51, 65, 85, 0.85) 100%) !important;
+}
+
+html.dark .btn-glass-soft-emerald {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.58) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark .btn-glass-soft-rose {
+  background: linear-gradient(135deg, rgba(136, 19, 55, 0.52) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+  color: #fecdd3 !important;
+}
+
+html.dark .btn-glass-soft-sky {
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.58) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  color: #bae6fd !important;
+}
+
+html.dark .btn-glass-soft-amber {
+  background: linear-gradient(135deg, rgba(146, 64, 14, 0.52) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+  color: #fde68a !important;
+}
+
+html.dark .btn-glass-soft-violet {
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.52) 0%, rgba(30, 41, 59, 0.82) 100%) !important;
+  border-color: rgba(192, 132, 252, 0.42) !important;
+  color: #e9d5ff !important;
+}
+
+html.dark .glass-pill-dock {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.72) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark #adminControlsSection.admin-controls-glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(30, 41, 59, 0.82) 45%,
+    rgba(23, 37, 84, 0.78) 100%
+  ) !important;
+  background-size: 240% 240% !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+html.dark .admin-subpanel-glass {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(71, 85, 105, 0.55) !important;
+}
+
+#adminControlsSection .admin-action-toolbar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(241, 245, 249, 0.5) 100%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 20px -10px rgba(15, 23, 42, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
+}
+
+html.dark #adminControlsSection .admin-action-toolbar {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 41, 59, 0.66) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow:
+    0 8px 22px -10px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Allow protruding pending counter badge on #submitNurseBookingBtn without clipping */
+#submitNurseBookingBtn {
+  overflow: visible !important;
+}
+
+#submitNurseBookingBtn::before {
+  border-radius: inherit;
+}
+
+#submitNurseBookingBtn::after {
+  display: none;
+}
+
+/* ================= Nurse Personal Section: Modern Glassy Animated Redesign ================= */
+#nursePersonalSection.nurse-personal-glass-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(224, 242, 254, 0.78) 32%,
+    rgba(236, 254, 255, 0.82) 66%,
+    rgba(238, 242, 255, 0.84) 100%
+  );
+  background-size: 240% 240%;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 24px 60px -18px rgba(14, 116, 144, 0.2),
+    0 8px 24px -8px rgba(37, 99, 235, 0.14),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  animation:
+    nursePersonalReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    dashboardGlassGradientFlow 18s ease-in-out infinite alternate;
+}
+
+#nursePersonalSection.nurse-personal-glass-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+#nursePersonalSection.nurse-personal-glass-section::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.24) 0%, transparent 38%),
+    radial-gradient(circle at 52% 86%, rgba(129, 140, 248, 0.22) 0%, transparent 44%);
+  filter: blur(44px);
+  animation: dashboardAuroraDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes nursePersonalReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Animated Glassy Stat Cards inside #nursePersonalSection */
+#nursePersonalSection .nurse-stat-glass {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 28px -12px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+  animation: nurseStatPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#nursePersonalSection .nurse-stat-glass:nth-child(1) { animation-delay: 0.04s; }
+#nursePersonalSection .nurse-stat-glass:nth-child(2) { animation-delay: 0.09s; }
+#nursePersonalSection .nurse-stat-glass:nth-child(3) { animation-delay: 0.14s; }
+#nursePersonalSection .nurse-stat-glass:nth-child(4) { animation-delay: 0.19s; }
+
+@keyframes nurseStatPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#nursePersonalSection .nurse-stat-glass::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.62) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#nursePersonalSection .nurse-stat-glass:hover::after {
+  left: 145%;
+}
+
+#nursePersonalSection .nurse-stat-glass:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 36px -12px rgba(14, 165, 233, 0.24),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+#nursePersonalSection .nurse-stat-sky {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 242, 254, 0.78) 100%);
+}
+#nursePersonalSection .nurse-stat-amber {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(254, 243, 199, 0.78) 100%);
+}
+#nursePersonalSection .nurse-stat-purple {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(243, 232, 255, 0.78) 100%);
+}
+#nursePersonalSection .nurse-stat-blue {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(219, 234, 254, 0.8) 100%);
+}
+
+/* Inner Calendar Glass Card inside #nursePersonalSection */
+#nursePersonalSection .nurse-cal-glass-card {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(240, 249, 255, 0.72) 55%,
+    rgba(248, 250, 252, 0.82) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 18px 42px -14px rgba(37, 99, 235, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+}
+
+/* Redesigned Modern Glassy Action Buttons inside #nursePersonalSection */
+#nursePersonalSection .nurse-btn-crystal {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.76) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  color: #0f172a;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    0 8px 20px -8px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(14, 165, 233, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+  cursor: pointer;
+}
+
+#nursePersonalSection .nurse-btn-crystal::after,
+#nursePersonalSection .nurse-btn-ocean::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.68) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#nursePersonalSection .nurse-btn-crystal:hover::after,
+#nursePersonalSection .nurse-btn-ocean:hover::after {
+  left: 145%;
+}
+
+#nursePersonalSection .nurse-btn-crystal:hover {
+  transform: translateY(-2.5px);
+  border-color: rgba(56, 189, 248, 0.95);
+  color: #0369a1;
+  box-shadow:
+    0 14px 28px -8px rgba(14, 165, 233, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+#nursePersonalSection .nurse-btn-crystal:active,
+#nursePersonalSection .nurse-btn-ocean:active,
+#nursePersonalSection .nurse-btn-confirm:active {
+  transform: scale(0.96);
+}
+
+#nursePersonalSection .nurse-btn-ocean {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.94) 0%, rgba(37, 99, 235, 0.95) 55%, rgba(79, 70, 229, 0.95) 100%);
+  border: 1.5px solid rgba(186, 230, 253, 0.8);
+  color: #ffffff;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    0 12px 26px -8px rgba(37, 99, 235, 0.45),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+  cursor: pointer;
+}
+
+#nursePersonalSection .nurse-btn-ocean:hover {
+  transform: translateY(-2.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px -8px rgba(37, 99, 235, 0.55),
+    0 0 20px rgba(56, 189, 248, 0.38),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+}
+
+#nursePersonalSection .nurse-btn-confirm {
+  position: relative;
+  overflow: visible !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(13, 148, 136, 0.96) 55%, rgba(5, 150, 105, 0.96) 100%);
+  border: 1.5px solid rgba(167, 243, 208, 0.82);
+  color: #ffffff;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    0 14px 30px -8px rgba(16, 185, 129, 0.48),
+    0 0 0 3px rgba(52, 211, 153, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+  cursor: pointer;
+}
+
+#nursePersonalSection .nurse-btn-confirm:hover {
+  transform: translateY(-2.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 18px 36px -8px rgba(16, 185, 129, 0.58),
+    0 0 24px rgba(52, 211, 153, 0.42),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.76);
+}
+
+#nursePersonalSection .nurse-btn-icon-chip {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#nursePersonalSection button:hover .nurse-btn-icon-chip {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+/* Personal Calendar Day Cells & Shift Glass Pills */
+#nursePersonalSection .nurse-cal-day-cell {
+  min-width: 0;
+  min-height: 78px;
+  border-radius: 0.85rem;
+  padding: 0.25rem;
+  overflow: hidden;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 6px 16px -8px rgba(15, 23, 42, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  #nursePersonalSection .nurse-cal-day-cell {
+    min-height: 112px;
+    border-radius: 1.15rem;
+    padding: 0.625rem;
+  }
+}
+
+#nursePersonalSection .nurse-cal-day-cell:hover {
+  transform: translateY(-2.5px);
+  box-shadow:
+    0 14px 26px -10px rgba(14, 165, 233, 0.22),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+#nursePersonalSection .nurse-shift-pill {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 10px -4px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.78);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#nursePersonalSection .nurse-cal-day-cell:hover .nurse-shift-pill {
+  transform: translateX(1px);
+}
+
+#nursePersonalSection .nurse-holiday-strip {
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.86) 0%, rgba(255, 255, 255, 0.82) 100%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(253, 164, 175, 0.62);
+  box-shadow:
+    0 8px 20px -10px rgba(244, 63, 94, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Dark Mode for #nursePersonalSection */
+html.dark #nursePersonalSection.nurse-personal-glass-section {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(30, 41, 59, 0.82) 45%,
+    rgba(23, 37, 84, 0.78) 100%
+  ) !important;
+  background-size: 240% 240% !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark #nursePersonalSection .nurse-stat-glass {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark #nursePersonalSection .nurse-stat-sky {
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.45) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+}
+html.dark #nursePersonalSection .nurse-stat-amber {
+  background: linear-gradient(135deg, rgba(146, 64, 14, 0.42) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+}
+html.dark #nursePersonalSection .nurse-stat-purple {
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.45) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+}
+html.dark #nursePersonalSection .nurse-stat-blue {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.48) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+}
+
+html.dark #nursePersonalSection .nurse-cal-glass-card {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.82) 0%, rgba(30, 41, 59, 0.72) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark #nursePersonalSection .nurse-btn-crystal {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(51, 65, 85, 0.7) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark #nursePersonalSection .nurse-btn-crystal:hover {
+  border-color: rgba(56, 189, 248, 0.7) !important;
+  color: #bae6fd !important;
+}
+
+html.dark #nursePersonalSection .nurse-holiday-strip {
+  background: linear-gradient(135deg, rgba(136, 19, 55, 0.32) 0%, rgba(15, 23, 42, 0.82) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+}
+
+/* ================= Fast Claim (CF) Modal: Modern Glassy Animated Redesign ================= */
+#fastClaimModal .fast-claim-glass-modal {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 251, 235, 0.84) 36%,
+    rgba(255, 241, 242, 0.82) 70%,
+    rgba(240, 249, 255, 0.88) 100%
+  );
+  background-size: 220% 220%;
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 30px 75px -16px rgba(15, 23, 42, 0.45),
+    0 12px 32px -10px rgba(245, 158, 11, 0.28),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  animation:
+    fastClaimModalIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    dashboardGlassGradientFlow 16s ease-in-out infinite alternate;
+}
+
+#fastClaimModal .fast-claim-glass-modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+#fastClaimModal .fast-claim-glass-modal::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(251, 191, 36, 0.32) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(251, 113, 133, 0.26) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.22) 0%, transparent 44%);
+  filter: blur(42px);
+  animation: dashboardAuroraDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes fastClaimModalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#fastClaimModal .fast-claim-notice-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(254, 243, 199, 0.72) 100%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 24px -12px rgba(245, 158, 11, 0.24),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+#fastClaimModal .fast-claim-item-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.78) 100%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 8px 22px -12px rgba(15, 23, 42, 0.14),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.98);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  animation: nurseStatPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#fastClaimModal .fast-claim-item-glass::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.62) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#fastClaimModal .fast-claim-item-glass:hover::after {
+  left: 145%;
+}
+
+#fastClaimModal .fast-claim-item-glass:hover {
+  transform: translateY(-2.5px);
+  border-color: rgba(251, 191, 36, 0.88);
+  box-shadow:
+    0 16px 30px -12px rgba(245, 158, 11, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+#fastClaimModal .fast-claim-cf-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.95) 0%, rgba(249, 115, 22, 0.96) 52%, rgba(244, 63, 94, 0.96) 100%);
+  border: 1.5px solid rgba(254, 240, 138, 0.78);
+  color: #ffffff;
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  box-shadow:
+    0 10px 24px -6px rgba(249, 115, 22, 0.48),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    filter 0.2s ease;
+  cursor: pointer;
+}
+
+#fastClaimModal .fast-claim-cf-btn::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#fastClaimModal .fast-claim-cf-btn:hover::after {
+  left: 145%;
+}
+
+#fastClaimModal .fast-claim-cf-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px -6px rgba(244, 63, 94, 0.52),
+    0 0 18px rgba(251, 191, 36, 0.38),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+}
+
+#fastClaimModal .fast-claim-cf-btn:active {
+  transform: scale(0.95);
+}
+
+/* Dark Mode for #fastClaimModal */
+html.dark #fastClaimModal .fast-claim-glass-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.92) 0%,
+    rgba(30, 41, 59, 0.86) 45%,
+    rgba(69, 26, 3, 0.55) 100%
+  ) !important;
+  background-size: 220% 220% !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+  box-shadow:
+    0 30px 75px -16px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark #fastClaimModal .fast-claim-notice-glass {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.42) 0%, rgba(30, 41, 59, 0.8) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+
+html.dark #fastClaimModal .fast-claim-item-glass {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.86) 0%, rgba(15, 23, 42, 0.82) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark #fastClaimModal .fast-claim-item-glass:hover {
+  border-color: rgba(251, 191, 36, 0.62) !important;
+}
+
+#fastClaimListContainer .fast-claim-time-text {
+  font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 640px) {
+  #fastClaimListContainer .fast-claim-time-text {
+    font-size: 0.78rem;
+  }
+}
+
+html.dark #fastClaimListContainer .fast-claim-time-text {
+  color: #f1f5f9 !important;
+}
+
+/* ================= Nurse, Admin PIN, Fast Claim & Booking Modal Close Button: Hover & Press Glassy Animation ================= */
+#nurseLoginModal .nurse-close-glass-btn,
+#adminLoginModal .nurse-close-glass-btn,
+#fastClaimModal .nurse-close-glass-btn,
+#bookingModal .nurse-close-glass-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.72) 100%);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #64748b;
+  box-shadow:
+    0 6px 14px -6px rgba(15, 23, 42, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.24s ease,
+    border-color 0.24s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease;
+  cursor: pointer;
+}
+
+#nurseLoginModal .nurse-close-glass-btn::before,
+#adminLoginModal .nurse-close-glass-btn::before,
+#fastClaimModal .nurse-close-glass-btn::before,
+#bookingModal .nurse-close-glass-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.42) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  pointer-events: none;
+}
+
+#nurseLoginModal .nurse-close-glass-btn::after,
+#adminLoginModal .nurse-close-glass-btn::after,
+#fastClaimModal .nurse-close-glass-btn::after,
+#bookingModal .nurse-close-glass-btn::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -140%;
+  width: 65%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#nurseLoginModal .nurse-close-glass-btn svg,
+#adminLoginModal .nurse-close-glass-btn svg,
+#fastClaimModal .nurse-close-glass-btn svg,
+#bookingModal .nurse-close-glass-btn svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#nurseLoginModal .nurse-close-glass-btn:hover,
+#adminLoginModal .nurse-close-glass-btn:hover,
+#fastClaimModal .nurse-close-glass-btn:hover,
+#bookingModal .nurse-close-glass-btn:hover {
+  transform: translateY(-2px) scale(1.1);
+  background: linear-gradient(145deg, rgba(255, 241, 242, 0.98) 0%, rgba(254, 205, 211, 0.88) 100%);
+  border-color: rgba(251, 113, 133, 0.92);
+  color: #e11d48;
+  box-shadow:
+    0 12px 22px -6px rgba(244, 63, 94, 0.34),
+    0 0 0 3px rgba(251, 113, 133, 0.16),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+#nurseLoginModal .nurse-close-glass-btn:hover::after,
+#adminLoginModal .nurse-close-glass-btn:hover::after,
+#fastClaimModal .nurse-close-glass-btn:hover::after,
+#bookingModal .nurse-close-glass-btn:hover::after {
+  left: 145%;
+}
+
+#nurseLoginModal .nurse-close-glass-btn:hover svg,
+#adminLoginModal .nurse-close-glass-btn:hover svg,
+#fastClaimModal .nurse-close-glass-btn:hover svg,
+#bookingModal .nurse-close-glass-btn:hover svg {
+  transform: rotate(90deg) scale(1.12);
+}
+
+#nurseLoginModal .nurse-close-glass-btn:active,
+#adminLoginModal .nurse-close-glass-btn:active,
+#fastClaimModal .nurse-close-glass-btn:active,
+#bookingModal .nurse-close-glass-btn:active {
+  transform: scale(0.84);
+  background: linear-gradient(145deg, rgba(254, 205, 211, 0.96) 0%, rgba(253, 164, 175, 0.92) 100%);
+  border-color: rgba(225, 29, 72, 0.85);
+  color: #be123c;
+  box-shadow:
+    0 3px 10px -2px rgba(225, 29, 72, 0.38),
+    inset 0 2px 6px rgba(190, 18, 60, 0.2);
+}
+
+#nurseLoginModal .nurse-close-glass-btn:active::before,
+#adminLoginModal .nurse-close-glass-btn:active::before,
+#fastClaimModal .nurse-close-glass-btn:active::before,
+#bookingModal .nurse-close-glass-btn:active::before {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+#nurseLoginModal .nurse-close-glass-btn:active svg,
+#adminLoginModal .nurse-close-glass-btn:active svg,
+#fastClaimModal .nurse-close-glass-btn:active svg,
+#bookingModal .nurse-close-glass-btn:active svg {
+  transform: rotate(180deg) scale(0.92);
+}
+
+html.dark #nurseLoginModal .nurse-close-glass-btn,
+html.dark #adminLoginModal .nurse-close-glass-btn,
+html.dark #fastClaimModal .nurse-close-glass-btn,
+html.dark #bookingModal .nurse-close-glass-btn {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.88) 0%, rgba(51, 65, 85, 0.74) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  color: #cbd5e1 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark #nurseLoginModal .nurse-close-glass-btn:hover,
+html.dark #adminLoginModal .nurse-close-glass-btn:hover,
+html.dark #fastClaimModal .nurse-close-glass-btn:hover,
+html.dark #bookingModal .nurse-close-glass-btn:hover {
+  background: linear-gradient(145deg, rgba(136, 19, 55, 0.68) 0%, rgba(159, 18, 57, 0.56) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.72) !important;
+  color: #fecdd3 !important;
+  box-shadow:
+    0 12px 24px -6px rgba(244, 63, 94, 0.42),
+    0 0 0 3px rgba(251, 113, 133, 0.2) !important;
+}
+
+html.dark #nurseLoginModal .nurse-close-glass-btn:active,
+html.dark #adminLoginModal .nurse-close-glass-btn:active,
+html.dark #fastClaimModal .nurse-close-glass-btn:active,
+html.dark #bookingModal .nurse-close-glass-btn:active {
+  background: linear-gradient(145deg, rgba(190, 18, 60, 0.82) 0%, rgba(136, 19, 55, 0.78) 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Compact sizing for #nurseLoginModal and #adminLoginModal so they fit comfortably without scrollbars */
+#nurseLoginModal .admin-pin-key,
+#adminLoginModal .admin-pin-key {
+  height: 2.95rem;
+  font-size: 1.35rem;
+  border-radius: 0.95rem;
+}
+
+#nurseLoginModal .admin-pin-dot,
+#adminLoginModal .admin-pin-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+#nurseLoginModal .admin-pin-dot-filled,
+#adminLoginModal .admin-pin-dot-filled {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Polished uniform filter pills inside #dashFilterButtons */
+#dashFilterButtons .dash-filter-pill {
+  min-width: 4.5rem;
+  letter-spacing: 0.01em;
+}
+
+#dashFilterButtons .dash-filter-pill > span:first-child {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#dashFilterButtons .dash-filter-pill:hover > span:first-child {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+/* ================= Mobile Bottom Nav: Floating Modern Glassy Animated Dock ================= */
+#mobileBottomNav.mobile-glass-dock {
+  bottom: max(0.65rem, env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(224, 242, 254, 0.76) 48%,
+    rgba(238, 242, 255, 0.82) 100%
+  );
+  background-size: 220% 220%;
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 20px 44px -12px rgba(15, 23, 42, 0.28),
+    0 8px 20px -8px rgba(37, 99, 235, 0.2),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  animation:
+    mobileDockFloatIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    dashboardGlassGradientFlow 16s ease-in-out infinite alternate;
+}
+
+@keyframes mobileDockFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#mobileBottomNav .mobile-glass-nav-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.25rem;
+  border-radius: 1.25rem;
+  border: 1.5px solid transparent;
+  color: #475569;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.24s ease,
+    border-color 0.24s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn .nav-glass-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn .nav-glass-sheen::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -140%;
+  width: 65%;
+  height: 145%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.72) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-glass-sheen::after {
+  left: 145%;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn .nav-icon-wrap {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 6px 14px -6px rgba(15, 23, 42, 0.16),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.92);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.26s ease;
+  animation: navIconIdleFloat 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+#mobileBottomNav #bottomNavPersonalBtn .nav-icon-wrap {
+  animation-delay: 0.45s;
+}
+
+#mobileBottomNav #bottomNavExcelBtn .nav-icon-wrap {
+  animation-delay: 0.9s;
+}
+
+#mobileBottomNav #bottomNavAdminBtn .nav-icon-wrap {
+  animation-delay: 1.35s;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn .nav-icon-wrap::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -135%;
+  width: 60%;
+  height: 150%;
+  background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.75) 50%, transparent 78%);
+  transform: skewX(-18deg);
+  transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.nav-theme-blue .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(219, 234, 254, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  color: #1d4ed8;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.nav-theme-sky .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(207, 250, 254, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  color: #0284c7;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.nav-theme-emerald .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(209, 250, 229, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  color: #059669;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.nav-theme-violet .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(237, 233, 254, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  color: #6d28d9;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn .nav-icon-svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn .nav-label {
+  position: relative;
+  z-index: 1;
+  font-size: 10.5px;
+  line-height: 1.15;
+  margin-top: 0.24rem;
+  letter-spacing: -0.01em;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  box-shadow:
+    0 10px 20px -8px rgba(14, 165, 233, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-icon-wrap {
+  animation: none;
+  transform: translateY(-3px) scale(1.14) rotate(-4deg);
+  box-shadow:
+    0 10px 20px -5px rgba(14, 165, 233, 0.34),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.96);
+}
+
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-icon-wrap::after {
+  left: 145%;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn:active {
+  transform: scale(0.91) !important;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn:active .nav-icon-wrap {
+  transform: scale(0.86) rotate(2deg) !important;
+}
+
+/* Active Glassy Tab States with Per-Tab Color Glow */
+#mobileBottomNav .mobile-glass-nav-btn.is-active {
+  transform: translateY(-2px);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 8px 18px -4px rgba(15, 23, 42, 0.25),
+    0 0 14px rgba(255, 255, 255, 0.32),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72);
+  animation:
+    mobileNavIconPop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+    navIconActiveFloat 2.8s ease-in-out 0.44s infinite;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-icon-wrap::after {
+  animation: navIconActiveSheen 4.4s ease-in-out infinite;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-icon-svg {
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.45));
+}
+
+/* Per-Icon Internal SVG Micro-Animations */
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-cal-tile-2,
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-cal-tile-2 {
+  animation: navCalTilePulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-personal-ring,
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-personal-ring {
+  animation: navPersonalPulse 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-excel-bar-1,
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-excel-bar-1 {
+  animation: navBarWave 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-excel-bar-2,
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-excel-bar-2 {
+  animation: navBarWave 1.6s ease-in-out 0.22s infinite;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-excel-bar-3,
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-excel-bar-3 {
+  animation: navBarWave 1.6s ease-in-out 0.44s infinite;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active .nav-admin-core,
+#mobileBottomNav .mobile-glass-nav-btn:hover .nav-admin-core {
+  animation: navAdminStarPulse 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes navIconIdleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes navIconActiveFloat {
+  0%, 100% {
+    transform: translateY(-1px) scale(1.04);
+  }
+  50% {
+    transform: translateY(-3.5px) scale(1.08);
+  }
+}
+
+@keyframes navIconActiveSheen {
+  0%, 66% {
+    left: -135%;
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.95;
+  }
+  90%, 100% {
+    left: 145%;
+    opacity: 0;
+  }
+}
+
+@keyframes navCalTilePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes navPersonalPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes navBarWave {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.68);
+  }
+}
+
+@keyframes navAdminStarPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes mobileNavIconPop {
+  0% { transform: scale(0.76) translateY(4px); }
+  58% { transform: scale(1.2) translateY(-4px); }
+  100% { transform: scale(1.04) translateY(-1px); }
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active.nav-theme-blue {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.94) 0%, rgba(37, 99, 235, 0.96) 100%);
+  border-color: rgba(186, 230, 253, 0.85);
+  box-shadow:
+    0 12px 24px -6px rgba(37, 99, 235, 0.5),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active.nav-theme-sky {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.94) 0%, rgba(2, 132, 199, 0.96) 100%);
+  border-color: rgba(165, 243, 252, 0.85);
+  box-shadow:
+    0 12px 24px -6px rgba(14, 165, 233, 0.5),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active.nav-theme-emerald {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.94) 0%, rgba(13, 148, 136, 0.96) 100%);
+  border-color: rgba(167, 243, 208, 0.85);
+  box-shadow:
+    0 12px 24px -6px rgba(16, 185, 129, 0.5),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+#mobileBottomNav .mobile-glass-nav-btn.is-active.nav-theme-violet {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.94) 0%, rgba(79, 70, 229, 0.96) 100%);
+  border-color: rgba(221, 214, 254, 0.85);
+  box-shadow:
+    0 12px 24px -6px rgba(99, 102, 241, 0.52),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+/* Glowing Top Light Pill Indicator on Active Tab */
+#mobileBottomNav .nav-indicator-dot {
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5rem;
+  height: 0.2rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+  z-index: 2;
+}
+
+/* Dark Mode for #mobileBottomNav */
+html.dark #mobileBottomNav.mobile-glass-dock {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(30, 41, 59, 0.84) 55%,
+    rgba(23, 37, 84, 0.82) 100%
+  ) !important;
+  background-size: 220% 220% !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow:
+    0 22px 48px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn {
+  color: #94a3b8;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn .nav-icon-wrap {
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 6px 14px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn.nav-theme-blue .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.28) 0%, rgba(15, 23, 42, 0.65) 100%);
+  color: #93c5fd;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn.nav-theme-sky .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.28) 0%, rgba(15, 23, 42, 0.65) 100%);
+  color: #67e8f9;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn.nav-theme-emerald .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.28) 0%, rgba(15, 23, 42, 0.65) 100%);
+  color: #6ee7b7;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn.nav-theme-violet .nav-icon-wrap {
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.28) 0%, rgba(15, 23, 42, 0.65) 100%);
+  color: #c4b5fd;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn:hover {
+  background: rgba(51, 65, 85, 0.65);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #f8fafc;
+}
+
+html.dark #mobileBottomNav .mobile-glass-nav-btn.is-active {
+  color: #ffffff !important;
+}
+
+/* ================= Quick Booking Modal (#bookingModal): Modern Glassy Animated Redesign ================= */
+#bookingModal.booking-modal-backdrop:not(.hidden) {
+  animation: bookingBackdropFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bookingBackdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+#bookingModal .booking-glass-modal {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(240, 249, 255, 0.88) 42%,
+    rgba(238, 242, 255, 0.86) 76%,
+    rgba(240, 253, 250, 0.9) 100%
+  );
+  background-size: 200% 200%;
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 32px 80px -18px rgba(15, 23, 42, 0.48),
+    0 12px 32px -10px rgba(14, 165, 233, 0.26),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  animation:
+    bookingModalSpringIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    bookingGlassAuroraFlow 16s ease-in-out infinite alternate;
+}
+
+#bookingModal .booking-glass-modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+#bookingModal .booking-glass-modal::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(99, 102, 241, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 48% 92%, rgba(20, 184, 166, 0.2) 0%, transparent 46%);
+  filter: blur(42px);
+  will-change: transform, opacity;
+  animation: bookingAuroraDrift 15s ease-in-out infinite alternate;
+}
+
+#bookingModal .booking-glass-modal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1.5px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
+}
+
+@keyframes bookingModalSpringIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bookingGlassAuroraFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bookingAuroraDrift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-1.5%, 2%, 0) scale(1.02);
+    opacity: 0.82;
+  }
+}
+
+/* Header Glass Emblem Tile */
+#bookingModal .booking-header-icon-tile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #4f46e5 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 22px -6px rgba(37, 99, 235, 0.45),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+}
+
+#bookingModal .booking-header-icon-tile::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -130%;
+  width: 65%;
+  height: 160%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+  transform: skewX(-20deg);
+  animation: bookingIconSheen 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes bookingIconSheen {
+  0%, 72% {
+    left: -130%;
+  }
+  100% {
+    left: 155%;
+  }
+}
+
+/* Visual Nurse Selector Card & Dropdown (Matches Nurse Login User Picker) */
+#bookingModal .booking-nurse-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.74) 100%);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 6px 18px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.98);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+#bookingModal .booking-nurse-card:hover:not(.is-locked) {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow:
+    0 10px 24px -10px rgba(14, 165, 233, 0.28),
+    inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+#bookingModal .booking-nurse-card:active:not(.is-locked) {
+  transform: scale(0.99);
+}
+
+#bookingModal .booking-nurse-card.is-locked {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.82) 0%, rgba(241, 245, 249, 0.68) 100%);
+}
+
+#bookingModal .booking-nurse-dropdown {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 20px 44px -12px rgba(15, 23, 42, 0.3),
+    0 4px 12px -4px rgba(14, 165, 233, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+  animation: bookingDropdownPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bookingDropdownPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modern Glassy Shift Toggle Cards (Scoped to #bookingModal) */
+#bookingModal .shift-toggle-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 0.8rem 0.45rem;
+  border-radius: 1.15rem;
+  border-width: 1.5px;
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    0 8px 20px -12px rgba(15, 23, 42, 0.16),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.22s ease;
+}
+
+#bookingModal .shift-toggle-btn::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -145%;
+  width: 60%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#bookingModal .shift-toggle-btn:hover {
+  transform: translateY(-2.5px);
+  box-shadow:
+    0 14px 26px -12px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+#bookingModal .shift-toggle-btn:hover::after {
+  left: 150%;
+}
+
+#bookingModal .shift-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+#bookingModal .shift-toggle-m {
+  background: linear-gradient(145deg, rgba(240, 249, 255, 0.9) 0%, rgba(224, 242, 254, 0.72) 100%);
+  border-color: rgba(125, 211, 252, 0.72);
+  color: #0369a1;
+}
+
+#bookingModal .shift-toggle-a {
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.9) 0%, rgba(254, 243, 199, 0.72) 100%);
+  border-color: rgba(252, 211, 77, 0.75);
+  color: #b45309;
+}
+
+#bookingModal .shift-toggle-n {
+  background: linear-gradient(145deg, rgba(245, 243, 255, 0.9) 0%, rgba(237, 233, 254, 0.72) 100%);
+  border-color: rgba(196, 181, 253, 0.78);
+  color: #6d28d9;
+}
+
+#bookingModal .shift-toggle-m:has(input:checked),
+#bookingModal .shift-toggle-m.is-active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.96) 0%, rgba(37, 99, 235, 0.96) 100%) !important;
+  border-color: rgba(186, 230, 253, 0.85) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    0 14px 28px -8px rgba(2, 132, 199, 0.5),
+    0 0 0 2px rgba(56, 189, 248, 0.28),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.45) !important;
+}
+
+#bookingModal .shift-toggle-a:has(input:checked),
+#bookingModal .shift-toggle-a.is-active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.96) 0%, rgba(234, 88, 12, 0.96) 100%) !important;
+  border-color: rgba(254, 240, 138, 0.85) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    0 14px 28px -8px rgba(234, 88, 12, 0.46),
+    0 0 0 2px rgba(251, 191, 36, 0.28),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.45) !important;
+}
+
+#bookingModal .shift-toggle-n:has(input:checked),
+#bookingModal .shift-toggle-n.is-active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.96) 0%, rgba(79, 70, 229, 0.96) 100%) !important;
+  border-color: rgba(221, 214, 254, 0.85) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    0 14px 28px -8px rgba(109, 40, 217, 0.48),
+    0 0 0 2px rgba(167, 139, 250, 0.3),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.45) !important;
+}
+
+#bookingModal .shift-toggle-btn:has(input:checked) .shift-time-hint,
+#bookingModal .shift-toggle-btn.is-active .shift-time-hint {
+  opacity: 0.92;
+}
+
+#bookingModal .shift-toggle-btn .badge-check {
+  top: 7px;
+  right: 7px;
+  width: 19px;
+  height: 19px;
+  font-size: 10.5px;
+  animation: bookingCheckPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Thematic Shift Emoji Animations (Selected / Held-Active & Press-and-Hold) */
+#bookingModal #shiftBtnContainerM .shift-emoji,
+#bookingModal #shiftBtnContainerA .shift-emoji,
+#bookingModal #shiftBtnContainerN .shift-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  will-change: transform, filter;
+  transition:
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.24s ease;
+}
+
+/* Morning ☀️: Radiant Sun Spin + Warm Sunlight Glow when toggled ON */
+#bookingModal #shiftBtnContainerM:has(input:checked) .shift-emoji,
+#bookingModal #shiftBtnContainerM.is-active .shift-emoji {
+  animation: bookingSunRadiate 6.5s linear infinite;
+}
+
+/* Afternoon ⛅: Gentle Drifting Cloud Float + Amber Glow when toggled ON */
+#bookingModal #shiftBtnContainerA:has(input:checked) .shift-emoji,
+#bookingModal #shiftBtnContainerA.is-active .shift-emoji {
+  animation: bookingCloudDrift 2.8s ease-in-out infinite;
+}
+
+/* Night 🌙: Serene Crescent Moon Rock + Moonlight Shimmer when toggled ON */
+#bookingModal #shiftBtnContainerN:has(input:checked) .shift-emoji,
+#bookingModal #shiftBtnContainerN.is-active .shift-emoji {
+  animation: bookingMoonDream 3.2s ease-in-out infinite;
+}
+
+/* Press-and-Hold (:active) Energetic Radiant Pulse on Each Shift Icon */
+#bookingModal #shiftBtnContainerM:active .shift-emoji {
+  animation: bookingSunHoldBurst 0.55s ease-in-out infinite alternate !important;
+}
+
+#bookingModal #shiftBtnContainerA:active .shift-emoji {
+  animation: bookingCloudHoldBurst 0.55s ease-in-out infinite alternate !important;
+}
+
+#bookingModal #shiftBtnContainerN:active .shift-emoji {
+  animation: bookingMoonHoldBurst 0.55s ease-in-out infinite alternate !important;
+}
+
+@keyframes bookingSunRadiate {
+  0% {
+    transform: rotate(0deg) scale(1.06);
+    filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.72));
+  }
+  50% {
+    transform: rotate(180deg) scale(1.16);
+    filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.98)) brightness(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.06);
+    filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.72));
+  }
+}
+
+@keyframes bookingCloudDrift {
+  0%, 100% {
+    transform: translate3d(-2.5px, 0px, 0) scale(1.06);
+    filter: drop-shadow(0 0 6px rgba(254, 243, 199, 0.68));
+  }
+  50% {
+    transform: translate3d(2.5px, -3.5px, 0) scale(1.15);
+    filter: drop-shadow(0 4px 12px rgba(254, 240, 138, 0.96)) brightness(1.08);
+  }
+}
+
+@keyframes bookingMoonDream {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0px) scale(1.06);
+    filter: drop-shadow(0 0 6px rgba(224, 231, 255, 0.72));
+  }
+  50% {
+    transform: rotate(12deg) translateY(-3.5px) scale(1.15);
+    filter: drop-shadow(0 0 13px rgba(196, 181, 253, 0.98)) brightness(1.1);
+  }
+}
+
+@keyframes bookingSunHoldBurst {
+  0% {
+    transform: scale(1.2) rotate(-14deg);
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.9));
+  }
+  100% {
+    transform: scale(1.36) rotate(18deg);
+    filter: drop-shadow(0 0 18px rgba(254, 240, 138, 1)) brightness(1.16);
+  }
+}
+
+@keyframes bookingCloudHoldBurst {
+  0% {
+    transform: scale(1.2) translateY(0px);
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.88));
+  }
+  100% {
+    transform: scale(1.36) translateY(-4px);
+    filter: drop-shadow(0 0 18px rgba(254, 243, 199, 1)) brightness(1.16);
+  }
+}
+
+@keyframes bookingMoonHoldBurst {
+  0% {
+    transform: scale(1.2) rotate(-16deg);
+    filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.9));
+  }
+  100% {
+    transform: scale(1.36) rotate(16deg);
+    filter: drop-shadow(0 0 18px rgba(224, 231, 255, 1)) brightness(1.18);
+  }
+}
+
+@keyframes bookingCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Select All Frosted Glass Toggle Button */
+#bookingModal .booking-select-all-btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 242, 254, 0.78) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.75);
+  color: #0369a1;
+  box-shadow:
+    0 4px 12px -6px rgba(2, 132, 199, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+#bookingModal .booking-select-all-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.96) 0%, rgba(186, 230, 253, 0.86) 100%);
+  border-color: rgba(14, 165, 233, 0.82);
+  box-shadow: 0 8px 18px -8px rgba(2, 132, 199, 0.38);
+}
+
+#bookingModal .booking-select-all-btn:active {
+  transform: scale(0.95);
+}
+
+/* Frosted Glass Calendar Tray & Animated Day Tiles (Full Month Visible) */
+#bookingModal .booking-calendar-tray {
+  max-height: none;
+  overflow: visible;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 245, 249, 0.56) 100%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 2px 10px rgba(15, 23, 42, 0.05),
+    0 8px 22px -14px rgba(15, 23, 42, 0.16);
+}
+
+#bookingModal .booking-date-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 0.36rem 0.15rem;
+  min-height: 44px;
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.74) 100%);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  box-shadow:
+    0 4px 10px -6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+  animation: bookingDateTileIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bookingDateTileIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#bookingModal .booking-date-btn.is-sunday {
+  background: linear-gradient(145deg, rgba(255, 241, 242, 0.92) 0%, rgba(255, 228, 230, 0.72) 100%);
+  border-color: rgba(253, 164, 175, 0.65);
+  color: #be123c;
+}
+
+#bookingModal .booking-date-btn.is-saturday {
+  background: linear-gradient(145deg, rgba(245, 243, 255, 0.92) 0%, rgba(237, 233, 254, 0.72) 100%);
+  border-color: rgba(196, 181, 253, 0.65);
+  color: #6d28d9;
+}
+
+#bookingModal .booking-date-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.88);
+  box-shadow:
+    0 10px 18px -8px rgba(14, 165, 233, 0.34),
+    inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+#bookingModal .booking-date-btn:active {
+  transform: scale(0.92);
+}
+
+#bookingModal .booking-date-btn.selected {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #4f46e5 100%) !important;
+  border-color: rgba(186, 230, 253, 0.9) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) scale(1.03);
+  box-shadow:
+    0 10px 20px -6px rgba(37, 99, 235, 0.52),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45) !important;
+}
+
+#bookingModal .booking-date-btn .date-check-badge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  margin-top: 0;
+  line-height: 1;
+  color: #e0f2fe;
+}
+
+#bookingModal .booking-date-btn.selected .date-check-badge {
+  display: inline-block;
+  animation: bookingCheckPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Footer Glassy Buttons */
+#bookingModal .booking-cancel-glass-btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 245, 249, 0.72) 100%);
+  border: 1.5px solid rgba(203, 213, 225, 0.8);
+  color: #475569;
+  box-shadow:
+    0 4px 12px -6px rgba(15, 23, 42, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+#bookingModal .booking-cancel-glass-btn:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(148, 163, 184, 0.9);
+  color: #0f172a;
+}
+
+#bookingModal .booking-cancel-glass-btn:active {
+  transform: scale(0.95);
+}
+
+#bookingModal .booking-submit-glass-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #4f46e5 100%);
+  border: 1.5px solid rgba(186, 230, 253, 0.75);
+  box-shadow:
+    0 12px 26px -6px rgba(37, 99, 235, 0.5),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease,
+    filter 0.18s ease;
+}
+
+#bookingModal .booking-submit-glass-btn::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -145%;
+  width: 60%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#bookingModal .booking-submit-glass-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px -6px rgba(37, 99, 235, 0.56),
+    0 0 18px rgba(56, 189, 248, 0.34),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+}
+
+#bookingModal .booking-submit-glass-btn:hover::after {
+  left: 150%;
+}
+
+#bookingModal .booking-submit-glass-btn:active {
+  transform: scale(0.95);
+}
+
+/* Dark Mode for #bookingModal */
+html.dark #bookingModal .booking-glass-modal {
+  background: linear-gradient(
+    148deg,
+    rgba(15, 23, 42, 0.92) 0%,
+    rgba(30, 41, 59, 0.88) 48%,
+    rgba(23, 37, 84, 0.84) 100%
+  ) !important;
+  background-size: 200% 200% !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow:
+    0 32px 80px -16px rgba(0, 0, 0, 0.72),
+    0 12px 32px -10px rgba(37, 99, 235, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark #bookingModal .booking-glass-modal::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.4) 50%, transparent 100%);
+}
+
+html.dark #bookingModal .booking-nurse-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.86) 0%, rgba(15, 23, 42, 0.82) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark #bookingModal .booking-nurse-card:hover:not(.is-locked) {
+  background: rgba(30, 41, 59, 0.96) !important;
+  border-color: rgba(56, 189, 248, 0.72) !important;
+}
+
+html.dark #bookingModal .booking-nurse-dropdown {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.72) !important;
+}
+
+html.dark #bookingModal .shift-toggle-m {
+  background: linear-gradient(145deg, rgba(12, 74, 110, 0.42) 0%, rgba(30, 41, 59, 0.82) 100%);
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #7dd3fc;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.dark #bookingModal .shift-toggle-a {
+  background: linear-gradient(145deg, rgba(120, 53, 15, 0.42) 0%, rgba(30, 41, 59, 0.82) 100%);
+  border-color: rgba(251, 191, 36, 0.34);
+  color: #fcd34d;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.dark #bookingModal .shift-toggle-n {
+  background: linear-gradient(145deg, rgba(76, 29, 149, 0.44) 0%, rgba(30, 41, 59, 0.82) 100%);
+  border-color: rgba(167, 139, 250, 0.36);
+  color: #c4b5fd;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.dark #bookingModal .booking-select-all-btn {
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.42) 0%, rgba(30, 58, 138, 0.48) 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+html.dark #bookingModal .booking-calendar-tray {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 41, 59, 0.6) 100%);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.38);
+}
+
+html.dark #bookingModal .booking-date-btn {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.82) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark #bookingModal .booking-date-btn.is-sunday {
+  background: linear-gradient(145deg, rgba(136, 19, 55, 0.38) 0%, rgba(30, 41, 59, 0.86) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.34) !important;
+  color: #fda4af !important;
+}
+
+html.dark #bookingModal .booking-date-btn.is-saturday {
+  background: linear-gradient(145deg, rgba(76, 29, 149, 0.38) 0%, rgba(30, 41, 59, 0.86) 100%) !important;
+  border-color: rgba(167, 139, 250, 0.34) !important;
+  color: #c4b5fd !important;
+}
+
+html.dark #bookingModal .booking-date-btn:hover {
+  border-color: rgba(56, 189, 248, 0.72) !important;
+}
+
+html.dark #bookingModal .booking-cancel-glass-btn {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(51, 65, 85, 0.72) 100%);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.dark #bookingModal .booking-cancel-glass-btn:hover {
+  background: rgba(51, 65, 85, 0.9);
+  border-color: rgba(148, 163, 184, 0.5);
+  color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  #bookingModal .booking-glass-modal {
+    animation:
+      bookingModalSheetUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+      bookingGlassAuroraFlow 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes bookingModalSheetUp {
+    0% {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-glass-logo .header-logo-modern-img,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-icon-wrap,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-icon-wrap::after,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-cal-tile-2,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-personal-ring,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-excel-bar,
+  #mobileBottomNav .mobile-glass-nav-btn .nav-admin-core,
+  .header-glass-btn-login,
+  .header-glass-btn-login::after,
+  .header-glass-btn-login .login-avatar-badge,
+  .header-glass-btn-login .login-avatar-badge::after,
+  .header-glass-btn-login .login-avatar-badge img,
+  .header-glass-btn-admin,
+  .header-glass-btn-admin::after,
+  .header-glass-btn-admin .admin-shield-svg,
+  .app-toast,
+  .app-toast::after,
+  #bookingModal.booking-modal-backdrop,
+  #bookingModal .booking-glass-modal,
+  #bookingModal .booking-glass-modal::before,
+  #bookingModal .booking-header-icon-tile::after,
+  #bookingModal .booking-date-btn,
+  #bookingModal .shift-toggle-btn .badge-check,
+  #bookingModal .shift-toggle-btn .shift-emoji,
+  #bookingModal .booking-date-btn.selected .date-check-badge {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dashboard Quick Book Button -> CF Mode Redirect Style (Scoped to #dashQuickBookBtn) */
+#publicDashboardSection #dashQuickBookBtn.dash-cf-redirect-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.96) 0%, rgba(249, 115, 22, 0.96) 54%, rgba(244, 63, 94, 0.96) 100%);
+  border: 1.5px solid rgba(254, 240, 138, 0.82);
+  color: #ffffff;
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  box-shadow:
+    0 10px 24px -6px rgba(249, 115, 22, 0.44),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease,
+    filter 0.18s ease;
+}
+
+#publicDashboardSection #dashQuickBookBtn.dash-cf-redirect-btn::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -145%;
+  width: 60%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.68) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#publicDashboardSection #dashQuickBookBtn.dash-cf-redirect-btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 14px 28px -6px rgba(244, 63, 94, 0.48),
+    0 0 16px rgba(251, 191, 36, 0.35),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+}
+
+#publicDashboardSection #dashQuickBookBtn.dash-cf-redirect-btn:hover::after {
+  left: 150%;
+}
+
+#publicDashboardSection #dashQuickBookBtn.dash-cf-redirect-btn:active {
+  transform: scale(0.96);
+}
+
+/* ================= Real-Time Clock Strip (#realTimeClockContainer): Modern Glassy Bar ================= */
+#realTimeClockContainer.realtime-clock-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(240, 249, 255, 0.85) 0%, rgba(255, 255, 255, 0.78) 52%, rgba(238, 242, 255, 0.82) 100%);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(186, 230, 253, 0.85);
+  box-shadow:
+    0 6px 18px -10px rgba(14, 165, 233, 0.22),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.96);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#realTimeClockContainer.realtime-clock-glass::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -120%;
+  width: 45%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#realTimeClockContainer.realtime-clock-glass:hover {
+  border-color: rgba(56, 189, 248, 0.9);
+  box-shadow:
+    0 10px 24px -10px rgba(14, 165, 233, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+#realTimeClockContainer.realtime-clock-glass:hover::after {
+  left: 145%;
+}
+
+#realTimeClockContainer .realtime-clock-icon-tile {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 60%, #4f46e5 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 4px 10px -3px rgba(37, 99, 235, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+#realTimeClockContainer .realtime-clock-date {
+  color: #1e293b;
+  letter-spacing: 0.005em;
+}
+
+#realTimeClockContainer .realtime-clock-time {
+  background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 55%, #4338ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
+}
+
+html.dark #realTimeClockContainer.realtime-clock-glass {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(30, 41, 59, 0.76) 55%, rgba(23, 37, 84, 0.74) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
+  box-shadow:
+    0 8px 22px -10px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark #realTimeClockContainer.realtime-clock-glass:hover {
+  border-color: rgba(56, 189, 248, 0.55) !important;
+}
+
+html.dark #realTimeClockContainer .realtime-clock-date {
+  color: #e2e8f0;
+}
+
+html.dark #realTimeClockContainer .realtime-clock-time {
+  background: linear-gradient(135deg, #7dd3fc 0%, #60a5fa 55%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 6px rgba(56, 189, 248, 0.25));
+}
+
+/* ================= Dashboard Calendar Subtitle (#dashCalendarSubtitle): Highlighted Glass Strip ================= */
+#publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.92) 0%, rgba(255, 255, 255, 0.9) 52%, rgba(238, 242, 255, 0.92) 100%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 6px 16px -8px rgba(14, 165, 233, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -130%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  animation: dashSubtitleSheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-dot {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+  animation: dashSubtitleDotPulse 2.4s ease-in-out infinite;
+}
+
+#publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-month {
+  background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 58%, #4338ca 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-divider {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+#publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-hint {
+  color: #334155;
+  font-weight: 600;
+}
+
+#publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass.is-cf-mode {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 255, 255, 0.9) 52%, rgba(255, 228, 230, 0.9) 100%);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow:
+    0 6px 16px -8px rgba(245, 158, 11, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
+}
+
+#publicDashboardSection #dashCalendarSubtitle.is-cf-mode .dash-cal-subtitle-dot {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
+}
+
+#publicDashboardSection #dashCalendarSubtitle.is-cf-mode .dash-cal-subtitle-month {
+  background: linear-gradient(135deg, #b45309 0%, #ea580c 55%, #be123c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#publicDashboardSection #dashCalendarSubtitle.is-cf-mode .dash-cal-subtitle-divider {
+  background: rgba(245, 158, 11, 0.45);
+}
+
+html.dark #publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(30, 41, 59, 0.88) 54%, rgba(79, 70, 229, 0.24) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  box-shadow:
+    0 8px 20px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark #publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-month {
+  background: linear-gradient(135deg, #7dd3fc 0%, #60a5fa 55%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark #publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-hint {
+  color: #e2e8f0;
+}
+
+html.dark #publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass.is-cf-mode {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.24) 0%, rgba(30, 41, 59, 0.88) 54%, rgba(225, 29, 72, 0.24) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+html.dark #publicDashboardSection #dashCalendarSubtitle.is-cf-mode .dash-cal-subtitle-month {
+  background: linear-gradient(135deg, #fde68a 0%, #fb923c 55%, #fda4af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes dashSubtitleSheen {
+  0%, 72% {
+    left: -130%;
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.85;
+  }
+  92%, 100% {
+    left: 145%;
+    opacity: 0;
+  }
+}
+
+@keyframes dashSubtitleDotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #publicDashboardSection #dashCalendarSubtitle.dash-cal-subtitle-glass::after,
+  #publicDashboardSection #dashCalendarSubtitle .dash-cal-subtitle-dot,
+  #userExcelViewSection #userExcelSubtitle.excel-subtitle-glass::after,
+  #userExcelViewContent > div:first-child .excel-storck-note-banner::after {
+    animation: none !important;
+  }
+}
+
+/* ================= User Excel Subtitle (#userExcelSubtitle): Prominent Emerald-Teal Glass Strip ================= */
+#userExcelViewSection #userExcelSubtitle.excel-subtitle-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.9) 0%, rgba(255, 255, 255, 0.94) 50%, rgba(207, 250, 254, 0.92) 100%);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  border: 1.25px solid rgba(20, 184, 166, 0.5);
+  box-shadow:
+    0 8px 18px -8px rgba(13, 148, 136, 0.34),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.98);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+
+#userExcelViewSection #userExcelSubtitle.excel-subtitle-glass::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -130%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.78) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  animation: dashSubtitleSheen 6.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#userExcelViewSection #userExcelSubtitle.excel-subtitle-glass:hover {
+  border-color: rgba(16, 185, 129, 0.78);
+  box-shadow:
+    0 10px 22px -8px rgba(13, 148, 136, 0.42),
+    inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+#userExcelViewSection #userExcelSubtitle .excel-subtitle-badge {
+  background: linear-gradient(135deg, #10b981 0%, #0d9488 55%, #0284c7 100%);
+  box-shadow: 0 3px 8px -2px rgba(13, 148, 136, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+#userExcelViewSection #userExcelSubtitle .excel-subtitle-lead {
+  background: linear-gradient(135deg, #047857 0%, #0f766e 55%, #0369a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#userExcelViewSection #userExcelSubtitle .excel-subtitle-divider {
+  background: rgba(20, 184, 166, 0.45);
+}
+
+#userExcelViewSection #userExcelSubtitle .excel-subtitle-hint {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+html.dark #userExcelViewSection #userExcelSubtitle.excel-subtitle-glass {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.42) 0%, rgba(30, 41, 59, 0.88) 52%, rgba(14, 116, 144, 0.36) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.46) !important;
+  box-shadow:
+    0 10px 22px -10px rgba(0, 0, 0, 0.58),
+    0 0 14px -4px rgba(20, 184, 166, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html.dark #userExcelViewSection #userExcelSubtitle .excel-subtitle-lead {
+  background: linear-gradient(135deg, #6ee7b7 0%, #5eead4 55%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark #userExcelViewSection #userExcelSubtitle .excel-subtitle-divider {
+  background: rgba(94, 234, 212, 0.38);
+}
+
+html.dark #userExcelViewSection #userExcelSubtitle .excel-subtitle-hint {
+  color: #e2e8f0;
+}
+
+/* ================= Excel Bottom Notice (.excel-storck-note-banner): Prominent Amber-Orange Glass ================= */
+#userExcelViewContent > div:first-child .excel-storck-note-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 255, 255, 0.94) 52%, rgba(255, 237, 213, 0.92) 100%);
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  border: 1.5px solid rgba(245, 158, 11, 0.56);
+  box-shadow:
+    0 10px 22px -10px rgba(234, 88, 12, 0.34),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-banner::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -130%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.78) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  animation: dashSubtitleSheen 6.8s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-banner:hover {
+  border-color: rgba(249, 115, 22, 0.8);
+  box-shadow:
+    0 14px 26px -10px rgba(234, 88, 12, 0.44),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-icon {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 58%, #e11d48 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 5px 12px -3px rgba(234, 88, 12, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-label {
+  background: linear-gradient(135deg, #b45309 0%, #c2410c 58%, #be123c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-divider {
+  background: rgba(245, 158, 11, 0.48);
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-text {
+  color: #451a03;
+}
+
+#userExcelViewContent > div:first-child .excel-storck-note-em {
+  color: #b45309;
+}
+
+html.dark #userExcelViewContent > div:first-child .excel-storck-note-banner {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.46) 0%, rgba(30, 41, 59, 0.9) 52%, rgba(136, 19, 55, 0.36) 100%);
+  border-color: rgba(251, 191, 36, 0.48);
+  box-shadow:
+    0 12px 24px -10px rgba(0, 0, 0, 0.62),
+    0 0 16px -4px rgba(245, 158, 11, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+html.dark #userExcelViewContent > div:first-child .excel-storck-note-banner::after {
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+}
+
+html.dark #userExcelViewContent > div:first-child .excel-storck-note-label {
+  background: linear-gradient(135deg, #fde68a 0%, #fdba74 55%, #fda4af 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark #userExcelViewContent > div:first-child .excel-storck-note-divider {
+  background: rgba(251, 191, 36, 0.4);
+}
+
+html.dark #userExcelViewContent > div:first-child .excel-storck-note-text {
+  color: #fef3c7;
+}
+
+html.dark #userExcelViewContent > div:first-child .excel-storck-note-em {
+  color: #fbbf24;
+}
+
+/* ================= Month & Year Navigator Selects: Hide Native Dropdown Arrow Until Clicked ================= */
+#monthSelect.month-year-clean-select,
+#yearSelect.month-year-clean-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+  field-sizing: content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.65rem;
+  text-align: center;
+  text-align-last: center;
+  transition: background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+#monthSelect.month-year-clean-select::-ms-expand,
+#yearSelect.month-year-clean-select::-ms-expand {
+  display: none;
+}
+
+#monthSelect.month-year-clean-select:hover,
+#yearSelect.month-year-clean-select:hover {
+  background-color: rgba(14, 165, 233, 0.12);
+}
+
+#monthSelect.month-year-clean-select:focus-visible,
+#yearSelect.month-year-clean-select:focus-visible {
+  background-color: rgba(14, 165, 233, 0.16);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+}
+
+#monthSelect.month-year-clean-select:active,
+#yearSelect.month-year-clean-select:active {
+  transform: scale(0.96);
+}
+
+#monthSelect.month-year-clean-select option,
+#yearSelect.month-year-clean-select option {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+html.dark #monthSelect.month-year-clean-select:hover,
+html.dark #yearSelect.month-year-clean-select:hover {
+  background-color: rgba(56, 189, 248, 0.16);
+}
+
+html.dark #monthSelect.month-year-clean-select option,
+html.dark #yearSelect.month-year-clean-select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+/* ================= Vibrant Distinct Themes: User Login (#nurseLoginModal) & Admin Login (#adminLoginModal) ================= */
+/* 1. User Login Modal: Vibrant Sky - Cyan - Emerald Glass */
+#nurseLoginModal .nurse-login-vibrant-panel {
+  background: linear-gradient(
+    148deg,
+    rgba(224, 247, 255, 0.94) 0%,
+    rgba(186, 230, 253, 0.9) 38%,
+    rgba(204, 251, 241, 0.88) 76%,
+    rgba(240, 249, 255, 0.95) 100%
+  ) !important;
+  border: 2px solid rgba(56, 189, 248, 0.78) !important;
+  box-shadow:
+    0 28px 65px -12px rgba(2, 132, 199, 0.45),
+    0 0 36px rgba(6, 182, 212, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98) !important;
+}
+
+#nurseLoginModal .nurse-login-vibrant-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #06b6d4 50%, #10b981 100%);
+  z-index: 3;
+}
+
+#nurseLoginModal .nurse-selector-vibrant-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.86) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  box-shadow:
+    0 8px 20px -8px rgba(14, 165, 233, 0.28),
+    inset 0 1px 1.5px rgba(255, 255, 255, 1);
+}
+
+#nurseLoginModal .nurse-selector-vibrant-card:hover {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(224, 242, 254, 0.96) 100%);
+  border-color: rgba(14, 165, 233, 0.92);
+  box-shadow:
+    0 12px 24px -8px rgba(14, 165, 233, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+#nurseLoginModal #nursePinTray.admin-pin-tray {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(186, 230, 253, 0.68) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.62);
+  box-shadow:
+    inset 0 2px 10px rgba(14, 165, 233, 0.14),
+    0 6px 14px -6px rgba(14, 165, 233, 0.2);
+}
+
+#nurseLoginModal .admin-pin-dot {
+  border-color: rgba(14, 165, 233, 0.55);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+#nurseLoginModal .admin-pin-dot-filled {
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 52%, #10b981 100%);
+  box-shadow:
+    0 0 16px rgba(6, 182, 212, 0.78),
+    0 0 6px rgba(14, 165, 233, 0.95),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+#nurseLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back) {
+  color: #0369a1;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(186, 230, 253, 0.72) 55%, rgba(204, 251, 241, 0.8) 100%);
+  border-color: rgba(125, 211, 252, 0.82);
+  box-shadow:
+    0 8px 18px -6px rgba(2, 132, 199, 0.26),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+#nurseLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back):hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 58%, #0d9488 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 26px -6px rgba(14, 165, 233, 0.48),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* 2. Admin Login Modal: Vibrant Indigo - Violet - Fuchsia Glass */
+#adminLoginModal .admin-login-vibrant-panel {
+  background: linear-gradient(
+    148deg,
+    rgba(238, 242, 255, 0.95) 0%,
+    rgba(224, 231, 255, 0.9) 42%,
+    rgba(243, 232, 255, 0.9) 78%,
+    rgba(255, 255, 255, 0.95) 100%
+  ) !important;
+  border: 2px solid rgba(129, 140, 248, 0.8) !important;
+  box-shadow:
+    0 28px 65px -12px rgba(79, 70, 229, 0.46),
+    0 0 36px rgba(168, 85, 247, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98) !important;
+}
+
+#adminLoginModal .admin-login-vibrant-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 52%, #ec4899 100%);
+  z-index: 3;
+}
+
+#adminLoginModal #adminPinTray.admin-pin-tray {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(224, 231, 255, 0.72) 100%);
+  border: 1.5px solid rgba(129, 140, 248, 0.65);
+  box-shadow:
+    inset 0 2px 10px rgba(99, 102, 241, 0.14),
+    0 6px 14px -6px rgba(99, 102, 241, 0.2);
+}
+
+#adminLoginModal .admin-pin-dot {
+  border-color: rgba(129, 140, 248, 0.58);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+#adminLoginModal .admin-pin-dot-filled {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #ec4899 100%);
+  box-shadow:
+    0 0 16px rgba(139, 92, 246, 0.8),
+    0 0 6px rgba(236, 72, 153, 0.85),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+#adminLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back) {
+  color: #3730a3;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 231, 255, 0.78) 55%, rgba(243, 232, 255, 0.84) 100%);
+  border-color: rgba(165, 180, 252, 0.85);
+  box-shadow:
+    0 8px 18px -6px rgba(79, 70, 229, 0.26),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+#adminLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back):hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 58%, #db2777 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 26px -6px rgba(124, 58, 237, 0.5),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* Vibrant Clear (Rose) & Backspace (Amber) Crystal Keys Across Both Login Modals */
+#nurseLoginModal .admin-pin-key-clear,
+#adminLoginModal .admin-pin-key-clear {
+  color: #be123c;
+  background: linear-gradient(145deg, rgba(255, 241, 242, 0.98) 0%, rgba(254, 205, 211, 0.92) 100%);
+  border-color: rgba(251, 113, 133, 0.82);
+}
+
+#nurseLoginModal .admin-pin-key-clear:hover,
+#adminLoginModal .admin-pin-key-clear:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 24px -6px rgba(244, 63, 94, 0.45);
+}
+
+#nurseLoginModal .admin-pin-key-back,
+#adminLoginModal .admin-pin-key-back {
+  color: #b45309;
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.98) 0%, rgba(253, 230, 138, 0.92) 100%);
+  border-color: rgba(251, 191, 36, 0.85);
+}
+
+#nurseLoginModal .admin-pin-key-back:hover,
+#adminLoginModal .admin-pin-key-back:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 24px -6px rgba(245, 158, 11, 0.45);
+}
+
+/* Dark Mode for User & Admin Vibrant Login Modals */
+html.dark #nurseLoginModal .nurse-login-vibrant-panel {
+  background: linear-gradient(
+    148deg,
+    rgba(8, 47, 73, 0.92) 0%,
+    rgba(15, 23, 42, 0.94) 52%,
+    rgba(17, 94, 89, 0.65) 100%
+  ) !important;
+  border-color: rgba(34, 211, 238, 0.56) !important;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.8),
+    0 0 38px rgba(6, 182, 212, 0.24),
+    inset 0 1px 0 rgba(125, 211, 252, 0.25) !important;
+}
+
+html.dark #nurseLoginModal .nurse-selector-vibrant-card {
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.6) 0%, rgba(15, 23, 42, 0.88) 100%);
+  border-color: rgba(56, 189, 248, 0.48);
+}
+
+html.dark #nurseLoginModal #nursePinTray.admin-pin-tray {
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.46) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+html.dark #nurseLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back) {
+  color: #e0f2fe;
+  background: linear-gradient(145deg, rgba(14, 116, 144, 0.42) 0%, rgba(30, 41, 59, 0.86) 100%);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+html.dark #nurseLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back):hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.9) 0%, rgba(13, 148, 136, 0.9) 100%);
+  border-color: rgba(125, 211, 252, 0.9);
+}
+
+html.dark #adminLoginModal .admin-login-vibrant-panel {
+  background: linear-gradient(
+    148deg,
+    rgba(30, 27, 75, 0.94) 0%,
+    rgba(15, 23, 42, 0.95) 52%,
+    rgba(88, 28, 135, 0.68) 100%
+  ) !important;
+  border-color: rgba(167, 139, 250, 0.58) !important;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.8),
+    0 0 38px rgba(139, 92, 246, 0.26),
+    inset 0 1px 0 rgba(196, 181, 253, 0.25) !important;
+}
+
+html.dark #adminLoginModal #adminPinTray.admin-pin-tray {
+  background: linear-gradient(135deg, rgba(49, 46, 129, 0.48) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+  border-color: rgba(167, 139, 250, 0.45) !important;
+}
+
+html.dark #adminLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back) {
+  color: #ede9fe;
+  background: linear-gradient(145deg, rgba(67, 56, 202, 0.44) 0%, rgba(30, 41, 59, 0.86) 100%);
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+html.dark #adminLoginModal .admin-pin-key:not(.admin-pin-key-clear):not(.admin-pin-key-back):hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.92) 0%, rgba(168, 85, 247, 0.92) 100%);
+  border-color: rgba(221, 214, 254, 0.9);
+}
+
+html.dark #nurseLoginModal .admin-pin-key-clear,
+html.dark #adminLoginModal .admin-pin-key-clear {
+  color: #fda4af;
+  background: linear-gradient(145deg, rgba(159, 18, 57, 0.55) 0%, rgba(30, 41, 59, 0.84) 100%);
+  border-color: rgba(251, 113, 133, 0.48);
+}
+
+html.dark #nurseLoginModal .admin-pin-key-clear:hover,
+html.dark #adminLoginModal .admin-pin-key-clear:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+}
+
+html.dark #nurseLoginModal .admin-pin-key-back,
+html.dark #adminLoginModal .admin-pin-key-back {
+  color: #fde68a;
+  background: linear-gradient(145deg, rgba(180, 83, 9, 0.52) 0%, rgba(30, 41, 59, 0.84) 100%);
+  border-color: rgba(251, 191, 36, 0.48);
+}
+
+html.dark #nurseLoginModal .admin-pin-key-back:hover,
+html.dark #adminLoginModal .admin-pin-key-back:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+}
+
+/* Mobile 2-Column x 2-Row Card Grid Alignment inside #nursePersonalStatsContainer */
+#nursePersonalStatsContainer > .nurse-stat-glass {
+  height: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  #nursePersonalStatsContainer.nurse-stats-two-shift > div:last-child {
+    grid-column: span 2 / span 2;
+  }
+}
+
+/* ================= Modern Vibrant Glassy Dashboard Stat Icons ================= */
+.dash-stat-glass-icon {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.dash-stat-glass-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.22) 38%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  pointer-events: none;
+}
+
+.dash-stat-glass-icon::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -25%;
+  width: 75%;
+  height: 75%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+}
+
+.dash-stat-glass-icon .dash-stat-svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.2));
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-glass-card:hover .dash-stat-glass-icon {
+  transform: scale(1.07) translateY(-1px);
+  filter: saturate(1.12) brightness(1.04);
+}
+
+.stat-glass-card:hover .dash-stat-glass-icon .dash-stat-svg {
+  transform: scale(1.06);
+}
+
+.dash-stat-glass-icon-blue {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 48%, #4f46e5 100%);
+  box-shadow:
+    0 10px 22px -6px rgba(37, 99, 235, 0.52),
+    0 0 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 6px rgba(30, 58, 138, 0.35);
+}
+
+.dash-stat-glass-icon-rose {
+  background: linear-gradient(135deg, #fb7185 0%, #f43f5e 48%, #e11d48 100%);
+  box-shadow:
+    0 10px 22px -6px rgba(244, 63, 94, 0.52),
+    0 0 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 6px rgba(136, 19, 55, 0.32);
+}
+
+.dash-stat-glass-icon-sky {
+  background: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 50%, #2563eb 100%);
+  box-shadow:
+    0 10px 22px -6px rgba(14, 165, 233, 0.5),
+    0 0 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 6px rgba(7, 89, 133, 0.32);
+}
+
+.dash-stat-glass-icon-emerald {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 48%, #0d9488 100%);
+  box-shadow:
+    0 10px 22px -6px rgba(16, 185, 129, 0.5),
+    0 0 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 6px rgba(6, 95, 70, 0.32);
+}
+
+html.dark .dash-stat-glass-icon {
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+html.dark .dash-stat-glass-icon-blue {
+  box-shadow:
+    0 10px 24px -5px rgba(59, 130, 246, 0.55),
+    0 0 0 2.5px rgba(147, 197, 253, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.45);
+}
+
+html.dark .dash-stat-glass-icon-rose {
+  box-shadow:
+    0 10px 24px -5px rgba(244, 63, 94, 0.55),
+    0 0 0 2.5px rgba(253, 164, 175, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -3px 6px rgba(76, 5, 25, 0.45);
+}
+
+html.dark .dash-stat-glass-icon-sky {
+  box-shadow:
+    0 10px 24px -5px rgba(14, 165, 233, 0.55),
+    0 0 0 2.5px rgba(125, 211, 252, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -3px 6px rgba(8, 47, 73, 0.45);
+}
+
+html.dark .dash-stat-glass-icon-emerald {
+  box-shadow:
+    0 10px 24px -5px rgba(16, 185, 129, 0.55),
+    0 0 0 2.5px rgba(110, 231, 183, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -3px 6px rgba(2, 44, 34, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-stat-glass-icon,
+  .dash-stat-glass-icon .dash-stat-svg {
+    transition: none;
+  }
+  .stat-glass-card:hover .dash-stat-glass-icon,
+  .stat-glass-card:hover .dash-stat-glass-icon .dash-stat-svg {
+    transform: none;
+  }
+}
+
+/* ================= Modern Vibrant Glassy Daily Agenda Cards ================= */
+.daily-agenda-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.daily-agenda-grid.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .daily-agenda-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .daily-agenda-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+@keyframes dailyAgendaCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dailyVacantBeacon {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(244, 63, 94, 0);
+  }
+}
+
+.daily-agenda-glass-card {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 14px 32px -12px rgba(14, 116, 144, 0.16),
+    0 4px 12px -4px rgba(37, 99, 235, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  animation: dailyAgendaCardEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--daily-enter-delay, 0ms);
+}
+
+.daily-agenda-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.daily-agenda-glass-card::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -75%;
+  width: 55%;
+  height: 120%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.48) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.daily-agenda-glass-card:hover {
+  transform: translateY(-3px);
+  border-color: #ffffff;
+  box-shadow:
+    0 20px 38px -12px rgba(14, 165, 233, 0.26),
+    0 8px 18px -6px rgba(37, 99, 235, 0.14),
+    inset 0 1.5px 1px #ffffff;
+}
+
+.daily-agenda-glass-card:hover::after {
+  opacity: 0.9;
+  transform: translateX(310%) skewX(-20deg);
+}
+
+.daily-card-weekday {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(239, 246, 255, 0.84) 55%, rgba(224, 242, 254, 0.88) 100%);
+}
+
+.daily-card-saturday {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 232, 255, 0.84) 55%, rgba(233, 213, 255, 0.8) 100%);
+  border-color: rgba(233, 213, 255, 0.95);
+}
+
+.daily-card-sunday,
+.daily-card-holiday {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 228, 230, 0.84) 55%, rgba(254, 205, 211, 0.78) 100%);
+  border-color: rgba(254, 205, 211, 0.95);
+}
+
+.daily-card-today {
+  background: linear-gradient(145deg, rgba(240, 249, 255, 0.96) 0%, rgba(207, 250, 254, 0.9) 55%, rgba(186, 230, 253, 0.88) 100%);
+  border-color: rgba(56, 189, 248, 0.95);
+  box-shadow:
+    0 16px 34px -10px rgba(14, 165, 233, 0.34),
+    0 0 0 2px rgba(56, 189, 248, 0.32),
+    inset 0 1.5px 1px #ffffff;
+}
+
+/* Date Tile */
+.daily-date-tile {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.daily-date-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.48) 0%, transparent 58%);
+  pointer-events: none;
+}
+
+.daily-agenda-glass-card:hover .daily-date-tile {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.daily-date-tile-sky {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #4f46e5 100%);
+  box-shadow: 0 8px 18px -5px rgba(37, 99, 235, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.68);
+}
+
+.daily-date-tile-violet {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 52%, #7c3aed 100%);
+  box-shadow: 0 8px 18px -5px rgba(139, 92, 246, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.68);
+}
+
+.daily-date-tile-rose {
+  background: linear-gradient(135deg, #fb7185 0%, #f43f5e 52%, #e11d48 100%);
+  box-shadow: 0 8px 18px -5px rgba(244, 63, 94, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.68);
+}
+
+.daily-today-tag {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 10px -2px rgba(14, 165, 233, 0.45);
+}
+
+.daily-holiday-tag {
+  background: rgba(255, 241, 242, 0.92);
+  color: #be123c;
+  border: 1px solid rgba(253, 164, 175, 0.85);
+}
+
+/* Progress Ring & Bar */
+.daily-ring-track {
+  stroke: rgba(148, 163, 184, 0.25);
+}
+
+.daily-progress-track {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.daily-progress-fill.is-full {
+  background: linear-gradient(90deg, #10b981 0%, #14b8a6 100%);
+}
+
+.daily-progress-fill.is-partial {
+  background: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+}
+
+.daily-progress-fill.is-empty {
+  background: linear-gradient(90deg, #fb7185 0%, #f43f5e 100%);
+}
+
+/* Shift Glassy Rows */
+.daily-shift-glass-row {
+  position: relative;
+  min-height: 52px;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.daily-shift-glass-row.is-unassigned {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 241, 242, 0.86) 100%);
+  border-color: rgba(254, 205, 211, 0.9);
+}
+
+.daily-shift-glass-row.is-assigned {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 255, 0.82) 100%);
+  border-color: rgba(186, 230, 253, 0.9);
+}
+
+.daily-shift-glass-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px rgba(14, 165, 233, 0.25), inset 0 1px 0 #ffffff;
+  border-color: rgba(56, 189, 248, 0.85);
+}
+
+.daily-shift-glass-row.is-unassigned:hover {
+  box-shadow: 0 10px 20px -8px rgba(244, 63, 94, 0.28), inset 0 1px 0 #ffffff;
+  border-color: rgba(251, 113, 133, 0.95);
+}
+
+.daily-shift-glass-row:active {
+  transform: scale(0.985);
+}
+
+.daily-shift-chevron {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s ease;
+}
+
+.daily-shift-glass-row:hover .daily-shift-chevron {
+  transform: translateX(3px);
+  color: #0284c7;
+}
+
+.daily-shift-glass-row.is-unassigned:hover .daily-shift-chevron {
+  color: #e11d48;
+}
+
+/* Shift Icon Tiles */
+.daily-shift-icon-tile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.daily-shift-icon-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.5) 0%, transparent 58%);
+  pointer-events: none;
+}
+
+.daily-shift-icon-M {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #2563eb 100%);
+  box-shadow: 0 6px 14px -4px rgba(14, 165, 233, 0.45);
+}
+
+.daily-shift-icon-A {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 52%, #ea580c 100%);
+  box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.45);
+}
+
+.daily-shift-icon-N {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 55%, #4338ca 100%);
+  box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.48);
+}
+
+.daily-status-vacant {
+  background: rgba(255, 228, 230, 0.92);
+  color: #be123c;
+  border: 1px solid rgba(253, 164, 175, 0.85);
+}
+
+.daily-status-filled {
+  background: rgba(224, 242, 254, 0.92);
+  color: #0369a1;
+  border: 1px solid rgba(125, 211, 252, 0.85);
+}
+
+.daily-vacant-dot {
+  animation: dailyVacantBeacon 2.2s ease-in-out infinite;
+}
+
+.daily-empty-filter-note {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+}
+
+/* Dark Mode Parity */
+html.dark .daily-agenda-glass-card {
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.dark .daily-agenda-glass-card::before {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.08) 0%, transparent 55%);
+}
+
+html.dark .daily-card-weekday {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.9) 100%);
+}
+
+html.dark .daily-card-saturday {
+  background: linear-gradient(145deg, rgba(49, 27, 79, 0.72) 0%, rgba(15, 23, 42, 0.92) 100%);
+  border-color: rgba(167, 139, 250, 0.34);
+}
+
+html.dark .daily-card-sunday,
+html.dark .daily-card-holiday {
+  background: linear-gradient(145deg, rgba(76, 17, 42, 0.7) 0%, rgba(15, 23, 42, 0.92) 100%);
+  border-color: rgba(251, 113, 133, 0.36);
+}
+
+html.dark .daily-card-today {
+  background: linear-gradient(145deg, rgba(12, 74, 110, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 18px 36px rgba(2, 132, 199, 0.28), 0 0 0 1.5px rgba(56, 189, 248, 0.35);
+}
+
+html.dark .daily-holiday-tag {
+  background: rgba(136, 19, 55, 0.55);
+  color: #fecdd3;
+  border-color: rgba(251, 113, 133, 0.45);
+}
+
+html.dark .daily-ring-track {
+  stroke: rgba(148, 163, 184, 0.2);
+}
+
+html.dark .daily-progress-track {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+html.dark .daily-shift-glass-row {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(71, 85, 105, 0.6);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html.dark .daily-shift-glass-row.is-unassigned {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(76, 5, 25, 0.48) 100%);
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+html.dark .daily-shift-glass-row.is-assigned {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(12, 74, 110, 0.42) 100%);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+html.dark .daily-status-vacant {
+  background: rgba(136, 19, 55, 0.55);
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.45);
+}
+
+html.dark .daily-status-filled {
+  background: rgba(12, 74, 110, 0.55);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+html.dark .daily-empty-filter-note {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(100, 116, 139, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-agenda-glass-card,
+  .daily-vacant-dot {
+    animation: none;
+  }
+  .daily-agenda-glass-card,
+  .daily-agenda-glass-card::after,
+  .daily-date-tile,
+  .daily-shift-glass-row,
+  .daily-shift-chevron {
+    transition: none;
+  }
+  .daily-agenda-glass-card:hover,
+  .daily-agenda-glass-card:hover .daily-date-tile,
+  .daily-shift-glass-row:hover,
+  .daily-shift-glass-row:hover .daily-shift-chevron {
+    transform: none;
+  }
+}
+
+/* Admin Daily View Specific Shift Tints & Nurse Pills */
+.admin-daily-shift-box {
+  min-height: auto;
+}
+
+.admin-daily-shift-M.is-assigned {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 242, 254, 0.84) 100%);
+  border-color: rgba(125, 211, 252, 0.85);
+}
+
+.admin-daily-shift-A.is-assigned {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(254, 243, 199, 0.84) 100%);
+  border-color: rgba(252, 211, 77, 0.85);
+}
+
+.admin-daily-shift-N.is-assigned {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(237, 233, 254, 0.85) 100%);
+  border-color: rgba(196, 181, 253, 0.88);
+}
+
+.admin-daily-shift-A.is-assigned:hover {
+  border-color: rgba(245, 158, 11, 0.9);
+  box-shadow: 0 10px 20px -8px rgba(245, 158, 11, 0.28), inset 0 1px 0 #ffffff;
+}
+
+.admin-daily-shift-A.is-assigned:hover .daily-shift-chevron {
+  color: #d97706;
+}
+
+.admin-daily-shift-N.is-assigned:hover {
+  border-color: rgba(139, 92, 246, 0.9);
+  box-shadow: 0 10px 20px -8px rgba(139, 92, 246, 0.28), inset 0 1px 0 #ffffff;
+}
+
+.admin-daily-shift-N.is-assigned:hover .daily-shift-chevron {
+  color: #7c3aed;
+}
+
+.admin-daily-count-M {
+  background: rgba(224, 242, 254, 0.94);
+  color: #0369a1;
+  border: 1px solid rgba(125, 211, 252, 0.88);
+}
+
+.admin-daily-count-A {
+  background: rgba(254, 243, 199, 0.94);
+  color: #b45309;
+  border: 1px solid rgba(252, 211, 77, 0.88);
+}
+
+.admin-daily-count-N {
+  background: rgba(237, 233, 254, 0.94);
+  color: #6d28d9;
+  border: 1px solid rgba(196, 181, 253, 0.88);
+}
+
+.admin-daily-nurse-pill {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-daily-shift-box:hover .admin-daily-nurse-pill {
+  transform: translateY(-1px);
+}
+
+html.dark .admin-daily-shift-M.is-assigned {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(12, 74, 110, 0.45) 100%);
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+html.dark .admin-daily-shift-A.is-assigned {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(120, 53, 15, 0.42) 100%);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+html.dark .admin-daily-shift-N.is-assigned {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(76, 29, 149, 0.46) 100%);
+  border-color: rgba(167, 139, 250, 0.36);
+}
+
+html.dark .admin-daily-count-M {
+  background: rgba(12, 74, 110, 0.58);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.44);
+}
+
+html.dark .admin-daily-count-A {
+  background: rgba(120, 53, 15, 0.58);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.44);
+}
+
+html.dark .admin-daily-count-N {
+  background: rgba(76, 29, 149, 0.58);
+  color: #ddd6fe;
+  border-color: rgba(167, 139, 250, 0.44);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-daily-nurse-pill {
+    transition: none;
+  }
+  .admin-daily-shift-box:hover .admin-daily-nurse-pill {
+    transform: none;
+  }
+}
+
+/* ================= Modern Vibrant Glassy Summary Stats & Income Card ================= */
+.summary-stats-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(240, 249, 255, 0.84) 52%,
+    rgba(236, 253, 245, 0.86) 100%
+  );
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 18px 42px -12px rgba(14, 165, 233, 0.16),
+    0 6px 16px -4px rgba(16, 185, 129, 0.1),
+    inset 0 1.5px 1px #ffffff;
+}
+
+.summary-stats-icon-orb {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 46%, #10b981 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 22px -6px rgba(14, 165, 233, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.78);
+}
+
+.summary-stats-icon-orb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.summary-kpi-glass {
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+}
+
+.summary-kpi-blue {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(219, 234, 254, 0.86) 100%);
+  border-color: rgba(147, 197, 253, 0.85);
+}
+
+.summary-kpi-teal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(204, 251, 241, 0.88) 100%);
+  border-color: rgba(94, 234, 212, 0.88);
+}
+
+.summary-glass-table-wrap {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 10px 26px -12px rgba(15, 23, 42, 0.12);
+}
+
+.summary-glass-thead {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.86) 100%);
+  border-bottom: 1.5px solid rgba(203, 213, 225, 0.75);
+}
+
+.summary-glass-row {
+  background: rgba(255, 255, 255, 0.45);
+  transition: background-color 0.15s ease;
+}
+
+.summary-glass-row:nth-child(even) {
+  background: rgba(248, 250, 252, 0.65);
+}
+
+.summary-glass-row:hover {
+  background: rgba(224, 242, 254, 0.58);
+}
+
+.summary-nurse-num-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-nurse-num-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, transparent 58%);
+  pointer-events: none;
+}
+
+.summary-glass-tfoot {
+  background: linear-gradient(180deg, rgba(240, 249, 255, 0.92) 0%, rgba(236, 253, 245, 0.9) 100%);
+  border-top: 2px solid rgba(125, 211, 252, 0.75);
+}
+
+/* Dark Mode Parity */
+html.dark .summary-stats-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(12, 74, 110, 0.42) 55%,
+    rgba(6, 78, 59, 0.36) 100%
+  );
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.dark .summary-kpi-blue {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(30, 58, 138, 0.52) 100%);
+  border-color: rgba(96, 165, 250, 0.38);
+}
+
+html.dark .summary-kpi-teal {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(19, 78, 74, 0.55) 100%);
+  border-color: rgba(45, 212, 191, 0.38);
+}
+
+html.dark .summary-glass-table-wrap {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(71, 85, 105, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 28px rgba(0, 0, 0, 0.36);
+}
+
+html.dark .summary-glass-thead {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.92) 100%);
+  border-bottom-color: rgba(71, 85, 105, 0.75);
+}
+
+html.dark .summary-glass-row {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+html.dark .summary-glass-row:nth-child(even) {
+  background: rgba(30, 41, 59, 0.36);
+}
+
+html.dark .summary-glass-row:hover {
+  background: rgba(14, 116, 144, 0.25);
+}
+
+html.dark .summary-glass-tfoot {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(19, 78, 74, 0.45) 100%);
+  border-top-color: rgba(56, 189, 248, 0.4);
+}
+
+
+
+
+
+
+
