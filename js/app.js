@@ -2499,6 +2499,9 @@ function renderAdminView() {
   if (autoSchedBtn) {
     autoSchedBtn.classList.remove('hidden');
   }
+  if (typeof updateAdminTimeFormButton === 'function') {
+    updateAdminTimeFormButton();
+  }
   if (typeof renderAutoScheduleBanner === 'function') {
     renderAutoScheduleBanner();
   }
@@ -3467,6 +3470,7 @@ function saveCellEditor() {
   renderPublicDashboard();
   if (typeof renderMatrix === 'function') renderMatrix();
   if (typeof renderAdminView === 'function' && activeView === 'admin') renderAdminView();
+  if (typeof updateAdminTimeFormButton === 'function') updateAdminTimeFormButton();
   if (typeof renderExcelView === 'function') renderExcelView('userExcelViewContent');
   if (typeof updatePendingShiftBadgeUI === 'function') updatePendingShiftBadgeUI();
 
@@ -3487,6 +3491,7 @@ function clearCellShifts() {
   renderPublicDashboard();
   if (typeof renderMatrix === 'function') renderMatrix();
   if (typeof renderAdminView === 'function' && activeView === 'admin') renderAdminView();
+  if (typeof updateAdminTimeFormButton === 'function') updateAdminTimeFormButton();
   if (typeof renderExcelView === 'function') renderExcelView('userExcelViewContent');
   if (typeof updatePendingShiftBadgeUI === 'function') updatePendingShiftBadgeUI();
 
@@ -4592,7 +4597,6 @@ async function confirmOptimization() {
   }
 
   window.pendingOptimizedRoster = null;
-  triggerFireworks(1800);
   closeActionProgress(450);
 
   renderAdminView();
@@ -5968,7 +5972,6 @@ window.executeFastClaim = async function (day, shift, btnElement) {
 
     if (error) throw error;
 
-    triggerFireworks(1800);
     window.showToast?.(`⚡ CF เวรวันที่ ${day} สำเร็จ!`);
     await window.fetchRosterFromSheet(false);
     renderFastClaimList();
@@ -6831,7 +6834,7 @@ async function executeScheduledAutoOptimize(sched) {
 
     if (year === currentYear && month === currentMonth) {
       monthState = targetState;
-      lastKnownRosterHash = JSON.stringify(targetState.roster || {});
+      lastKnownRosterHash = `${targetState.isConfirmed ? 1 : 0}|${JSON.stringify(targetState.roster || {})}`;
       saveMonthState();
       renderPublicDashboard();
       if (activeView === 'personal') renderNurseCalendar();
@@ -6842,7 +6845,6 @@ async function executeScheduledAutoOptimize(sched) {
       renderAutoScheduleBanner();
     }
 
-    triggerFireworks(2200);
     window.showToast?.(
       `✅ จัดเวร ${THAI_MONTHS[month]} สำเร็จ (${result.participatingCount} ท่าน / ${result.assignedShiftsCount} เวร)`,
       4500
@@ -6870,4 +6872,377 @@ window.tickAutoScheduleChecker = function () {
       executeScheduledAutoOptimize(sched);
     }
   });
+};
+
+// =========================================================================
+// 📝 ใบบันทึกเวลาปฏิบัติงานพยาบาล โรงงานน้ำตาลมิตรภูเวียง (แทรก Col 6 ปฏิบัติหน้าที่แทน)
+// =========================================================================
+const TIME_FORM_MONTHS_SHORT = [
+  'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+  'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
+];
+
+function getScheduleCompletenessStats() {
+  const daysCount = getDaysCount(currentYear, currentMonth);
+  const dayShiftIndex = (typeof buildDayShiftIndex === 'function') ? buildDayShiftIndex() : {};
+  let totalRequired = 0;
+  let coveredCount = 0;
+
+  for (let d = 1; d <= daysCount; d++) {
+    const activeShifts = (typeof getActiveShiftsForDay === 'function')
+      ? getActiveShiftsForDay(d)
+      : (shiftMode === 2 ? ['M', 'A'] : ['M', 'A', 'N']);
+    const bucket = dayShiftIndex[d];
+    for (let i = 0; i < activeShifts.length; i++) {
+      totalRequired++;
+      const s = activeShifts[i];
+      if (bucket && bucket[s] && bucket[s].length > 0) {
+        coveredCount++;
+      }
+    }
+  }
+
+  return {
+    totalRequired,
+    coveredCount,
+    vacantCount: Math.max(0, totalRequired - coveredCount),
+    isComplete: totalRequired > 0 && coveredCount === totalRequired
+  };
+}
+
+function updateAdminTimeFormButton() {
+  const btn = document.getElementById('adminTimeFormBtn');
+  if (!btn) return;
+  const stats = getScheduleCompletenessStats();
+  const isConfirmed = Boolean(monthState && monthState.isConfirmed);
+
+  btn.classList.remove('hidden');
+  btn.title = stats.isComplete
+    ? 'จัดตารางเวรครบทุกกะแล้ว — คลิกเพื่อสร้างแบบฟอร์มใบบันทึกเวลา (A4 / Excel)'
+    : (isConfirmed
+      ? 'ยืนยันตารางเวรแล้ว — คลิกเพื่อสร้างแบบฟอร์มใบบันทึกเวลา (A4 / Excel)'
+      : 'สร้างแบบฟอร์มใบบันทึกเวลาปฏิบัติงานพยาบาล (A4 / Excel)');
+}
+window.updateAdminTimeFormButton = updateAdminTimeFormButton;
+
+function formatNurseNameForTimeForm(name, stripPrefix) {
+  const raw = String(name || '').trim();
+  if (!stripPrefix) return raw;
+  return raw.replace(/^(น\.ส\.|นางสาว|นาย|นาง|พว\.|ทพ\.|นพ\.)\s*/i, '').trim();
+}
+
+function buildTimeRecordFormData() {
+  const daysCount = getDaysCount(currentYear, currentMonth);
+  const monthFull = THAI_MONTHS[currentMonth] || '';
+  const monthShort = TIME_FORM_MONTHS_SHORT[currentMonth] || monthFull;
+  const yearBE = currentYear + 543;
+  const shortYearBE = String(yearBE).slice(-2);
+  const dayShiftIndex = (typeof buildDayShiftIndex === 'function') ? buildDayShiftIndex() : {};
+
+  const stripPrefix = Boolean(document.getElementById('timeFormStripPrefixChk')?.checked);
+  const fillStdTime = Boolean(document.getElementById('timeFormFillStdTimeChk')?.checked);
+
+  const shiftDefs = [
+    { key: 'M', label: 'เช้า', stdIn: '08.30', stdOut: '16.30' },
+    { key: 'A', label: 'บ่าย', stdIn: '16.30', stdOut: '00.30' },
+    { key: 'N', label: 'ดึก', stdIn: '00.30', stdOut: '08.30' }
+  ];
+
+  const rows = [];
+  for (let d = 1; d <= daysCount; d++) {
+    const activeShifts = (typeof getActiveShiftsForDay === 'function')
+      ? getActiveShiftsForDay(d)
+      : (shiftMode === 2 ? ['M', 'A'] : ['M', 'A', 'N']);
+    const bucket = dayShiftIndex[d];
+
+    shiftDefs.forEach((sDef, idx) => {
+      const isShiftActive = activeShifts.includes(sDef.key);
+      const assignedNurses = (isShiftActive && bucket && bucket[sDef.key]) ? bucket[sDef.key] : [];
+      const namesList = assignedNurses.map(n => formatNurseNameForTimeForm(n.name, stripPrefix)).filter(Boolean);
+      const hasNames = namesList.length > 0;
+
+      rows.push({
+        day: d,
+        isFirstRowOfDay: idx === 0,
+        isLastRowOfDay: idx === shiftDefs.length - 1,
+        dateText: idx === 0 ? `${d} ${monthShort} ${shortYearBE}` : '',
+        shiftLabel: sDef.label,
+        timeIn: (fillStdTime && hasNames) ? sDef.stdIn : '',
+        timeOut: (fillStdTime && hasNames) ? sDef.stdOut : '',
+        nurseNames: namesList,
+        substituteName: '',
+        signature: '',
+        note: ''
+      });
+    });
+  }
+
+  return {
+    title: 'ใบบันทึกเวลาปฏิบัติงานพยาบาล โรงงานน้ำตาลมิตรภูเวียง',
+    monthFull,
+    monthShort,
+    yearBE,
+    rows
+  };
+}
+
+function escapeHtmlSafe(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderTimeRecordFormPreview() {
+  const container = document.getElementById('timeRecordFormSheetContainer');
+  if (!container) return;
+
+  const form = buildTimeRecordFormData();
+  const stats = getScheduleCompletenessStats();
+  const badge = document.getElementById('timeFormCompletionBadge');
+  if (badge) {
+    if (stats.isComplete) {
+      badge.textContent = `จัดเวรครบ ${stats.coveredCount}/${stats.totalRequired} กะ`;
+      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-700/60';
+    } else {
+      badge.textContent = `จัดแล้ว ${stats.coveredCount}/${stats.totalRequired} กะ (ว่าง ${stats.vacantCount})`;
+      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300/80 dark:border-amber-700/60';
+    }
+  }
+
+  const rowsHtml = form.rows.map(r => {
+    const namesHtml = r.nurseNames.map(nm => escapeHtmlSafe(nm)).join('<br>');
+    return `
+      <tr class="${r.isLastRowOfDay ? 'trf-day-end' : ''}">
+        <td class="trf-col-date">${escapeHtmlSafe(r.dateText)}</td>
+        <td class="trf-col-shift">${escapeHtmlSafe(r.shiftLabel)}</td>
+        <td class="trf-col-time">${escapeHtmlSafe(r.timeIn)}</td>
+        <td class="trf-col-time">${escapeHtmlSafe(r.timeOut)}</td>
+        <td class="trf-col-name">${namesHtml}</td>
+        <td class="trf-col-sub"></td>
+        <td class="trf-col-sign"></td>
+        <td class="trf-col-note"></td>
+      </tr>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="trf-title">${escapeHtmlSafe(form.title)}</div>
+    <div class="trf-subtitle">
+      ประจำเดือน<span class="trf-dotted-fill">${escapeHtmlSafe(form.monthFull)}</span>พ.ศ.<span class="trf-dotted-fill trf-dotted-year">${form.yearBE}</span>
+    </div>
+    <table class="trf-table">
+      <thead>
+        <tr>
+          <th class="trf-col-date">วัน/เดือน/ปี</th>
+          <th class="trf-col-shift">กะ<br>ทำงาน</th>
+          <th class="trf-col-time">เวลาเข้า</th>
+          <th class="trf-col-time">เวลาออก</th>
+          <th class="trf-col-name">ชื่อ-นามสกุล</th>
+          <th class="trf-col-sub">ชื่อ-นามสกุล<br>(ปฏิบัติหน้าที่แทน)</th>
+          <th class="trf-col-sign">ลงชื่อเข้าเวร</th>
+          <th class="trf-col-note">หมายเหตุ</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+      </tbody>
+    </table>
+  `;
+}
+window.renderTimeRecordFormPreview = renderTimeRecordFormPreview;
+
+window.openTimeRecordFormModal = function () {
+  renderTimeRecordFormPreview();
+  document.getElementById('timeRecordFormModal')?.classList.remove('hidden');
+};
+
+window.closeTimeRecordFormModal = function () {
+  document.getElementById('timeRecordFormModal')?.classList.add('hidden');
+};
+
+window.printTimeRecordForm = function () {
+  renderTimeRecordFormPreview();
+
+  let pageOverride = document.getElementById('timeFormPrintPageOverride');
+  if (!pageOverride) {
+    pageOverride = document.createElement('style');
+    pageOverride.id = 'timeFormPrintPageOverride';
+    pageOverride.textContent = '@media print { @page { size: A4 portrait; margin: 7mm 8mm; } }';
+    document.head.appendChild(pageOverride);
+  }
+
+  document.body.classList.add('printing-time-form');
+  const cleanup = () => {
+    document.body.classList.remove('printing-time-form');
+    if (pageOverride && pageOverride.parentNode) {
+      pageOverride.parentNode.removeChild(pageOverride);
+    }
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+
+  setTimeout(() => {
+    window.print();
+  }, 60);
+};
+
+window.exportTimeRecordFormExcel = async function () {
+  if (typeof ExcelJS === 'undefined') {
+    window.showToast?.('⏳ กำลังโหลดเครื่องมือสร้างไฟล์ Excel...');
+    try {
+      await ensureExcelJS();
+    } catch (err) {
+      window.showToast?.('❌ โหลด Excel ไม่สำเร็จ กรุณาลองอีกครั้ง');
+      return;
+    }
+  }
+  if (typeof ExcelJS === 'undefined') {
+    window.showToast?.('❌ โหลด Excel ไม่สำเร็จ กรุณาลองอีกครั้ง');
+    return;
+  }
+
+  try {
+    const form = buildTimeRecordFormData();
+    const FONT_NAME = 'Tahoma';
+    const wb = new ExcelJS.Workbook();
+    wb.creator = 'ระบบตารางเวรพยาบาล';
+    wb.created = new Date();
+
+    const ws = wb.addWorksheet(`ใบบันทึกเวลา ${form.monthShort} ${String(form.yearBE).slice(-2)}`, {
+      views: [{ showGridLines: false }],
+      pageSetup: {
+        paperSize: 9, // A4
+        orientation: 'portrait',
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 0,
+        printTitlesRow: '1:4',
+        margins: { left: 0.3, right: 0.3, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 }
+      }
+    });
+
+    // 8 Columns matching form layout + inserted Col 6
+    const colWidths = [12, 8.5, 9.5, 9.5, 25, 25, 18, 18];
+    colWidths.forEach((w, idx) => {
+      ws.getColumn(idx + 1).width = w;
+    });
+
+    // Row 1: Title
+    ws.mergeCells(1, 1, 1, 8);
+    const titleCell = ws.getCell(1, 1);
+    titleCell.value = form.title;
+    titleCell.font = { name: FONT_NAME, size: 14, bold: true, color: { argb: 'FF000000' } };
+    titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    ws.getRow(1).height = 28;
+
+    // Row 2: Subtitle
+    ws.mergeCells(2, 1, 2, 8);
+    const subCell = ws.getCell(2, 1);
+    subCell.value = `ประจำเดือน     ${form.monthFull}     พ.ศ.     ${form.yearBE}`;
+    subCell.font = { name: FONT_NAME, size: 11, bold: true, color: { argb: 'FF000000' } };
+    subCell.alignment = { vertical: 'middle', horizontal: 'center' };
+    ws.getRow(2).height = 22;
+
+    // Row 3: Thin spacer
+    ws.getRow(3).height = 6;
+
+    // Row 4: Table Header (8 Columns)
+    const headers = [
+      'วัน/เดือน/ปี',
+      'กะ\nทำงาน',
+      'เวลาเข้า',
+      'เวลาออก',
+      'ชื่อ-นามสกุล',
+      'ชื่อ-นามสกุล\n(ปฏิบัติหน้าที่แทน)',
+      'ลงชื่อเข้าเวร',
+      'หมายเหตุ'
+    ];
+    const headerRow = ws.getRow(4);
+    headerRow.height = 34;
+
+    const thinBlackBorder = {
+      top: { style: 'thin', color: { argb: 'FF000000' } },
+      left: { style: 'thin', color: { argb: 'FF000000' } },
+      bottom: { style: 'thin', color: { argb: 'FF000000' } },
+      right: { style: 'thin', color: { argb: 'FF000000' } }
+    };
+    const headerBorder = {
+      top: { style: 'medium', color: { argb: 'FF000000' } },
+      left: { style: 'thin', color: { argb: 'FF000000' } },
+      bottom: { style: 'medium', color: { argb: 'FF000000' } },
+      right: { style: 'thin', color: { argb: 'FF000000' } }
+    };
+
+    headers.forEach((hText, idx) => {
+      const c = headerRow.getCell(idx + 1);
+      c.value = hText;
+      c.font = { name: FONT_NAME, size: 10, bold: true, color: { argb: 'FF000000' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+      c.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+      c.border = {
+        ...headerBorder,
+        left: { style: idx === 0 ? 'medium' : 'thin', color: { argb: 'FF000000' } },
+        right: { style: idx === 7 ? 'medium' : 'thin', color: { argb: 'FF000000' } }
+      };
+    });
+
+    // Data Rows (3 rows per day: เช้า, บ่าย, ดึก)
+    form.rows.forEach((r, rIdx) => {
+      const excelRowNum = 5 + rIdx;
+      const row = ws.getRow(excelRowNum);
+      const lineCount = Math.max(1, r.nurseNames.length);
+      row.height = Math.max(21, lineCount * 15.5 + 5);
+
+      const vals = [
+        r.dateText,
+        r.shiftLabel,
+        r.timeIn,
+        r.timeOut,
+        r.nurseNames.join('\n'),
+        '',
+        '',
+        ''
+      ];
+
+      vals.forEach((val, cIdx) => {
+        const cell = row.getCell(cIdx + 1);
+        cell.value = val;
+        cell.font = {
+          name: FONT_NAME,
+          size: 9.5,
+          bold: cIdx <= 1,
+          color: { argb: 'FF000000' }
+        };
+        cell.alignment = {
+          vertical: 'middle',
+          horizontal: cIdx <= 3 ? 'center' : 'left',
+          wrapText: true
+        };
+        cell.border = {
+          ...thinBlackBorder,
+          left: { style: cIdx === 0 ? 'medium' : 'thin', color: { argb: 'FF000000' } },
+          right: { style: cIdx === 7 ? 'medium' : 'thin', color: { argb: 'FF000000' } },
+          bottom: { style: r.isLastRowOfDay ? 'medium' : 'thin', color: { argb: 'FF000000' } }
+        };
+      });
+    });
+
+    const buffer = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ใบบันทึกเวลาปฏิบัติงานพยาบาล_${form.monthFull}_${form.yearBE}.xlsx`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    window.showToast?.('✅ ดาวน์โหลดแบบฟอร์ม Excel สำเร็จ');
+  } catch (err) {
+    console.error('Export Time Record Form Excel error:', err);
+    alert('เกิดข้อผิดพลาดในการสร้างไฟล์ Excel: ' + err.message);
+  }
 };

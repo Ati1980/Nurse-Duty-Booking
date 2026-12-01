@@ -777,6 +777,12 @@
                 <span>📊</span>
                 <span>ส่งออก Excel</span>
               </button>
+              <button id="adminTimeFormBtn" type="button" onclick="openTimeRecordFormModal()"
+                class="btn-glass-primary h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                title="สร้างแบบฟอร์มใบบันทึกเวลาปฏิบัติงานพยาบาล (A4 / Excel)">
+                <span>📝</span>
+                <span>สร้างแบบฟอร์มบันทึกเวลา</span>
+              </button>
               <button id="resetMonthBtn" type="button" onclick="handleResetMonth()"
                 class="btn-glass-soft-rose h-9 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                 <span>🗑️</span>
@@ -2194,6 +2200,82 @@
           class="flex-1 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-xl text-xs font-black shadow-md transition cursor-pointer">
           ✓ นำไปใช้งาน
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: สร้างแบบฟอร์มใบบันทึกเวลาปฏิบัติงานพยาบาล (ตามแบบฟอร์มโรงงานน้ำตาลมิตรภูเวียง) -->
+  <div id="timeRecordFormModal"
+    class="fixed inset-0 bg-slate-950/70 z-50 flex items-end sm:items-center justify-center hidden p-0 sm:p-4">
+    <div
+      class="time-form-modal-shell glass-modal modal-sheet-panel rounded-t-3xl sm:rounded-3xl max-w-6xl w-full max-h-[94vh] flex flex-col border border-white/80 dark:border-slate-700 shadow-2xl bg-white/95 dark:bg-slate-900/95 overflow-hidden">
+      <div class="time-form-modal-chrome w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto mt-3 mb-1 sm:hidden shrink-0"></div>
+
+      <!-- Modal Header & Actions -->
+      <div class="time-form-modal-chrome flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-slate-200/80 dark:border-slate-800 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl shadow-md shrink-0">
+            📝
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white font-heading truncate">
+                ใบบันทึกเวลาปฏิบัติงานพยาบาล โรงงานน้ำตาลมิตรภูเวียง
+              </h3>
+              <span id="timeFormCompletionBadge"
+                class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-700/60">
+                พร้อมพิมพ์
+              </span>
+            </div>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              แทรกคอลัมน์ 6 “ชื่อ-นามสกุล (ปฏิบัติหน้าที่แทน)” เรียบร้อย • รองรับพิมพ์ A4 และดาวน์โหลด Excel
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap justify-end shrink-0">
+          <button type="button" onclick="printTimeRecordForm()"
+            class="btn-glass-primary h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <span>🖨️</span>
+            <span>พิมพ์ / PDF (A4)</span>
+          </button>
+          <button type="button" onclick="exportTimeRecordFormExcel()"
+            class="btn-glass-emerald h-9 px-3.5 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <span>📥</span>
+            <span>ดาวน์โหลด Excel</span>
+          </button>
+          <button type="button" onclick="closeTimeRecordFormModal()"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-300 flex items-center justify-center font-bold transition cursor-pointer"
+            title="ปิดหน้าต่าง">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Options Bar -->
+      <div class="time-form-modal-chrome px-4 sm:px-6 py-2.5 bg-slate-50/90 dark:bg-slate-800/60 border-b border-slate-200/75 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <input type="checkbox" id="timeFormStripPrefixChk" onchange="renderTimeRecordFormPreview()"
+              class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+            <span>ซ่อนคำนำหน้าชื่อ (น.ส. / นาย)</span>
+          </label>
+          <label class="inline-flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <input type="checkbox" id="timeFormFillStdTimeChk" onchange="renderTimeRecordFormPreview()"
+              class="w-4 h-4 rounded accent-sky-600 cursor-pointer">
+            <span>เติมเวลาเวรมาตรฐานอัตโนมัติ (ถ้าไม่ติ๊กจะเว้นว่างไว้เซ็นเขียนจริง)</span>
+          </label>
+        </div>
+        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          8 คอลัมน์: วัน/เดือน/ปี • กะทำงาน • เวลาเข้า • เวลาออก • ชื่อ-นามสกุล • ชื่อ-นามสกุล (ปฏิบัติหน้าที่แทน) • ลงชื่อเข้าเวร • หมายเหตุ
+        </span>
+      </div>
+
+      <!-- Scrollable Paper Preview -->
+      <div class="flex-1 overflow-y-auto p-3 sm:p-6 bg-slate-200/75 dark:bg-slate-950/70">
+        <div id="timeRecordFormPrintArea" class="time-record-paper mx-auto bg-white text-slate-950 shadow-xl">
+          <div id="timeRecordFormSheetContainer"></div>
+        </div>
       </div>
     </div>
   </div>
