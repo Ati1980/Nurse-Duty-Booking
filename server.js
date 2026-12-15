@@ -223,6 +223,13 @@ app.post('/api/auto-schedules/:year/:month/complete', (req, res) => {
   res.json({ status: 'success', schedule: item });
 });
 
+app.get('/favicon.ico', (req, res) => {
+  const favPath = path.join(ROOT_DIR, 'public', 'favicon.svg');
+  const sent = sendFastTextAsset(req, res, favPath, '.svg', 'public, max-age=86400');
+  if (sent !== null) return sent;
+  res.status(204).end();
+});
+
 // Fast compressed static serving with ETag + smart caching
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
