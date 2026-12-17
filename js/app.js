@@ -41,13 +41,17 @@ const DEFAULT_NURSES = [
   { id: "6100021", num: 6, name: "น.ส.ประทุมวัน ชัยยันต์", pin: "1979", order: 6, color: "#2563eb", textColor: "#ffffff", bgSoft: "#dbeafe", border: "#93c5fd" },
   { id: "6100057", num: 7, name: "น.ส.วิชชุดา ศรีหลง", pin: "7824", order: 7, color: "#eab308", textColor: "#713f12", bgSoft: "#fef9c3", border: "#fde047" },
   { id: "6100063", num: 8, name: "น.ส.อังสุมาลี เพียอามาตย์", pin: "1119", order: 8, color: "#1e3a8a", textColor: "#ffffff", bgSoft: "#e0e7ff", border: "#a5b4fc" },
-  { id: "6100067", num: 10, name: "น.ส.สุชาวดี คำอู", pin: "9689", order: 9, color: "#06b6d4", textColor: "#ffffff", bgSoft: "#cffafe", border: "#67e8f9" },
-  { id: "6100068", num: 11, name: "น.ส.ภัทราภรณ์ หล้าหนองเรือ", pin: "1234", order: 10, color: "#f97316", textColor: "#ffffff", bgSoft: "#ffedd5", border: "#fdba74" },
-  { id: "6100070", num: 12, name: "น.ส.ปวีณ์ริศา อินทรพิมพ์", pin: "1997", order: 11, color: "#d97706", textColor: "#ffffff", bgSoft: "#fef3c7", border: "#fcd34d" },
-  { id: "6100074", num: 13, name: "น.ส.วริศรา ศรีใส", pin: "1010", order: 12, color: "#8b5cf6", textColor: "#ffffff", bgSoft: "#ede9fe", border: "#c4b5fd" },
-  { id: "6100076", num: 14, name: "น.ส.วิไลจิตร กุลทวง", pin: "0302", order: 13, color: "#15803d", textColor: "#ffffff", bgSoft: "#dcfce7", border: "#86efac" },
-  { id: "6100075", num: 15, name: "น.ส.สิริณญา วิเศษวุธ", pin: "0410", order: 14, color: "#84cc16", textColor: "#1f2937", bgSoft: "#ecfccb", border: "#bef264" }
+  { id: "6100067", num: 9, name: "น.ส.สุชาวดี คำอู", pin: "9689", order: 9, color: "#06b6d4", textColor: "#ffffff", bgSoft: "rgba(6, 182, 212, 0.15)", border: "rgba(6, 182, 212, 0.35)" },
+  { id: "6100068", num: 10, name: "น.ส.ภัทราภรณ์ หล้าหนองเรือ", pin: "1234", order: 10, color: "#f97316", textColor: "#ffffff", bgSoft: "rgba(249, 115, 22, 0.15)", border: "rgba(249, 115, 22, 0.35)" },
+  { id: "6100070", num: 11, name: "น.ส.ปวีณ์ริศา อินทรพิมพ์", pin: "1997", order: 11, color: "#d97706", textColor: "#ffffff", bgSoft: "rgba(217, 119, 6, 0.15)", border: "rgba(217, 119, 6, 0.35)" },
+  { id: "6100076", num: 12, name: "น.ส.วิไลจิตร กุลทวง", pin: "0302", order: 12, color: "#15803d", textColor: "#ffffff", bgSoft: "rgba(21, 128, 61, 0.15)", border: "rgba(21, 128, 61, 0.35)" },
+  { id: "6100075", num: 13, name: "น.ส.สิริณญา วิเศษวุธ", pin: "0410", order: 13, color: "#84cc16", textColor: "#1f2937", bgSoft: "rgba(132, 204, 22, 0.15)", border: "rgba(132, 204, 22, 0.35)" },
+  { id: "7000001", num: 14, name: "น.ส.สิริกาญจน์ ภัทรศิริพันธ์", pin: "0000", order: 14, color: "#EC4899", textColor: "#ffffff", bgSoft: "rgba(236, 72, 153, 0.15)", border: "rgba(236, 72, 153, 0.35)" },
+  { id: "7000002", num: 15, name: "น.ส.อักษรทิพย์ ชัยบุตร", pin: "0000", order: 15, color: "#0D9488", textColor: "#ffffff", bgSoft: "rgba(13, 148, 136, 0.15)", border: "rgba(13, 148, 136, 0.35)" },
+  { id: "7000003", num: 16, name: "น.ส.พิชณ์สินี ศักดิ์เสือ", pin: "0000", order: 16, color: "#4F46E5", textColor: "#ffffff", bgSoft: "rgba(79, 70, 229, 0.15)", border: "rgba(79, 70, 229, 0.35)" },
+  { id: "7000004", num: 17, name: "นายกันตภณ พันธ์ภักดี", pin: "0000", order: 17, color: "#10B981", textColor: "#ffffff", bgSoft: "rgba(16, 185, 129, 0.15)", border: "rgba(16, 185, 129, 0.35)" }
 ];
+const LEGACY_REMOVED_NURSE_IDS = new Set(["6100074"]);
 
 let NURSES = [];
 
@@ -180,7 +184,7 @@ window.fetchNursesFromCloud = async function (forceRender = false) {
         const cloudMatch = cloudMap.get(lid);
         const defaultMatch = defaultMap.get(lid);
 
-        if (!cloudMatch && !defaultMatch) {
+        if (!cloudMatch && !defaultMatch && !LEGACY_REMOVED_NURSE_IDS.has(lid)) {
           toMigrate.push(localNurse);
         } else if (cloudMatch && defaultMatch) {
           const localEdited = (
@@ -1471,6 +1475,21 @@ window.handleAdminChangePassword = function (e) {
   return true;
 };
 
+window.toggleNursePinVisibility = function (inputId, btnEl) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const showText = input.type === 'password';
+  input.type = showText ? 'text' : 'password';
+  const btn = btnEl || document.querySelector(`[data-pin-toggle="${inputId}"]`);
+  if (btn) {
+    btn.querySelector('.eye-open')?.classList.toggle('hidden', showText);
+    btn.querySelector('.eye-closed')?.classList.toggle('hidden', !showText);
+    btn.classList.toggle('text-sky-600', showText);
+    btn.classList.toggle('dark:text-sky-400', showText);
+    btn.classList.toggle('text-slate-400', !showText);
+  }
+};
+
 window.openNurseChangePasswordModal = function () {
   if (!currentUser || currentUser.role !== 'nurse') {
     alert('กรุณาเข้าสู่ระบบในฐานะพยาบาลก่อนเปลี่ยนรหัสผ่าน (PIN)');
@@ -1482,9 +1501,20 @@ window.openNurseChangePasswordModal = function () {
   const subTitle = document.getElementById('nurseChangePinSubTitle');
   if (subTitle && nurse) subTitle.innerText = `สำหรับคุณ ${nurse.name} (รหัส ${nurse.id})`;
 
-  document.getElementById('nurseCurrentPin').value = '';
-  document.getElementById('nurseNewPin').value = '';
-  document.getElementById('nurseConfirmPin').value = '';
+  ['nurseCurrentPin', 'nurseNewPin', 'nurseConfirmPin'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) {
+      input.value = '';
+      input.type = 'password';
+    }
+    const btn = document.querySelector(`[data-pin-toggle="${id}"]`);
+    if (btn) {
+      btn.querySelector('.eye-open')?.classList.remove('hidden');
+      btn.querySelector('.eye-closed')?.classList.add('hidden');
+      btn.classList.remove('text-sky-600', 'dark:text-sky-400');
+      btn.classList.add('text-slate-400');
+    }
+  });
   const errorMsg = document.getElementById('nursePasswordErrorMsg');
   if (errorMsg) errorMsg.classList.add('hidden');
   modal.classList.remove('hidden');
