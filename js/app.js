@@ -74,16 +74,34 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+const FEMALE_NURSE_AVATAR_URL = '/assets/aistudio/nurse_avatar.png';
+const MALE_NURSE_AVATAR_URL = '/src/assets/images/male_nurse_avatar_1797511123116.jpg';
+
+function getNurseAvatarUrl(nurseOrName) {
+  const rawName = (typeof nurseOrName === 'string'
+    ? nurseOrName
+    : (nurseOrName && nurseOrName.name ? nurseOrName.name : '')
+  ).trim();
+  if (/^(?:นางสาว|น\.ส\.?)/.test(rawName)) {
+    return FEMALE_NURSE_AVATAR_URL;
+  }
+  if (/^นาย/.test(rawName)) {
+    return MALE_NURSE_AVATAR_URL;
+  }
+  return FEMALE_NURSE_AVATAR_URL;
+}
+
 function renderNurseProfileAvatar(nurse, sizeClass = 'w-9 h-9', showNumBadge = true) {
   const color = (nurse && nurse.color) ? nurse.color : '#2563eb';
   const textColor = (nurse && nurse.textColor) ? nurse.textColor : '#ffffff';
   const num = (nurse && nurse.num !== undefined) ? nurse.num : '';
   const name = (nurse && nurse.name) ? nurse.name : 'พยาบาล';
+  const avatarUrl = getNurseAvatarUrl(nurse);
   return `
     <span class="relative inline-flex items-center justify-center ${sizeClass} rounded-full shrink-0 transition-transform"
       style="background-color: ${color}; border: 2px solid #ffffff; box-shadow: 0 0 0 2px ${color}, 0 3px 8px ${hexToRgba(color, 0.35)};"
       title="${name}${num ? ` (หมายเลข ${num})` : ''}">
-      <img src="/assets/aistudio/nurse_avatar.png" alt="${name}" class="w-full h-full object-cover rounded-full" />
+      <img src="${avatarUrl}" alt="${name}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full" />
       ${showNumBadge && num !== '' ? `<span class="absolute -bottom-1 -right-1 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-black flex items-center justify-center border border-white shadow-xs" style="background-color: ${color}; color: ${textColor};">${num}</span>` : ''}
     </span>
   `;
@@ -892,6 +910,8 @@ window.selectNurseForLogin = function (nurseId) {
     avatarRing.style.backgroundColor = nurseColor;
     avatarRing.style.border = '2px solid #ffffff';
     avatarRing.style.boxShadow = `0 0 0 2px ${nurseColor}, 0 3px 8px ${hexToRgba(nurseColor, 0.35)}`;
+    const avatarImg = avatarRing.querySelector('img');
+    if (avatarImg) avatarImg.src = getNurseAvatarUrl(nurse);
   }
   if (badgeNum) {
     badgeNum.innerText = nurse.num;
@@ -3760,6 +3780,8 @@ window.selectNurseForBooking = function (nurseId) {
     avatarRing.style.backgroundColor = nurseColor;
     avatarRing.style.border = '2px solid #ffffff';
     avatarRing.style.boxShadow = `0 0 0 2px ${nurseColor}, 0 3px 8px ${hexToRgba(nurseColor, 0.35)}`;
+    const avatarImg = avatarRing.querySelector('img');
+    if (avatarImg) avatarImg.src = getNurseAvatarUrl(nurse);
   }
   if (badgeNum) {
     badgeNum.innerText = nurse.num;
@@ -5678,6 +5700,7 @@ window.editNurse = function (nurseId) {
   if (colorPicker) colorPicker.value = n.color || '#2563eb';
 
   window.syncNurseColorInput(n.color || '#2563eb');
+  window.syncNurseFormPreviewAvatar?.(n.name);
 
   const cancelBtn = document.getElementById('cancelEditNurseBtn');
   const saveBtn = document.getElementById('saveNurseBtn');
@@ -5826,6 +5849,13 @@ window.syncNurseColorPicker = function (val) {
   }
 };
 
+window.syncNurseFormPreviewAvatar = function (nameVal) {
+  const badgeImg = document.querySelector('#nurseFormPreviewBadge img');
+  if (badgeImg) {
+    badgeImg.src = getNurseAvatarUrl(nameVal);
+  }
+};
+
 window.resetNurseForm = function () {
   document.getElementById('nurseManageForm')?.reset();
   const idInput = document.getElementById('nurseFormId');
@@ -5841,6 +5871,7 @@ window.resetNurseForm = function () {
   const picker = document.getElementById('nurseFormColorPicker');
   if (picker) picker.value = nextColor;
   window.syncNurseColorInput(nextColor);
+  window.syncNurseFormPreviewAvatar('');
 };
 
 document.addEventListener('DOMContentLoaded', () => {

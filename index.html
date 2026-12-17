@@ -1706,6 +1706,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <input type="text" id="nurseFormName" required placeholder="ชื่อ - สกุล"
+                oninput="syncNurseFormPreviewAvatar(this.value)"
                 class="glass-input rounded-xl p-2 text-xs font-bold outline-none">
               <input type="text" id="nurseFormPin" required placeholder="PIN 4 หลัก"
                 class="glass-input rounded-xl p-2 text-xs font-mono font-bold outline-none">
@@ -1719,7 +1720,7 @@
               <span id="nurseFormPreviewBadge"
                 class="relative w-9 h-9 rounded-full inline-flex items-center justify-center shrink-0 overflow-hidden"
                 style="background-color: #ec4899; border: 2px solid #ffffff; box-shadow: 0 0 0 2px #ec4899;">
-                <img src="/assets/aistudio/nurse_avatar.png" alt="Preview" class="w-full h-full object-cover rounded-full" />
+                <img src="/assets/aistudio/nurse_avatar.png" alt="Preview" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full" />
               </span>
               <button type="submit" id="saveNurseBtn"
                 class="ml-auto px-3.5 py-1.5 bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer">+
