@@ -85,12 +85,44 @@ function renderNurseProfileAvatar(nurse, sizeClass = 'w-9 h-9', showNumBadge = t
   `;
 }
 
+let lastKnownNursesHash = "";
+let isFetchingNurses = false;
+
+function mapCloudNurseRow(row) {
+  const color = (row && row.color) ? String(row.color).trim() : '#2563eb';
+  return {
+    id: String(row.id),
+    num: Number(row.num),
+    name: String(row.name || '').trim(),
+    pin: String(row.pin || ''),
+    color,
+    textColor: (row && row.text_color) ? row.text_color : getContrastColor(color),
+    bgSoft: (row && row.bg_soft) ? row.bg_soft : hexToRgba(color, 0.15),
+    border: (row && row.border) ? row.border : hexToRgba(color, 0.35)
+  };
+}
+
+function mapNurseToCloudRow(n) {
+  const color = (n && n.color) ? String(n.color).trim() : '#2563eb';
+  return {
+    id: String(n.id),
+    num: Number(n.num),
+    name: String(n.name || '').trim(),
+    pin: String(n.pin || ''),
+    color,
+    text_color: (n && n.textColor) ? n.textColor : getContrastColor(color),
+    bg_soft: (n && n.bgSoft) ? n.bgSoft : hexToRgba(color, 0.15),
+    border: (n && n.border) ? n.border : hexToRgba(color, 0.35)
+  };
+}
+
 function loadNurses() {
   const saved = localStorage.getItem('nurse_master_list');
+  const alreadyMigrated = localStorage.getItem('nurse_cloud_migrated_v1') === '1';
   if (saved) {
     try {
       NURSES = JSON.parse(saved);
-      if (NURSES.length >= 2) {
+      if (!alreadyMigrated && NURSES.length >= 2) {
         if (NURSES[0].color === '#e11d48') {
           NURSES[0].color = '#c026d3';
           NURSES[0].bgSoft = '#fae8ff';
@@ -118,6 +150,118 @@ function saveNurses() {
 }
 
 loadNurses();
+
+window.fetchNursesFromCloud = async function (forceRender = false) {
+  if (!supabase || isFetchingNurses) return false;
+  isFetchingNurses = true;
+  try {
+    const { data, error } = await supabase
+      .from('nurses')
+      .select('id, num, name, pin, color, text_color, bg_soft, border')
+      .order('num', { ascending: true });
+
+    if (error) {
+      console.warn('Fetch nurses warning:', error);
+      return false;
+    }
+    if (!Array.isArray(data) || data.length === 0) {
+      return false;
+    }
+
+    let cloudNurses = data.map(mapCloudNurseRow);
+
+    if (localStorage.getItem('nurse_cloud_migrated_v1') !== '1') {
+      const cloudMap = new Map(cloudNurses.map(n => [String(n.id), n]));
+      const defaultMap = new Map(DEFAULT_NURSES.map(d => [String(d.id), d]));
+      const toMigrate = [];
+
+      NURSES.forEach(localNurse => {
+        const lid = String(localNurse.id);
+        const cloudMatch = cloudMap.get(lid);
+        const defaultMatch = defaultMap.get(lid);
+
+        if (!cloudMatch && !defaultMatch) {
+          toMigrate.push(localNurse);
+        } else if (cloudMatch && defaultMatch) {
+          const localEdited = (
+            localNurse.name !== defaultMatch.name ||
+            localNurse.pin !== defaultMatch.pin ||
+            localNurse.color !== defaultMatch.color ||
+            Number(localNurse.num) !== Number(defaultMatch.num)
+          );
+          const cloudUntouched = (
+            cloudMatch.name === defaultMatch.name &&
+            cloudMatch.pin === defaultMatch.pin &&
+            cloudMatch.color === defaultMatch.color &&
+            Number(cloudMatch.num) === Number(defaultMatch.num)
+          );
+          if (localEdited && cloudUntouched) {
+            toMigrate.push(localNurse);
+          }
+        }
+      });
+
+      if (toMigrate.length > 0) {
+        const { error: migrateErr } = await supabase
+          .from('nurses')
+          .upsert(toMigrate.map(mapNurseToCloudRow), { onConflict: 'id' });
+
+        if (!migrateErr) {
+          toMigrate.forEach(n => cloudMap.set(String(n.id), mapCloudNurseRow(mapNurseToCloudRow(n))));
+          cloudNurses = Array.from(cloudMap.values());
+          window.showToast?.(`✅ ซิงค์รายชื่อพยาบาลขึ้นระบบกลางแล้ว (${toMigrate.length} ท่าน)`);
+        } else {
+          console.warn('Nurse cloud migration warning:', migrateErr);
+        }
+      }
+      localStorage.setItem('nurse_cloud_migrated_v1', '1');
+    }
+
+    cloudNurses.sort((a, b) => (a.num || 0) - (b.num || 0));
+    const nextHash = JSON.stringify(cloudNurses);
+
+    if (nextHash !== lastKnownNursesHash) {
+      lastKnownNursesHash = nextHash;
+      NURSES = cloudNurses;
+      saveNurses();
+
+      if (currentUser && currentUser.role === 'nurse') {
+        const me = NURSES.find(n => n.id === currentUser.nurseId);
+        if (me && me.name !== currentUser.name) {
+          currentUser.name = me.name;
+          localStorage.setItem('nurse_current_user', JSON.stringify(currentUser));
+          if (typeof updateAuthUI === 'function') updateAuthUI();
+        }
+      }
+
+      if (typeof renderNurseDropdownList === 'function') renderNurseDropdownList();
+      if (typeof renderBookingNurseDropdownList === 'function') renderBookingNurseDropdownList();
+
+      const manageModal = document.getElementById('nurseManageModal');
+      if (manageModal && !manageModal.classList.contains('hidden')) {
+        renderNurseManageList();
+        renderNurseColorPalette();
+      }
+
+      if (forceRender || document.readyState === 'complete') {
+        if (typeof dirtyPublicCalViews !== 'undefined') {
+          dirtyPublicCalViews.grid = true;
+          dirtyPublicCalViews.daily = true;
+        }
+        if (activeView === 'dashboard' && typeof renderPublicDashboard === 'function') renderPublicDashboard();
+        else if (activeView === 'personal' && typeof renderNurseCalendar === 'function') renderNurseCalendar();
+        else if (activeView === 'admin' && typeof renderAdminView === 'function') renderAdminView();
+        else if (activeView === 'excel' && typeof renderExcelView === 'function') renderExcelView('userExcelViewContent');
+      }
+    }
+    return true;
+  } catch (e) {
+    console.warn('Fetch nurses error from Supabase:', e);
+    return false;
+  } finally {
+    isFetchingNurses = false;
+  }
+};
 
 const SHIFTS = {
   M: { id: 'M', code: 'ช', name: 'เวรเช้า', time: '08:30 - 16:30 น.', hours: 8, badge: 'shift-m', icon: '☀️' },
@@ -912,6 +1056,18 @@ window.openNurseLoginModal = function (optionalContext) {
     selectNurseForLogin(currentSelectedId);
   }
 
+  if (typeof window.fetchNursesFromCloud === 'function') {
+    window.fetchNursesFromCloud(false).then(updated => {
+      if (updated) {
+        renderNurseDropdownList();
+        const latestSelectedId = document.getElementById('modalLoginNurseIdSelect')?.value;
+        if (!latestSelectedId && NURSES.length > 0) {
+          selectNurseForLogin(NURSES[0].id);
+        }
+      }
+    });
+  }
+
   if (optionalContext && optionalContext.day && optionalContext.shift) {
     pendingShiftSelection = optionalContext;
     pendingPostLoginAction = null;
@@ -1178,7 +1334,11 @@ window.showToast = function (message, duration = 2800) {
 };
 
 async function loginAsNurse(nurseId, enteredPin, options = {}) {
-  const nurse = NURSES.find(n => n.id === nurseId);
+  let nurse = NURSES.find(n => n.id === nurseId);
+  if (!nurse && !lastKnownNursesHash && typeof window.fetchNursesFromCloud === 'function') {
+    await window.fetchNursesFromCloud(false);
+    nurse = NURSES.find(n => n.id === nurseId);
+  }
   if (!nurse) {
     if (!options.silentAlert) window.showToast?.('❌ ไม่พบรหัสพยาบาล');
     return false;
@@ -1334,7 +1494,7 @@ window.closeNurseChangePasswordModal = function () {
   document.getElementById('nurseChangePasswordModal')?.classList.add('hidden');
 };
 
-window.handleNurseChangePassword = function (e) {
+window.handleNurseChangePassword = async function (e) {
   if (e) e.preventDefault();
   if (!currentUser || currentUser.role !== 'nurse') return false;
   const nurse = NURSES.find(n => n.id === currentUser.nurseId);
@@ -1354,7 +1514,25 @@ window.handleNurseChangePassword = function (e) {
   if (newPin.trim().length < 4) { showError('❌ รหัส PIN ใหม่ต้องมีความยาวอย่างน้อย 4 ตัว'); return false; }
   if (newPin !== confirmPin) { showError('❌ ยืนยัน PIN ใหม่ไม่ตรงกัน'); return false; }
 
+  const prevPin = nurse.pin;
   nurse.pin = newPin.trim();
+
+  if (supabase) {
+    try {
+      const { error } = await supabase
+        .from('nurses')
+        .update({ pin: nurse.pin })
+        .eq('id', String(nurse.id));
+      if (error) throw error;
+    } catch (err) {
+      nurse.pin = prevPin;
+      console.error('Update nurse PIN error:', err);
+      showError('❌ บันทึก PIN ขึ้นระบบกลางไม่สำเร็จ กรุณาลองใหม่');
+      return false;
+    }
+  }
+
+  lastKnownNursesHash = JSON.stringify(NURSES);
   saveNurses();
   closeNurseChangePasswordModal();
   window.showToast(`✅ เปลี่ยน PIN ${nurse.name} แล้ว`);
@@ -4142,12 +4320,16 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
   }
 
   try {
-    const { data: statusData, error: statusErr } = await supabase
-      .from('schedule_status')
-      .select('is_confirmed')
-      .eq('year', currentYear)
-      .eq('month', currentMonth)
-      .maybeSingle();
+    const [, statusResult] = await Promise.all([
+      typeof window.fetchNursesFromCloud === 'function' ? window.fetchNursesFromCloud(false) : Promise.resolve(false),
+      supabase
+        .from('schedule_status')
+        .select('is_confirmed')
+        .eq('year', currentYear)
+        .eq('month', currentMonth)
+        .maybeSingle()
+    ]);
+    const { data: statusData, error: statusErr } = statusResult;
 
     if (statusErr) console.warn("Fetch schedule_status warning:", statusErr);
 
@@ -5349,19 +5531,40 @@ async function exportRoster() {
 }
 
 const PRESET_NURSE_COLORS = [
+  '#ec4899', '#0d9488', '#4f46e5', '#10b981',
+  '#be185d', '#92400e', '#475569',
   '#c026d3', '#dc2626', '#0284c7', '#f43f5e', '#ea580c',
   '#2563eb', '#eab308', '#1e3a8a', '#06b6d4', '#f97316',
-  '#d97706', '#8b5cf6', '#15803d', '#84cc16', '#475569', '#0d9488'
+  '#d97706', '#8b5cf6', '#15803d', '#84cc16'
 ];
+
+function getNextUnusedNurseColor() {
+  const usedSet = new Set(NURSES.map(n => String(n.color || '').trim().toLowerCase()));
+  const found = PRESET_NURSE_COLORS.find(c => !usedSet.has(c.toLowerCase()));
+  return found || PRESET_NURSE_COLORS[0];
+}
 
 function renderNurseColorPalette() {
   const container = document.getElementById('nurseColorPalette');
   if (!container) return;
-  container.innerHTML = PRESET_NURSE_COLORS.map(c => `
-    <button type="button" onclick="selectNursePresetColor('${c}')"
-      class="w-6 h-6 rounded-lg border-2 border-white shadow-2xs transition transform hover:scale-125 cursor-pointer"
-      style="background-color: ${c};" title="${c}"></button>
-  `).join('');
+  const usedMap = new Map();
+  NURSES.forEach(n => {
+    const key = String(n.color || '').trim().toLowerCase();
+    if (key && !usedMap.has(key)) usedMap.set(key, n);
+  });
+
+  container.innerHTML = PRESET_NURSE_COLORS.map(c => {
+    const owner = usedMap.get(c.toLowerCase());
+    const usedStyle = owner ? 'opacity-40 ring-1 ring-slate-300' : 'ring-2 ring-white shadow-sm hover:scale-125';
+    const titleText = owner ? `${c} (ใช้แล้ว: #${owner.num} ${owner.name})` : `${c} (สีว่าง ยังไม่ซ้ำ)`;
+    return `
+      <button type="button" onclick="selectNursePresetColor('${c}')"
+        class="relative w-6 h-6 rounded-lg border border-white/90 transition transform cursor-pointer flex items-center justify-center ${usedStyle}"
+        style="background-color: ${c};" title="${titleText}">
+        ${owner ? '<span class="text-[9px] font-black text-white drop-shadow">✓</span>' : ''}
+      </button>
+    `;
+  }).join('');
 }
 
 window.selectNursePresetColor = function (c) {
@@ -5375,6 +5578,12 @@ window.openNurseManageModal = function () {
   renderNurseColorPalette();
   window.resetNurseForm();
   document.getElementById('nurseManageModal')?.classList.remove('hidden');
+  if (typeof window.fetchNursesFromCloud === 'function') {
+    window.fetchNursesFromCloud(true).then(() => {
+      renderNurseManageList();
+      renderNurseColorPalette();
+    });
+  }
 };
 
 window.closeNurseManageModal = function () {
@@ -5448,38 +5657,64 @@ window.editNurse = function (nurseId) {
   document.getElementById('nurseManageForm')?.scrollIntoView({ behavior: 'smooth' });
 };
 
-window.deleteNurse = function (nurseId) {
+window.deleteNurse = async function (nurseId) {
   if (!confirm('คุณแน่ใจหรือไม่ว่าต้องการลบพยาบาลท่านนี้ออกจากระบบ?')) return;
+
+  if (supabase) {
+    try {
+      const { error } = await supabase
+        .from('nurses')
+        .delete()
+        .eq('id', String(nurseId));
+      if (error) throw error;
+    } catch (err) {
+      console.error('Delete nurse from Supabase error:', err);
+      window.showToast?.('❌ ลบรายชื่อจากระบบกลางไม่สำเร็จ กรุณาลองใหม่');
+      return;
+    }
+  }
+
   NURSES = NURSES.filter(x => x.id !== nurseId);
+  lastKnownNursesHash = JSON.stringify(NURSES);
   saveNurses();
   if (monthState.roster && monthState.roster[nurseId]) {
     delete monthState.roster[nurseId];
     saveMonthState();
   }
   renderNurseManageList();
+  renderNurseColorPalette();
+  renderNurseDropdownList();
+  renderBookingNurseDropdownList();
+  dirtyPublicCalViews.grid = true;
+  dirtyPublicCalViews.daily = true;
   renderPublicDashboard();
   if (activeView === 'personal') renderNurseCalendar();
   if (activeView === 'admin') renderAdminView();
   if (activeView === 'excel') renderExcelView('userExcelViewContent');
-  window.showToast?.('🗑️ ลบรายชื่อพยาบาลแล้ว');
+  window.showToast?.('🗑️ ลบรายชื่อพยาบาลแล้ว (ซิงค์ทุกเครื่อง)');
 };
 
-window.handleSaveNurse = function (e) {
+window.handleSaveNurse = async function (e) {
   e.preventDefault();
   const id = document.getElementById('nurseFormId')?.value.trim();
   const num = parseInt(document.getElementById('nurseFormNum')?.value.trim(), 10);
   const name = document.getElementById('nurseFormName')?.value.trim();
   const pin = document.getElementById('nurseFormPin')?.value.trim();
-  const color = document.getElementById('nurseFormColor')?.value.trim() || '#2563eb';
+  const color = document.getElementById('nurseFormColor')?.value.trim() || getNextUnusedNurseColor();
 
   if (!id || !name || !pin || isNaN(num)) {
-    alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+    window.showToast?.('⚠️ กรุณากรอกข้อมูลให้ครบถ้วน');
     return;
   }
 
   const existingIdx = NURSES.findIndex(x => x.id === id);
   const idInput = document.getElementById('nurseFormId');
   const isEditing = idInput && idInput.readOnly;
+
+  if (existingIdx !== -1 && !isEditing) {
+    window.showToast?.('⚠️ รหัสพยาบาลนี้มีอยู่แล้ว');
+    return;
+  }
 
   const nurseData = {
     id, num, name, pin, color,
@@ -5488,27 +5723,55 @@ window.handleSaveNurse = function (e) {
     border: hexToRgba(color, 0.35)
   };
 
-  if (existingIdx !== -1) {
-    if (isEditing) {
-      NURSES[existingIdx] = nurseData;
-      window.showToast?.('✅ อัปเดตข้อมูลพยาบาลแล้ว');
-    } else {
-      alert('รหัสพยาบาลนี้มีอยู่แล้ว');
-      return;
-    }
-  } else {
-    NURSES.push(nurseData);
-    window.showToast?.('✅ เพิ่มพยาบาลแล้ว');
+  const saveBtn = document.getElementById('saveNurseBtn');
+  const prevBtnText = saveBtn ? saveBtn.textContent : '';
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = '⏳ กำลังบันทึก...';
   }
 
-  NURSES.sort((a, b) => a.num - b.num);
-  saveNurses();
-  renderNurseManageList();
-  renderPublicDashboard();
-  if (activeView === 'personal') renderNurseCalendar();
-  if (activeView === 'admin') renderAdminView();
-  if (activeView === 'excel') renderExcelView('userExcelViewContent');
-  window.resetNurseForm();
+  try {
+    if (supabase) {
+      const { error } = await supabase
+        .from('nurses')
+        .upsert(mapNurseToCloudRow(nurseData), { onConflict: 'id' });
+      if (error) throw error;
+    }
+
+    if (existingIdx !== -1 && isEditing) {
+      NURSES[existingIdx] = nurseData;
+      window.showToast?.('✅ อัปเดตข้อมูลพยาบาลแล้ว (ซิงค์ทุกเครื่อง)');
+    } else {
+      NURSES.push(nurseData);
+      window.showToast?.('✅ เพิ่มพยาบาลขึ้นระบบกลางแล้ว (แสดงผลทุกเครื่อง)');
+    }
+
+    NURSES.sort((a, b) => (a.num || 0) - (b.num || 0));
+    lastKnownNursesHash = JSON.stringify(NURSES);
+    localStorage.setItem('nurse_cloud_migrated_v1', '1');
+    saveNurses();
+    renderNurseManageList();
+    renderNurseColorPalette();
+    renderNurseDropdownList();
+    renderBookingNurseDropdownList();
+    dirtyPublicCalViews.grid = true;
+    dirtyPublicCalViews.daily = true;
+    renderPublicDashboard();
+    if (activeView === 'personal') renderNurseCalendar();
+    if (activeView === 'admin') renderAdminView();
+    if (activeView === 'excel') renderExcelView('userExcelViewContent');
+    window.resetNurseForm();
+  } catch (err) {
+    console.error('Save nurse to Supabase error:', err);
+    window.showToast?.('❌ บันทึกรายชื่อขึ้นระบบกลางไม่สำเร็จ กรุณาลองใหม่');
+  } finally {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      if (saveBtn.textContent === '⏳ กำลังบันทึก...') {
+        saveBtn.textContent = prevBtnText || '+ บันทึกพยาบาล';
+      }
+    }
+  }
 };
 
 window.syncNurseColorInput = function (val) {
@@ -5544,7 +5807,10 @@ window.resetNurseForm = function () {
   const saveBtn = document.getElementById('saveNurseBtn');
   if (cancelBtn) cancelBtn.classList.add('hidden');
   if (saveBtn) saveBtn.textContent = '+ บันทึกพยาบาล';
-  window.syncNurseColorInput('#2563eb');
+  const nextColor = getNextUnusedNurseColor();
+  const picker = document.getElementById('nurseFormColorPicker');
+  if (picker) picker.value = nextColor;
+  window.syncNurseColorInput(nextColor);
 };
 
 document.addEventListener('DOMContentLoaded', () => {

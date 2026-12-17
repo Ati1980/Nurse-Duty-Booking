@@ -1672,19 +1672,23 @@
                 class="glass-input rounded-xl p-2 text-xs font-mono font-bold outline-none">
             </div>
             <div class="flex items-center gap-2">
-              <input type="color" id="nurseFormColorPicker" value="#2563eb" class="w-7 h-7 rounded-lg cursor-pointer"
+              <input type="color" id="nurseFormColorPicker" value="#ec4899" class="w-7 h-7 rounded-lg cursor-pointer"
                 onchange="syncNurseColorInput(this.value)">
-              <input type="text" id="nurseFormColor" value="#2563eb"
+              <input type="text" id="nurseFormColor" value="#ec4899"
                 class="glass-input rounded-xl p-1 text-xs font-mono w-24 uppercase"
                 onchange="syncNurseColorPicker(this.value)">
               <span id="nurseFormPreviewBadge"
                 class="relative w-9 h-9 rounded-full inline-flex items-center justify-center shrink-0 overflow-hidden"
-                style="background-color: #2563eb; border: 2px solid #ffffff; box-shadow: 0 0 0 2px #2563eb;">
+                style="background-color: #ec4899; border: 2px solid #ffffff; box-shadow: 0 0 0 2px #ec4899;">
                 <img src="/assets/aistudio/nurse_avatar.png" alt="Preview" class="w-full h-full object-cover rounded-full" />
               </span>
               <button type="submit" id="saveNurseBtn"
-                class="ml-auto px-3.5 py-1.5 bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs">+
+                class="ml-auto px-3.5 py-1.5 bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer">+
                 บันทึก</button>
+            </div>
+            <div class="space-y-1 pt-0.5">
+              <div class="text-[10px] font-bold text-slate-500">🎨 เลือกสีประจำตัว (แถวสีที่ไม่จาง = สีใหม่ที่ยังไม่ซ้ำใคร):</div>
+              <div id="nurseColorPalette" class="flex items-center gap-1.5 flex-wrap"></div>
             </div>
           </form>
         </div>
