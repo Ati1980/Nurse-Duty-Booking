@@ -25,13 +25,19 @@ function sendFastTextAsset(req, res, filePath, ext, cacheControl) {
   try {
     const stat = fs.statSync(filePath);
     const etag = `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}"`;
-    res.setHeader('ETag', etag);
+    const isNoStore = /no-store/i.test(cacheControl);
     res.setHeader('Cache-Control', cacheControl);
     res.setHeader('Content-Type', GZIP_MIME_TYPES[ext]);
     res.setHeader('Vary', 'Accept-Encoding');
 
-    if (req.headers['if-none-match'] === etag) {
-      return res.status(304).end();
+    if (isNoStore) {
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    } else {
+      res.setHeader('ETag', etag);
+      if (req.headers['if-none-match'] === etag) {
+        return res.status(304).end();
+      }
     }
 
     const acceptsGzip = !IS_VERCEL && /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
@@ -247,7 +253,7 @@ app.use((req, res, next) => {
     if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       const cacheControl = normalized.endsWith('/exceljs.min.js')
         ? 'public, max-age=604800, immutable'
-        : 'no-cache';
+        : 'no-store, no-cache, must-revalidate, max-age=0';
       const sent = sendFastTextAsset(req, res, candidate, ext, cacheControl);
       if (sent !== null) return sent;
     }
@@ -261,7 +267,9 @@ const staticAssetOptions = {
     if (/\.(?:jpg|jpeg|png|webp|gif|ico|woff2?)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
     } else {
-      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
     }
   }
 };
@@ -275,7 +283,7 @@ app.use(express.static(ROOT_DIR, {
 
 app.get('*', (req, res) => {
   const indexPath = path.join(ROOT_DIR, 'index.html');
-  const sent = sendFastTextAsset(req, res, indexPath, '.html', 'no-cache');
+  const sent = sendFastTextAsset(req, res, indexPath, '.html', 'no-store, no-cache, must-revalidate, max-age=0');
   if (sent !== null) return sent;
   res.sendFile(indexPath);
 });

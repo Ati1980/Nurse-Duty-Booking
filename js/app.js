@@ -46,10 +46,10 @@ const DEFAULT_NURSES = [
   { id: "6100070", num: 11, name: "น.ส.ปวีณ์ริศา อินทรพิมพ์", pin: "1997", order: 11, color: "#d97706", textColor: "#ffffff", bgSoft: "rgba(217, 119, 6, 0.15)", border: "rgba(217, 119, 6, 0.35)" },
   { id: "6100076", num: 12, name: "น.ส.วิไลจิตร กุลทวง", pin: "0302", order: 12, color: "#15803d", textColor: "#ffffff", bgSoft: "rgba(21, 128, 61, 0.15)", border: "rgba(21, 128, 61, 0.35)" },
   { id: "6100075", num: 13, name: "น.ส.สิริณญา วิเศษวุธ", pin: "0410", order: 13, color: "#84cc16", textColor: "#1f2937", bgSoft: "rgba(132, 204, 22, 0.15)", border: "rgba(132, 204, 22, 0.35)" },
-  { id: "7000001", num: 14, name: "น.ส.สิริกาญจน์ ภัทรศิริพันธ์", pin: "0000", order: 14, color: "#EC4899", textColor: "#ffffff", bgSoft: "rgba(236, 72, 153, 0.15)", border: "rgba(236, 72, 153, 0.35)" },
-  { id: "7000002", num: 15, name: "น.ส.อักษรทิพย์ ชัยบุตร", pin: "0000", order: 15, color: "#0D9488", textColor: "#ffffff", bgSoft: "rgba(13, 148, 136, 0.15)", border: "rgba(13, 148, 136, 0.35)" },
-  { id: "7000003", num: 16, name: "น.ส.พิชณ์สินี ศักดิ์เสือ", pin: "0000", order: 16, color: "#4F46E5", textColor: "#ffffff", bgSoft: "rgba(79, 70, 229, 0.15)", border: "rgba(79, 70, 229, 0.35)" },
-  { id: "7000004", num: 17, name: "นายกันตภณ พันธ์ภักดี", pin: "0000", order: 17, color: "#10B981", textColor: "#ffffff", bgSoft: "rgba(16, 185, 129, 0.15)", border: "rgba(16, 185, 129, 0.35)" }
+  { id: "6100077", num: 14, name: "น.ส.สิริกาญจน์ ภัทรศิริพันธ์", pin: "0000", order: 14, color: "#EC4899", textColor: "#ffffff", bgSoft: "rgba(236, 72, 153, 0.15)", border: "rgba(236, 72, 153, 0.35)" },
+  { id: "6100078", num: 15, name: "น.ส.อักษรทิพย์ ชัยบุตร", pin: "0000", order: 15, color: "#0D9488", textColor: "#ffffff", bgSoft: "rgba(13, 148, 136, 0.15)", border: "rgba(13, 148, 136, 0.35)" },
+  { id: "6100079", num: 16, name: "น.ส.พิชณ์สินี ศักดิ์เสือ", pin: "0000", order: 16, color: "#4F46E5", textColor: "#ffffff", bgSoft: "rgba(79, 70, 229, 0.15)", border: "rgba(79, 70, 229, 0.35)" },
+  { id: "6100080", num: 17, name: "นายกันตภณ พันธ์ภักดี", pin: "0000", order: 17, color: "#10B981", textColor: "#ffffff", bgSoft: "rgba(16, 185, 129, 0.15)", border: "rgba(16, 185, 129, 0.35)" }
 ];
 const LEGACY_REMOVED_NURSE_IDS = new Set(["6100074"]);
 
@@ -265,7 +265,7 @@ window.fetchNursesFromCloud = async function (forceRender = false) {
         renderNurseColorPalette();
       }
 
-      if (forceRender || document.readyState === 'complete') {
+      if (forceRender || document.readyState !== 'loading') {
         if (typeof dirtyPublicCalViews !== 'undefined') {
           dirtyPublicCalViews.grid = true;
           dirtyPublicCalViews.daily = true;
@@ -275,6 +275,9 @@ window.fetchNursesFromCloud = async function (forceRender = false) {
         else if (activeView === 'admin' && typeof renderAdminView === 'function') renderAdminView();
         else if (activeView === 'excel' && typeof renderExcelView === 'function') renderExcelView('userExcelViewContent');
       }
+    } else if (forceRender) {
+      if (typeof renderNurseDropdownList === 'function') renderNurseDropdownList();
+      if (typeof renderBookingNurseDropdownList === 'function') renderBookingNurseDropdownList();
     }
     return true;
   } catch (e) {
@@ -4362,10 +4365,16 @@ window.submitNurseBookingToSheet = async function () {
 };
 
 let isFetchingRoster = false;
+let pendingForceRosterRefresh = false;
 
-window.fetchRosterFromSheet = async function (showLoadingToast = false) {
+window.fetchRosterFromSheet = async function (showLoadingToast = false, forceRefresh = false) {
   if (!supabase) return;
-  if (isFetchingRoster && !showLoadingToast) return;
+  if (isFetchingRoster) {
+    if (forceRefresh || showLoadingToast) {
+      pendingForceRosterRefresh = true;
+    }
+    return;
+  }
   isFetchingRoster = true;
   if (showLoadingToast) {
     window.showToast?.("🔄 กำลังโหลดข้อมูลล่าสุด...");
@@ -4373,7 +4382,7 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
 
   try {
     const [, statusResult] = await Promise.all([
-      typeof window.fetchNursesFromCloud === 'function' ? window.fetchNursesFromCloud(false) : Promise.resolve(false),
+      typeof window.fetchNursesFromCloud === 'function' ? window.fetchNursesFromCloud(forceRefresh) : Promise.resolve(false),
       supabase
         .from('schedule_status')
         .select('is_confirmed')
@@ -4410,7 +4419,7 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
       return;
     }
 
-    if (currentRosterStr !== lastKnownRosterHash) {
+    if (forceRefresh || currentRosterStr !== lastKnownRosterHash) {
       lastKnownRosterHash = currentRosterStr;
 
       if (!monthState) monthState = {};
@@ -4444,15 +4453,36 @@ window.fetchRosterFromSheet = async function (showLoadingToast = false) {
       if (typeof updatePendingShiftBadgeUI === 'function') {
         updatePendingShiftBadgeUI();
       }
+    }
 
-      if (showLoadingToast) {
-        window.showToast?.("✅ โหลดข้อมูลสำเร็จ");
-      }
+    if (showLoadingToast) {
+      window.showToast?.("✅ โหลดข้อมูลสำเร็จ");
     }
   } catch (e) {
     console.error("Fetch roster error from Supabase:", e);
   } finally {
     isFetchingRoster = false;
+    if (pendingForceRosterRefresh) {
+      pendingForceRosterRefresh = false;
+      window.fetchRosterFromSheet(false, true);
+    }
+  }
+};
+
+window.refreshAppDataOnEntry = async function ({ showToast = false, force = true } = {}) {
+  if (currentUser && currentUser.role === 'admin' && typeof hasAdminUnsavedChanges !== 'undefined' && hasAdminUnsavedChanges) {
+    return;
+  }
+  if (force) {
+    lastKnownRosterHash = "";
+    lastKnownNursesHash = "";
+  }
+  await Promise.all([
+    typeof window.fetchRosterFromSheet === 'function' ? window.fetchRosterFromSheet(showToast, force) : Promise.resolve(),
+    typeof window.loadAutoSchedules === 'function' ? window.loadAutoSchedules(true) : Promise.resolve()
+  ]);
+  if (typeof updateAuthUI === 'function') {
+    updateAuthUI();
   }
 };
 
@@ -5990,14 +6020,36 @@ document.addEventListener('DOMContentLoaded', () => {
     initShiftToggleListeners();
     switchView('dashboard');
 
-    if (typeof window.fetchRosterFromSheet === 'function') {
-      window.fetchRosterFromSheet();
+    if (typeof window.refreshAppDataOnEntry === 'function') {
+      window.refreshAppDataOnEntry({ force: true, showToast: false });
+    } else if (typeof window.fetchRosterFromSheet === 'function') {
+      window.fetchRosterFromSheet(false, true);
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && typeof window.fetchRosterFromSheet === 'function') {
-        window.fetchRosterFromSheet(false);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        const adminHasUnsaved = currentUser && currentUser.role === 'admin' && typeof hasAdminUnsavedChanges !== 'undefined' && hasAdminUnsavedChanges;
+        if (!adminHasUnsaved) {
+          window.location.reload();
+          return;
+        }
+        window.refreshAppDataOnEntry?.({ force: true, showToast: false });
       }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        const bookingModal = document.getElementById('bookingModal');
+        const cellModal = document.getElementById('cellEditModal');
+        const isEditingModalOpen = (bookingModal && !bookingModal.classList.contains('hidden')) || (cellModal && !cellModal.classList.contains('hidden'));
+        if (!isEditingModalOpen) {
+          window.refreshAppDataOnEntry?.({ force: true, showToast: false });
+        }
+      }
+    });
+
+    window.addEventListener('online', () => {
+      window.refreshAppDataOnEntry?.({ force: true, showToast: false });
     });
 
   } catch (err) {
@@ -6007,8 +6059,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.handleAdminRefresh = function () {
-  if (typeof window.fetchRosterFromSheet === 'function') {
-    window.fetchRosterFromSheet(true);
+  if (typeof window.refreshAppDataOnEntry === 'function') {
+    window.refreshAppDataOnEntry({ force: true, showToast: true });
+  } else if (typeof window.fetchRosterFromSheet === 'function') {
+    window.fetchRosterFromSheet(true, true);
   }
 };
 
