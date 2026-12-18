@@ -51,7 +51,7 @@ const DEFAULT_NURSES = [
   { id: "6100079", num: 16, name: "น.ส.พิชณ์สินี ศักดิ์เสือ", pin: "0000", order: 16, color: "#4F46E5", textColor: "#ffffff", bgSoft: "rgba(79, 70, 229, 0.15)", border: "rgba(79, 70, 229, 0.35)" },
   { id: "6100080", num: 17, name: "นายกันตภณ พันธ์ภักดี", pin: "0000", order: 17, color: "#10B981", textColor: "#ffffff", bgSoft: "rgba(16, 185, 129, 0.15)", border: "rgba(16, 185, 129, 0.35)" }
 ];
-const LEGACY_REMOVED_NURSE_IDS = new Set(["6100074"]);
+const LEGACY_REMOVED_NURSE_IDS = new Set(["6100074", "7000001", "7000002", "7000003", "7000004"]);
 
 let NURSES = [];
 
@@ -204,22 +204,6 @@ window.fetchNursesFromCloud = async function (forceRender = false) {
 
         if (!cloudMatch && !defaultMatch && !LEGACY_REMOVED_NURSE_IDS.has(lid)) {
           toMigrate.push(localNurse);
-        } else if (cloudMatch && defaultMatch) {
-          const localEdited = (
-            localNurse.name !== defaultMatch.name ||
-            localNurse.pin !== defaultMatch.pin ||
-            localNurse.color !== defaultMatch.color ||
-            Number(localNurse.num) !== Number(defaultMatch.num)
-          );
-          const cloudUntouched = (
-            cloudMatch.name === defaultMatch.name &&
-            cloudMatch.pin === defaultMatch.pin &&
-            cloudMatch.color === defaultMatch.color &&
-            Number(cloudMatch.num) === Number(defaultMatch.num)
-          );
-          if (localEdited && cloudUntouched) {
-            toMigrate.push(localNurse);
-          }
         }
       });
 
